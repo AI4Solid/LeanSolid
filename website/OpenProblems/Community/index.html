@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Open Problems | LeanSolid</title>
+  <meta name="description" content="Browse community-contributed open problems in mechanics and learn how to submit a problem to LeanSolid.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/OpenProblems/Community/">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/LeanSolid/">LeanSolid</a><a href="../">OpenProblems</a><a href="/#research">Research</a><a href="/contact/">Contact &amp; Collaboration</a><a href="https://github.com/AI4Solid">GitHub</a></nav></div></header>
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Community Open Problems</h1>
+      <p>Mechanics questions contributed by the community and reviewed by LeanSolid maintainers.</p>
+      <div class="actions">
+        <a class="button" href="#submit">Submit a problem</a>
+        <a class="secondary" href="../">Browse other problem collections</a>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="community-problems">
+    <div class="wrap">
+      <h2 id="community-problems">Community problems</h2>
+      <div class="problem-table-scroll" role="region" aria-labelledby="community-problems" tabindex="0">
+        <table class="problem-table community-problem-table" aria-labelledby="community-problems">
+          <thead>
+            <tr>
+              <th scope="col">Problem</th>
+              <th scope="col">Contributor</th>
+              <th scope="col">Solution status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CommunityProblems/buckling-mode-for-bimodular-plate.md">Buckling Mode for bimodular plate</a></th>
+              <td><a href="https://github.com/ssong26">ssong26</a></td>
+              <td>Partially solved</td>
+            </tr>
+            <!-- Copy this example when adding a problem.
+            <tr>
+              <th scope="row"><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CommunityProblems/short-problem-name.md">Problem title</a></th>
+              <td>Contributor name</td>
+              <td>Open</td>
+            </tr>
+            -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section id="submit" aria-labelledby="submit-title">
+    <div class="wrap">
+      <h2 id="submit-title">Submit a problem</h2>
+      <ol class="updates compact">
+        <li>Fork <a href="https://github.com/AI4Solid/LeanSolid/fork">LeanSolid on GitHub</a>, clone your fork, and create a branch from <code>main</code>, for example <code>community/short-problem-name</code>.</li>
+        <li>Copy the <a href="https://github.com/AI4Solid/LeanSolid/blob/main/CommunityProblems/TEMPLATE.md">problem template</a> to <code>CommunityProblems/short-problem-name.md</code>. Describe the question, the assumptions, and the literature you checked.</li>
+        <li>Add a row to <code>website/OpenProblems/Community/index.html</code> using the example in its source. Match the title, contributor, and solution status to the Markdown record. Link the title to the record on <code>AI4Solid/LeanSolid</code>’s <code>main</code> branch.</li>
+        <li>Commit both files, push your branch to your fork with <code>git push -u origin community/short-problem-name</code>, and <a href="https://github.com/AI4Solid/LeanSolid/compare">open a pull request</a> against <code>AI4Solid/LeanSolid:main</code>.</li>
+      </ol>
+      <p class="compact">Maintainers review the problem statement, references, and proposed solution status in the pull request. After approval and merge, GitHub Pages publishes the list update. To report progress later, open a pull request updating the Markdown record and its list entry if the status changes.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid">Website source</a></div></footer>
+</body>
+</html>
