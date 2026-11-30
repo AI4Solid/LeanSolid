@@ -9,11 +9,11 @@
 
 | Metric | Current | How it is counted |
 | :--- | :--- | :--- |
-| **Lean Declarations** | **<!-- metric:declarations -->1,791<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
-| **Verified Theorems** | **<!-- metric:verified -->1,285 / 1,285<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
-| **Formalized Papers** | **<!-- metric:papers -->0 complete · 4 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
-| **Landmark Results** | **<!-- metric:landmarks -->4<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
-| **Lines of Lean** | **<!-- metric:lines -->18,100<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lean Declarations** | **<!-- metric:declarations -->2,480<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
+| **Verified Theorems** | **<!-- metric:verified -->1,831 / 1,831<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
+| **Formalized Papers** | **<!-- metric:papers -->1 complete · 6 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
+| **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
+| **Lines of Lean** | **<!-- metric:lines -->32,945<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 | **Open Problems** | **<!-- metric:problems -->5<!-- /metric:problems -->** | Registered questions in the [OpenProblems Registry](https://ai4solid.github.io/LeanSolid/OpenProblems/), including entries with partial progress. |
 
@@ -41,9 +41,22 @@ For classical results and the Lean declarations that prove them, see [LandmarkRe
 
 For research questions and their source literature, see [Formalization of Open Problems in Solid Mechanics](OpenProblem/).
 
-- `import LeanSolid.ContinuumMechanics` for the deformation gradient, Cauchy–Green tensors, Green–Lagrange strain, Piola stresses, and strong static balance.
+- `import LeanSolid.Constitutive` for uniaxial laws, the linear elasticity operator, hyperelasticity, thermoelasticity, viscoelasticity, and composites.
+- `import LeanSolid.Constitutive.Hyperelasticity` for stored energies, stresses, tangents, and material benchmarks. The `LeanSolid.ContinuumMechanics.Hyperelasticity` entry also includes Biot surface bifurcation.
+- `import LeanSolid.Constitutive.LinearElasticity` for stress, compliance, stiffness, and Voigt material symmetry results.
+  For isotropic Lamé stress, stiffness, compliance and energy results, use `LeanSolid.Constitutive.LinearElasticity.Lame`.
+- `import LeanSolid.ContinuumMechanics` for the deformation gradient, Cauchy–Green tensors, Green–Lagrange strain, Piola stresses, and strong static balance. `LeanSolid.ContinuumMechanics.Cylindrical` provides the moving cylindrical frame and the off-axis pointwise axisymmetric equilibrium reduction. `LeanSolid.ContinuumMechanics.CylindricalAxis` provides axis compatibility and extends balance under Cartesian regularity.
+- `import LeanSolid.Math.BasedComponents` for vectors and linear maps represented in specified bases. `LeanSolid.ContinuumMechanics.BasedKinematics` and `LeanSolid.ContinuumMechanics.BasedStatics` connect these components to the Cartesian strain and traction formulas. `LeanSolid.ContinuumMechanics.PrincipalBases` declares the reference and current principal bases separately.
 - `import LeanSolid.LinearElasticity` for small-strain kinematics, constitutive laws, compatibility, and Voigt notation.
+- `import LeanSolid.LinearElasticity.Plane` for plane stress and plane strain reductions of the three-dimensional isotropic law.
+- `import LeanSolid.RigidBody` for three-dimensional rigid body dynamics, including linear momentum, torque, angular momentum, and Newton–Euler balance.
+- `import LeanSolid.RigidBody.RotatingFrame` for velocity and acceleration transport in a rotating frame with a fixed origin, and Newton's law with Coriolis, centrifugal, and Euler terms.
+- `import LeanSolid.AnalyticalMechanics` for point particles, generalized coordinates and forces, Euler–Lagrange and Hamilton equations, and equivalence with Newton's law for a Cartesian particle in a potential.
+- `import LeanSolid.RigidBody.Rotation` for proper rotation matrices, unit quaternions, ZYX Euler angles, and verified conversions to rotation matrices.
 - `import LeanSolid.Elastostatics` for weak equilibrium, energy principles, Galerkin estimates, and supported boundary-value models.
+- `import LeanSolid.Plane` for Airy stress functions and plane Eshelby results.
+- `import LeanSolid.AntiPlane` for antiplane elasticity, including wedge, crack, inclusion, and strip solutions.
+- `import LeanSolid.Anisotropic` for the Stroh formulation.
 - `import LeanSolid` for all project modules and the examples.
 
 ## Build
@@ -71,6 +84,10 @@ The v0.1 target is December 9, 2026. The initial milestone is a reproducible bui
 Thanks to the [lean-mechanics contributors](https://github.com/raphos-com/lean-mechanics). Their Lean 4 and Mathlib library spans classical, continuum, and discrete mechanics, including constitutive theory, fracture, contact, and stability. LeanSolid starts with small constitutive examples and focuses on expressing assumptions and checking individual derivations, including those developed with AI assistance.
 
 The continuum comparison records the shared results, differences, and source revisions for the imported modules. [Continuum mechanics comparison](docs/CONTINUUM_MECHANICS_UPSTREAM.md)
+
+## Contributing
+
+See the [contribution guide](CONTRIBUTING.md) for conventions on physical definitions, module placement, and verification.
 
 ## Maintainer
 

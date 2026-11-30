@@ -83,4 +83,28 @@ theorem bottom_fixed_slice_poincare {L : ℝ} (hL : 0 < L) {u : ℝ → ℝ}
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hle
   linarith only [hle]
 
+/-- The mass in a normal slice is controlled by its bottom value and normal
+derivative, with a quadratic width factor on the derivative term. -/
+theorem bottom_slice_layer_bound {L : ℝ} (hL : 0 < L) {u : ℝ → ℝ}
+    (hu : ContDiff ℝ 1 u) :
+    (∫ x in (0 : ℝ)..L, u x ^ 2) ≤
+      2 * L * u 0 ^ 2 + 8 * L ^ 2 * ∫ x in (0 : ℝ)..L, deriv u x ^ 2 := by
+  have hdiff : ContDiff ℝ 1 (fun x => u x - u 0) := hu.sub contDiff_const
+  have hp := bottom_fixed_slice_poincare hL hdiff (sub_self (u 0))
+  simp only [deriv_sub_const] at hp
+  have hc₁ : Continuous (fun x => (2 : ℝ) * (u x - u 0) ^ 2) :=
+    continuous_const.mul ((hu.continuous.sub continuous_const).pow 2)
+  have hc₂ : Continuous (fun _ : ℝ => (2 : ℝ) * u 0 ^ 2) := continuous_const
+  have hi : (∫ x in (0 : ℝ)..L, u x ^ 2) ≤
+      ∫ x in (0 : ℝ)..L, (2 : ℝ) * (u x - u 0) ^ 2 + 2 * u 0 ^ 2 :=
+    intervalIntegral.integral_mono_on hL.le
+    ((hu.continuous.pow 2).intervalIntegrable 0 L)
+    ((hc₁.add hc₂).intervalIntegrable 0 L)
+    (fun x _ => show u x ^ 2 ≤ 2 * (u x - u 0) ^ 2 + 2 * u 0 ^ 2 by
+      nlinarith only [sq_nonneg (u x - 2 * u 0)])
+  rw [intervalIntegral.integral_add (hc₁.intervalIntegrable 0 L)
+    (hc₂.intervalIntegrable 0 L), intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const, sub_zero, smul_eq_mul] at hi
+  nlinarith only [hi, hp]
+
 end LeanSolid.Math

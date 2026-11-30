@@ -1,14 +1,17 @@
 # Landmark Results
 
-This index connects classical results in theoretical solid mechanics to the declarations that already prove them in LeanSolid. Each entry gives the historical reference, states the result in modern notation, and links directly to the verified Lean declaration.
+This index connects classical results in solid and rigid-body mechanics to their verified LeanSolid declarations. Each entry gives the historical reference, states the result in modern notation, and links directly to the proof.
 
 | Classical result | Primary reference | LeanSolid declaration |
 | --- | --- | --- |
 | [Betti's reciprocal theorem](BettiReciprocity/README.md) | Enrico Betti, *Teoria della elasticità* (1872–1873) | [`LeanSolid.Elastostatics.betti`](../LeanSolid/Elastostatics/Corollaries.lean#L24) |
 | [Eshelby's circular inclusion under uniform dilatation](EshelbyInclusion/README.md) | J. D. Eshelby, *The determination of the elastic field of an ellipsoidal inclusion, and related problems* (1957) | [`circular_dilatation`](../LeanSolid/Plane/Eshelby/Corollaries.lean#L90), [`interior_strain`](../LeanSolid/Plane/Eshelby/Corollaries.lean#L46) |
-| [Rivlin's incompressible simple shear](RivlinSimpleShear/README.md) | R. S. Rivlin, *Large elastic deformations of isotropic materials IV* (1948) | [`rivlin_simpleShear_nominalStress`](../LeanSolid/ContinuumMechanics/Hyperelasticity/RivlinShear.lean#L23), [`rivlin_simpleShear_cauchyStress`](../LeanSolid/ContinuumMechanics/Hyperelasticity/RivlinShear.lean#L52) |
+| [Rivlin's incompressible simple shear](RivlinSimpleShear/README.md) | R. S. Rivlin, *Large elastic deformations of isotropic materials IV* (1948) | [`rivlin_simpleShear_nominalStress`](../LeanSolid/Constitutive/Hyperelasticity/RivlinShear.lean#L23), [`rivlin_simpleShear_cauchyStress`](../LeanSolid/Constitutive/Hyperelasticity/RivlinShear.lean#L52) |
 | [Biot's surface instability in plane strain](BiotSurfaceInstability/README.md) | M. A. Biot, *Surface instability of rubber in compression* (1963) | [Modal criterion](../LeanSolid/ContinuumMechanics/Hyperelasticity/Biot.lean#L948), [Fourier decomposition and reconstruction](../LeanSolid/ContinuumMechanics/Hyperelasticity/BiotFourier.lean#L133) |
+| [The geometry of grasping](GeometryOfGrasping/README.md) | X. Markenscoff, L. Ni, and C. H. Papadimitriou, *The Geometry of Grasping* (1990) | [Form-closure lower bounds and axis obstruction](../LeanSolid/RigidBody/Grasping.lean) |
+| [Noether's first theorem for analytical mechanics](NoetherInvariantVariation/README.md) | Emmy Noether, *Invariante Variationsprobleme* (1918) | [Conservation with fixed time, time transformations, and boundary terms](../LeanSolid/AnalyticalMechanics/Noether.lean) |
+| [Liouville's theorem for Hamiltonian mechanics](LiouvillePhaseVolume/README.md) | Joseph Liouville, *Note sur la Théorie de la Variation des constantes arbitraires* (1838) | [Phase-volume preservation for smooth local Hamiltonian flows](../LeanSolid/AnalyticalMechanics/Liouville.lean) |
 
-Each row records a verified classical result. The individual entries state how much of the original publication is covered. Rivlin and Biot each represent a partial paper formalization.
+Each row records a verified classical result. The individual entries state how much of the original publication is covered.
 
 For each new entry, identify the particular result within the paper, map its quantities and assumptions to Lean, and describe the scope of the existing proof. Link to the library declaration as the source of the proof. These entries are documentation and require no additional Lean imports.

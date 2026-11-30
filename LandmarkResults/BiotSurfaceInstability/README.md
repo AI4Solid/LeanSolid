@@ -26,7 +26,7 @@ The zero incremental traction conditions at \(y=0\) become \(f''+k^2 f=0\) and \
 ## Verified implementation
 
 - [Modal stress equilibrium](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Biot.lean#L1154) connects the incremental stress and surface conditions to the criterion. [Modal necessity](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Biot.lean#L948) takes an arbitrary decaying depth profile at a positive wavenumber. [Modal existence](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Biot.lean#L1011) proves the converse within that class.
-- [Critical stretch](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Applications.lean#L90) gives the unique strictly compressed root and [rigorous decimal bounds](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Applications.lean#L117).
+- [Critical stretch](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Applications.lean#L51) gives the unique strictly compressed root and [rigorous decimal bounds](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Applications.lean#L78).
 - [Real-line Fourier decomposition and reconstruction](../../LeanSolid/ContinuumMechanics/Hyperelasticity/BiotFourier.lean#L133) is an additional LeanSolid result for the reduced stream-function equations. It derives modal equations from the physical-space bulk and boundary equations and recovers the original field pointwise. [Criticality for nonzero localized perturbations](../../LeanSolid/ContinuumMechanics/Hyperelasticity/BiotFourier.lean#L217) gives the same necessary stretch criterion.
 
 The entry covers the stated two-dimensional incremental half-space model. The periodic Fourier series extension remains open. Three-dimensional disturbances and nonlinear post-bifurcation behavior are outside this entry.

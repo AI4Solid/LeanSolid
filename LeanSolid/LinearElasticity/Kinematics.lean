@@ -5,6 +5,7 @@ public import LeanSolid.Math.Calculus.Theorems
 public import LeanSolid.Plane.Airy.Definitions
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 public section
 
@@ -80,18 +81,21 @@ theorem planeCompatibility_of_displacement (u : Vector 2 → Vector 2)
   ring
 
 
-/-- Divergence of the constant-coefficient isotropic stress in Cartesian coordinates. -/
-theorem tensorDivergence_stress_strainField (lam mu : ℝ) (u : Vector n → Vector n)
-    (hu : ∀ i, ContDiff ℝ 2 (fun x => u x i)) (x : Vector n) (i : Fin n) :
+/-- Divergence of the constant-coefficient isotropic stress at a point where
+the displacement components are locally `C²`. -/
+theorem tensorDivergence_stress_strainField_at (lam mu : ℝ) (u : Vector n → Vector n)
+    (x : Vector n) (hu : ∀ i, ContDiffAt ℝ 2 (fun y => u y i) x) (i : Fin n) :
     tensorDivergence (fun y => stress lam mu (strainField u y)) x i =
       mu * laplacian (fun y => u y i) x +
       (lam + mu) * partialDeriv (fun y => ∑ j, partialDeriv (fun z => u z j) j y) i x := by
   classical
   let D (k j : Fin n) := partialDeriv (fun y => u y k) j
   let divU (y : Vector n) := ∑ j, D j j y
-  have hd (k j : Fin n) : Differentiable ℝ (D k j) :=
-    (contDiff_partial (hu k) (k := 1) (by norm_num) j).differentiable one_ne_zero
-  have hdiv : Differentiable ℝ divU := Differentiable.fun_sum (fun j _ => hd j j)
+  have hd (k j : Fin n) : DifferentiableAt ℝ (D k j) x := by
+    have hk : ContDiffAt ℝ 2 (fun y => u y k) x := hu k
+    exact ((hk.fderiv_right (m := 1) (by norm_num)).clm_apply
+      contDiffAt_const).differentiableAt one_ne_zero
+  have hdiv : DifferentiableAt ℝ divU x := DifferentiableAt.fun_sum (fun j _ => hd j j)
   have htrace (y : Vector n) : (strainField u y).trace = divU y := by
     unfold Matrix.trace divU
     apply Finset.sum_congr rfl
@@ -111,16 +115,16 @@ theorem tensorDivergence_stress_strainField (lam mu : ℝ) (u : Vector n → Vec
       partialDeriv (fun y => stress lam mu (strainField u y) i j) j x =
       (if i = j then lam else 0) * partialDeriv divU j x +
         mu * (partialDeriv (D i j) j x + partialDeriv (D j j) i x) := by
-    have h₁ : Differentiable ℝ (fun y => (if i = j then lam else 0) * divU y) :=
-      (differentiable_const _).mul hdiv
-    have hD : Differentiable ℝ (fun y => D i j y + D j i y) := (hd i j).add (hd j i)
-    have h₂ : Differentiable ℝ (fun y => mu * (D i j y + D j i y)) :=
-      (differentiable_const _).mul hD
-    rw [hstress, partial_add h₁ h₂,
-      partial_const_mul _ hdiv, partial_const_mul _ hD,
-      partial_add (hd i j) (hd j i), partial_partial_comm (hu j) i j]
+    have h₁ := hdiv.const_mul (if i = j then lam else 0)
+    have hD : DifferentiableAt ℝ (fun y => D i j y + D j i y) x :=
+      (hd i j).add (hd j i)
+    have h₂ := hD.const_mul mu
+    have hcomm : partialDeriv (D j i) j x = partialDeriv (D j j) i x :=
+      partial_partial_comm_at (hu j) i j
+    rw [hstress, partial_add_at h₁ h₂, partial_const_mul_at _ hdiv,
+      partial_const_mul_at _ hD, partial_add_at (hd i j) (hd j i), hcomm]
   have hsum : partialDeriv divU i x = ∑ j, partialDeriv (D j j) i x := by
-    simp [divU, partialDeriv, fderiv_fun_sum (fun j _ => hd j j x)]
+    simp [divU, partialDeriv, fderiv_fun_sum (fun j _ => hd j j)]
   unfold tensorDivergence laplacian
   simp only [hpartial, mul_add, Finset.sum_add_distrib, ← Finset.mul_sum]
   have hdiag : (∑ j, (if i = j then lam else 0) * partialDeriv divU j x) =
@@ -129,5 +133,13 @@ theorem tensorDivergence_stress_strainField (lam mu : ℝ) (u : Vector n → Vec
   change _ = _ + (lam + mu) * partialDeriv divU i x
   rw [hdiag, hsum]
   ring
+
+/-- Divergence of the constant-coefficient isotropic stress in Cartesian coordinates. -/
+theorem tensorDivergence_stress_strainField (lam mu : ℝ) (u : Vector n → Vector n)
+    (hu : ∀ i, ContDiff ℝ 2 (fun x => u x i)) (x : Vector n) (i : Fin n) :
+    tensorDivergence (fun y => stress lam mu (strainField u y)) x i =
+      mu * laplacian (fun y => u y i) x +
+      (lam + mu) * partialDeriv (fun y => ∑ j, partialDeriv (fun z => u z j) j y) i x :=
+  tensorDivergence_stress_strainField_at lam mu u x (fun j => (hu j).contDiffAt) i
 
 end LeanSolid.LinearElasticity

@@ -1,6 +1,6 @@
 module
 
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.Theorems
+public import LeanSolid.Constitutive.Hyperelasticity.Theorems
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add

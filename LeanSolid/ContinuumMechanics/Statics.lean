@@ -1,6 +1,7 @@
 module
 
 public import LeanSolid.ContinuumMechanics.Definitions
+public import LeanSolid.ContinuumMechanics.SpatialStatics
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import LeanSolid.Math.Calculus.Theorems
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -20,26 +21,31 @@ open scoped Matrix
 
 variable {n : ℕ}
 
-/-- First Piola–Kirchhoff stress. Cauchy stress `σ` is evaluated at the image
-of the reference point. For nonsingular `F` this is `J σ F⁻ᵀ`. -/
+/-- Convert Cauchy stress `σ` at the current point to first Piola–Kirchhoff
+stress at the corresponding reference point. The result maps reference
+normals to spatial tractions per unit reference area. The cofactor formula
+is defined for every `F` and equals `J σ F⁻ᵀ` when `F` is nonsingular. -/
 def firstPiola (F σ : Tensor n) : Tensor n := σ * F.adjugate.transpose
 
-/-- Second Piola–Kirchhoff stress recovered from first Piola stress.
-Its physical interpretation requires a nonsingular `F`. -/
+/-- Recover second Piola–Kirchhoff stress in the reference configuration
+from first Piola stress `P` by pulling its spatial index back with `F⁻¹`.
+Recovery of the original stress from `P = F * S` requires `jacobian F ≠ 0`. -/
 def secondPiola (F P : Tensor n) : Tensor n := F⁻¹ * P
 
-/-- Cauchy stress recovered from first Piola stress where `J ≠ 0`. -/
+/-- Convert first Piola stress `P` at a reference point to Cauchy stress at the
+corresponding current point via `J⁻¹ P Fᵀ`. The conversion requires `J ≠ 0`;
+physical orientation-preserving deformations have `J > 0`. -/
 def cauchyFromPiola (F P : Tensor n) : Tensor n := (jacobian F)⁻¹ • (P * F.transpose)
 
-/-- Force per unit reference area for a supplied reference unit normal. -/
+/-- Spatial force vector per unit reference area, computed by applying first Piola
+stress to a supplied reference unit normal. The caller supplies the unit-normal condition. -/
 def nominalTraction (P : Tensor n) (N : Vector n) : Vector n := Matrix.mulVec P N
 
 /-- Strong force balance in the open reference configuration.
 `b` is force per unit reference volume, and divergence contracts the material index of `P`. -/
 def IsReferenceEquilibriumOn (Ω : Set (Vector n)) (P : Vector n → Tensor n)
     (b : Vector n → Vector n) : Prop :=
-  IsOpen Ω ∧ (∀ i j, DifferentiableOn ℝ (fun X => P X i j) Ω) ∧
-    ∀ X ∈ Ω, tensorDivergence P X + b X = 0
+  IsTensorDivergenceBalancedOn Ω P b
 
 /-- Pointwise angular momentum balance in the absence of body couples. -/
 def IsMomentBalanced (F P : Tensor n) : Prop := (P * F.transpose).transpose = P * F.transpose

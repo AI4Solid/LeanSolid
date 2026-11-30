@@ -7,7 +7,6 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
 @[expose] public section
@@ -345,6 +344,13 @@ private theorem angularResidual_eq_stressTorque (σ : Vector 3 → Tensor 3)
   simp only [map_sub, map_add, map_zero] at h
   rw [tensorDivergence_angularStressFlux σ hσ, add_right_comm, add_sub_right_comm, h, zero_add]
 
+private theorem stressSymmetric_iff_angularResidual_eq_zero (σ : Vector 3 → Tensor 3)
+    (hσ : ∀ i j, Differentiable ℝ (fun x => σ x i j))
+    (x b a : Vector 3) (hLinear : tensorDivergence σ x + b - a = 0) :
+    (σ x).transpose = σ x ↔
+      tensorDivergence (angularStressFlux σ) x + x ⨯₃ b - x ⨯₃ a = 0 := by
+  rw [angularResidual_eq_stressTorque σ hσ x b a hLinear, stressTorqueDensity_eq_zero_iff]
+
 /-- Under the local linear momentum equation and in the absence of body
 couples, the box integral angular balance is equivalent to Cauchy stress
 symmetry throughout the open region. -/
@@ -363,16 +369,8 @@ theorem cauchyStress_symmetric_iff_boxAngularBalance {Ω : Set (Vector 3)} (hΩ 
     (fun x => x ⨯₃ body x) (fun x => x ⨯₃ inertia x)
     (angularStressFlux_differentiable σ hσ) (continuous_angularStressDivergence σ hσ hDiv)
     (continuous_position_cross body hbody) (continuous_position_cross inertia hinertia)]
-  have hEq (x : Vector 3) (hx : x ∈ Ω) :
-      tensorDivergence (angularStressFlux σ) x + x ⨯₃ body x - x ⨯₃ inertia x =
-        stressTorqueDensity (σ x) :=
-    angularResidual_eq_stressTorque σ hσ x _ _ (hLinear x hx)
-  constructor
-  · intro hs x hx
-    rw [hEq x hx]
-    exact (stressTorqueDensity_eq_zero_iff _).mpr (hs x hx)
-  · intro ha x hx
-    exact (stressTorqueDensity_eq_zero_iff _).mp ((hEq x hx).symm.trans (ha x hx))
+  exact forall_congr' fun x => forall_congr' fun hx =>
+    stressSymmetric_iff_angularResidual_eq_zero σ hσ x _ _ (hLinear x hx)
 
 /-- A material particle's specific angular momentum has rate x × a.
 The term v × v vanishes. -/
@@ -517,16 +515,8 @@ theorem cauchyStress_symmetric_iff_imageBoxAngularBalance {Ω : Set (Vector 3)} 
     (fun x => x ⨯₃ body x) (fun x => x ⨯₃ inertia x) (angularStressFlux_differentiable σ hσ)
     (continuous_angularStressDivergence σ hσ hDiv)
     (continuous_position_cross body hBody) (continuous_position_cross inertia hInertia)]
-  have heq (x : Vector 3) (hx : x ∈ χ '' Ω) :
-      tensorDivergence (angularStressFlux σ) x + x ⨯₃ body x - x ⨯₃ inertia x =
-        stressTorqueDensity (σ x) :=
-    angularResidual_eq_stressTorque σ hσ x _ _ (hLinear x hx)
-  constructor
-  · intro h x hx
-    rw [heq x hx]
-    exact (stressTorqueDensity_eq_zero_iff _).mpr (h x hx)
-  · intro h x hx
-    exact (stressTorqueDensity_eq_zero_iff _).mp ((heq x hx).symm.trans (h x hx))
+  exact forall_congr' fun x => forall_congr' fun hx =>
+    stressSymmetric_iff_angularResidual_eq_zero σ hσ x _ _ (hLinear x hx)
 
 /-- Pulling back the spatial torque flux agrees with forming the moment
 of each nominal traction at the current position. -/

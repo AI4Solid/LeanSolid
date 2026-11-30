@@ -35,7 +35,9 @@ theorem leftCauchyGreen_posDef (F : Tensor n) (hJ : jacobian F ≠ 0) :
   simpa only [rightCauchyGreen, leftCauchyGreen, Matrix.transpose_transpose] using
     rightCauchyGreen_posDef F.transpose ht
 
-/-- Principal stretches are the positive square roots of the eigenvalues of C. -/
+/-- Principal stretch values are the nonnegative square roots of the eigenvalues of the
+reference right Cauchy–Green tensor. The index is a spectral label. See
+`LeanSolid.ContinuumMechanics.rightPrincipalBasis` for material eigenvectors. -/
 def principalStretch (F : Tensor n) (i : Fin n) : ℝ :=
   Real.sqrt ((show (rightCauchyGreen F).IsHermitian by
     rw [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial]

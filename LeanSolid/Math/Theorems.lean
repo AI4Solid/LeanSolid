@@ -32,6 +32,11 @@ theorem contract_eq_trace (A B : Tensor n) : contract A B = (A.transpose * B).tr
   rw [Finset.sum_comm]
   rfl
 
+/-- Frobenius contraction as the trace with the transpose on the right. -/
+theorem contract_eq_trace_mul_transpose (A B : Tensor n) :
+    contract A B = (A * B.transpose).trace := by
+  rw [contract_comm A B, contract_eq_trace, Matrix.trace_mul_comm]
+
 /-- Transposing either factor has the same effect on the Frobenius contraction. -/
 theorem contract_transpose_left (A B : Tensor n) :
     contract A.transpose B = contract A B.transpose := by

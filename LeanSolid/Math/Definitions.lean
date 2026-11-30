@@ -7,10 +7,13 @@ public import Mathlib.Basic.Real.Basic
 
 namespace LeanSolid.Math
 
-/-- Vectors in Cartesian coordinates. -/
+/-- Raw vector components in a fixed orthonormal Cartesian basis. The associated
+space and basis are supplied by the calling model. -/
 abbrev Vector (n : ℕ) := Fin n → ℝ
 
-/-- Second-order tensors in a fixed orthonormal Cartesian basis. -/
+/-- Raw matrix components in orthonormal Cartesian bases. For a map between
+two spaces, the row basis is on the output and the column basis is on the input.
+The calling model supplies these bases; the matrix type records the dimensions. -/
 abbrev Tensor (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 
 /-- Symmetric part of a second-order tensor. -/

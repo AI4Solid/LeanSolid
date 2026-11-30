@@ -26,10 +26,10 @@ The columns give force per unit reference area on the three positive cuboid face
 
 | Quantity | LeanSolid representation |
 | --- | --- |
-| Homogeneous shear gradient and unit Jacobian | [simpleShearGradient and jacobian_simpleShearGradient](../../LeanSolid/ContinuumMechanics/Hyperelasticity/RivlinShear.lean#L15) |
-| Two-invariant stored energy and pressure multiplier | [mooneyRivlinEnergy and constrainedEnergy](../../LeanSolid/ContinuumMechanics/Hyperelasticity/Incompressible.lean) |
-| Nominal stress and reference traction | [rivlin_simpleShear_nominalStress](../../LeanSolid/ContinuumMechanics/Hyperelasticity/RivlinShear.lean#L23), [rivlin_simpleShear_faceTraction](../../LeanSolid/ContinuumMechanics/Hyperelasticity/RivlinShear.lean#L69) |
-| Spatial stress with zero normal stress on the shear plane | [rivlin_simpleShear_cauchyStress](../../LeanSolid/ContinuumMechanics/Hyperelasticity/RivlinShear.lean#L52) |
+| Homogeneous shear gradient and unit Jacobian | [simpleShearGradient and jacobian_simpleShearGradient](../../LeanSolid/Constitutive/Hyperelasticity/RivlinShear.lean#L15) |
+| Two-invariant stored energy and pressure multiplier | [mooneyRivlinEnergy and constrainedEnergy](../../LeanSolid/Constitutive/Hyperelasticity/Incompressible.lean) |
+| Nominal stress and reference traction | [rivlin_simpleShear_nominalStress](../../LeanSolid/Constitutive/Hyperelasticity/RivlinShear.lean#L23), [rivlin_simpleShear_faceTraction](../../LeanSolid/Constitutive/Hyperelasticity/RivlinShear.lean#L69) |
+| Spatial stress with zero normal stress on the shear plane | [rivlin_simpleShear_cauchyStress](../../LeanSolid/Constitutive/Hyperelasticity/RivlinShear.lean#L52) |
 
 ## Scope
 

@@ -1,0 +1,25 @@
+module
+
+public import LeanSolid.RigidBody.Theorems
+public import LeanSolid.RigidBody.Grasping
+public import LeanSolid.RigidBody.GraspingAffineFaces
+public import LeanSolid.RigidBody.GraspingAntipodalFriction
+public import LeanSolid.RigidBody.GraspingAxisymmetric
+public import LeanSolid.RigidBody.GraspingBoundary
+public import LeanSolid.RigidBody.GraspingContactCharts
+public import LeanSolid.RigidBody.GraspingContactNormals
+public import LeanSolid.RigidBody.GraspingFaces
+public import LeanSolid.RigidBody.GraspingFriction
+public import LeanSolid.RigidBody.GraspingFrictionLowerBound
+public import LeanSolid.RigidBody.GraspingInscribedBall
+public import LeanSolid.RigidBody.GraspingInvariance
+public import LeanSolid.RigidBody.GraspingMotion
+public import LeanSolid.RigidBody.GraspingPlanar
+public import LeanSolid.RigidBody.GraspingRadialFriction
+public import LeanSolid.RigidBody.GraspingRotation
+public import LeanSolid.RigidBody.GraspingSelection
+public import LeanSolid.RigidBody.GraspingSeparation
+public import LeanSolid.RigidBody.GraspingSeven
+public import LeanSolid.RigidBody.GraspingTangentCone
+public import LeanSolid.RigidBody.Rotation
+public import LeanSolid.RigidBody.RotatingFrame

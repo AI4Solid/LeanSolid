@@ -43,6 +43,39 @@ theorem rectangle_bottom_fixed_poincare {a b L : ℝ} (hL : 0 < L) {u : ℝ → 
   rw [← intervalIntegral.integral_of_le hL.le, ← intervalIntegral.integral_of_le hL.le]
   exact bottom_fixed_slice_poincare hL (hu y) (h₀ y hy)
 
+/-- A slice endpoint estimate gives the corresponding L² estimate on the product face. -/
+theorem face_norm_sq_bound_of_slice_bound {X : Type*} [MeasurableSpace X] {ν : Measure X}
+    [SFinite ν] {L : ℝ} (hL : 0 < L) {u : X → ℝ → ℝ}
+    (z : ℝ)
+    (hslice : ∀ y, L * u y z ^ 2 ≤
+      ∫ x in (0 : ℝ)..L, (1 + L) * u y x ^ 2 + L * deriv (u y) x ^ 2)
+    (ht : MemLp (fun y => u y z) 2 ν)
+    (hv : MemLp (Function.uncurry u) 2 (ν.prod (volume.restrict (Ioc 0 L))))
+    (hd : MemLp (fun p : X × ℝ => deriv (u p.1) p.2) 2
+      (ν.prod (volume.restrict (Ioc 0 L)))) :
+    L * ‖ht.toLp (fun y => u y z)‖ ^ 2 ≤
+      (1 + L) * ‖hv.toLp (Function.uncurry u)‖ ^ 2 +
+        L * ‖hd.toLp (fun p : X × ℝ => deriv (u p.1) p.2)‖ ^ 2 := by
+  have hv' : Integrable (fun p : X × ℝ => u p.1 p.2 ^ 2)
+      (ν.prod (volume.restrict (Ioc 0 L))) := hv.integrable_sq
+  have hbulk : Integrable (fun p : X × ℝ =>
+      (1 + L) * u p.1 p.2 ^ 2 + L * deriv (u p.1) p.2 ^ 2)
+      (ν.prod (volume.restrict (Ioc 0 L))) :=
+    (hv'.const_mul (1 + L)).add (hd.integrable_sq.const_mul L)
+  have hb : L * (∫ y, u y z ^ 2 ∂ν) ≤
+      ∫ p : X × ℝ, (1 + L) * u p.1 p.2 ^ 2 + L * deriv (u p.1) p.2 ^ 2
+        ∂(ν.prod (volume.restrict (Ioc 0 L))) := by
+    rw [← integral_const_mul, integral_prod _ hbulk]
+    apply integral_mono (ht.integrable_sq.const_mul L) hbulk.integral_prod_left
+    intro y
+    change L * u y z ^ 2 ≤ ∫ x in Ioc 0 L, (1 + L) * u y x ^ 2 + L * deriv (u y) x ^ 2
+    rw [← intervalIntegral.integral_of_le hL.le]
+    exact hslice y
+  rw [integral_add (hv'.const_mul (1 + L)) (hd.integrable_sq.const_mul L),
+    integral_const_mul, integral_const_mul] at hb
+  rw [norm_toLp_two_sq ht, norm_toLp_two_sq hv, norm_toLp_two_sq hd]
+  exact hb
+
 /-- The squared top trace norm is controlled by the bulk displacement and normal derivative
 norms for a smooth scalar field on a product domain. -/
 theorem top_face_norm_sq_bound {X : Type*} [MeasurableSpace X] {ν : Measure X}
@@ -54,15 +87,38 @@ theorem top_face_norm_sq_bound {X : Type*} [MeasurableSpace X] {ν : Measure X}
       (ν.prod (volume.restrict (Ioc 0 L)))) :
     L * ‖ht.toLp (fun y => u y L)‖ ^ 2 ≤
       (1 + L) * ‖hv.toLp (Function.uncurry u)‖ ^ 2 +
-        L * ‖hd.toLp (fun p : X × ℝ => deriv (u p.1) p.2)‖ ^ 2 := by
-  have hv' : Integrable (fun p : X × ℝ => u p.1 p.2 ^ 2)
-      (ν.prod (volume.restrict (Ioc 0 L))) := hv.integrable_sq
-  have hb := top_face_trace_bound hL hu ht.integrable_sq
-    ((hv'.const_mul (1 + L)).add (hd.integrable_sq.const_mul L))
-  rw [integral_add (hv'.const_mul (1 + L)) (hd.integrable_sq.const_mul L),
-    integral_const_mul, integral_const_mul] at hb
-  rw [norm_toLp_two_sq ht, norm_toLp_two_sq hv, norm_toLp_two_sq hd]
-  exact hb
+        L * ‖hd.toLp (fun p : X × ℝ => deriv (u p.1) p.2)‖ ^ 2 :=
+  face_norm_sq_bound_of_slice_bound hL L (fun y => endpoint_trace_bound hL (hu y)) ht hv hd
+
+/-- The L² mass of a boundary strip is bounded by its bottom evaluation
+and its normal derivative, with a quadratic factor on the strip width. -/
+theorem bottom_face_layer_norm_sq_bound {X : Type*} [MeasurableSpace X] {ν : Measure X}
+    [SFinite ν] {L : ℝ} (hL : 0 < L) {u : X → ℝ → ℝ}
+    (hu : ∀ y, ContDiff ℝ 1 (u y))
+    (ht : MemLp (fun y => u y 0) 2 ν)
+    (hv : MemLp (Function.uncurry u) 2 (ν.prod (volume.restrict (Ioc 0 L))))
+    (hd : MemLp (fun p : X × ℝ => deriv (u p.1) p.2) 2
+      (ν.prod (volume.restrict (Ioc 0 L)))) :
+    ‖hv.toLp (Function.uncurry u)‖ ^ 2 ≤ 2 * L * ‖ht.toLp (fun y => u y 0)‖ ^ 2 +
+      8 * L ^ 2 * ‖hd.toLp (fun p : X × ℝ => deriv (u p.1) p.2)‖ ^ 2 := by
+  have hnorm : Integrable (fun x : X => ∫ y in Ioc 0 L, deriv (u x) y ^ 2) ν :=
+    hd.integrable_sq.integral_prod_left
+  have hi : (∫ x : X, (∫ y in Ioc 0 L, Function.uncurry u (x, y) ^ 2) ∂ν) ≤
+      ∫ x : X, (2 * L * u x 0 ^ 2 + 8 * L ^ 2 * (∫ y : ℝ in Ioc 0 L, deriv (u x) y ^ 2)) ∂ν := by
+    apply integral_mono hv.integrable_sq.integral_prod_left
+      ((ht.integrable_sq.const_mul (2 * L)).add (hnorm.const_mul (8 * L ^ 2)))
+    intro x
+    change (∫ y in Ioc 0 L, u x y ^ 2) ≤
+      2 * L * u x 0 ^ 2 + 8 * L ^ 2 * ∫ y in Ioc 0 L, deriv (u x) y ^ 2
+    rw [← intervalIntegral.integral_of_le hL.le, ← intervalIntegral.integral_of_le hL.le]
+    exact bottom_slice_layer_bound hL (hu x)
+  rw [integral_add (ht.integrable_sq.const_mul (2 * L)) (hnorm.const_mul (8 * L ^ 2)),
+    integral_const_mul, integral_const_mul] at hi
+  have hdprod : (∫ x : X, (∫ y in Ioc 0 L, deriv (u x) y ^ 2) ∂ν) =
+      ∫ p : X × ℝ, deriv (u p.1) p.2 ^ 2 ∂(ν.prod (volume.restrict (Ioc 0 L))) :=
+    (integral_prod _ hd.integrable_sq).symm
+  rw [← integral_prod _ hv.integrable_sq, hdprod] at hi
+  simpa only [norm_toLp_two_sq hv, norm_toLp_two_sq ht, norm_toLp_two_sq hd] using hi
 
 /-- Summing componentwise trace estimates gives the trace bound for a finite vector of
 displacement components, with the same constant. -/

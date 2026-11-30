@@ -13,6 +13,11 @@ noncomputable section
 
 namespace LeanSolid.Elastostatics.Radial
 
+/-- A displacement proportional to radius gives equal radial and hoop strain. -/
+theorem strain_of_linear_displacement (A : ℝ) {r : ℝ} (hr : r ≠ 0) :
+    deriv (fun s : ℝ => A * s) r = A ∧ (A * r) / r = A :=
+  ⟨by simp, mul_div_cancel_right₀ A hr⟩
+
 variable (lam μ : ℝ)
 
 /-- `σ_r - σ_θ = 2μ (u' - u/r)`. -/

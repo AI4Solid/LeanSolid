@@ -46,7 +46,7 @@ theorem matched_iff (lam mu α R A B : ℝ) (hR : R ≠ 0) (hmod : 3 * lam + 6 *
 /-- Interior total radial and hoop strains are constant and equal. -/
 theorem interior_strain (A : ℝ) {r : ℝ} (hr : r ≠ 0) :
     deriv (fun s : ℝ => A * s) r = A ∧ (A * r) / r = A :=
-  ⟨by simp, mul_div_cancel_right₀ _ hr⟩
+  Radial.strain_of_linear_displacement A hr
 
 theorem interior_stress (lam mu α A : ℝ) {r : ℝ} (hr : r ≠ 0) :
     sphSigR lam mu (A - α) ((A - α) * r) r = (3 * lam + 2 * mu) * (A - α) ∧

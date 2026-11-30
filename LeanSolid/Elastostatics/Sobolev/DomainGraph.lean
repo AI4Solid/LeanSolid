@@ -108,6 +108,19 @@ variable {Ω : Set (Fin n → ℝ)} (hΩ : Bornology.IsBounded Ω)
 def H1 : Submodule ℝ (Jet Ω) :=
   (LinearMap.range (smoothGraph hΩ)).topologicalClosure
 
+/-- The smooth displacement and its gradient as an element of the completed domain graph. -/
+def smoothInH1 : smoothFields n →ₗ[ℝ] H1 hΩ :=
+  (smoothGraph hΩ).codRestrict _
+    (fun w => Submodule.le_topologicalClosure _ (LinearMap.mem_range_self _ w))
+
+@[simp]
+theorem smoothInH1_val (w : smoothFields n) : (smoothInH1 hΩ w).val = smoothGraph hΩ w := rfl
+
+theorem denseRange_smoothInH1 : DenseRange (smoothInH1 hΩ) := by
+  intro U
+  rw [closure_subtype, ← Set.range_comp]
+  exact U.property
+
 /-- Zero-trace model as the closure of the compactly supported smooth pairs. -/
 def zeroTrace : Submodule ℝ (Jet Ω) :=
   (LinearMap.range ((smoothGraph hΩ).comp (testInclusion Ω))).topologicalClosure

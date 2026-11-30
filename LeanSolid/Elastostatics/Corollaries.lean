@@ -20,10 +20,15 @@ theorem weakSolution_smul (c : ℝ) (hu : IsWeakSolution a f u) :
   intro w
   simp only [map_smul, smul_apply, hu w]
 
+/-- Betti reciprocity needs symmetry only on the pair of weak solutions. -/
+theorem betti_of_pairwise_symmetry (hs : a u v = a v u)
+    (hu : IsWeakSolution a f u) (hv : IsWeakSolution a g v) : f v = g u := by
+  rw [← hu v, ← hv u, hs]
+
 /-- Betti reciprocity on one admissible space with a symmetric bilinear form. -/
 theorem betti (hs : ∀ x y, a x y = a y x)
-    (hu : IsWeakSolution a f u) (hv : IsWeakSolution a g v) : f v = g u := by
-  rw [← hu v, ← hv u, hs u v]
+    (hu : IsWeakSolution a f u) (hv : IsWeakSolution a g v) : f v = g u :=
+  betti_of_pairwise_symmetry (hs u v) hu hv
 
 /-- In equilibrium, the load work equals twice the stored quadratic energy. -/
 theorem clapeyron (hu : IsWeakSolution a f u) : f u = 2 * (a u u / 2) := by

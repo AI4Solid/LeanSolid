@@ -1,14 +1,13 @@
 module
 
+public import LeanSolid.ContinuumMechanics.BasedKinematics
+public import LeanSolid.ContinuumMechanics.BasedStatics
+public import LeanSolid.ContinuumMechanics.PrincipalBases
+public import LeanSolid.ContinuumMechanics.Cylindrical
+public import LeanSolid.ContinuumMechanics.CylindricalAxis
 public import LeanSolid.ContinuumMechanics.Corollaries
 public import LeanSolid.ContinuumMechanics.Rates
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.Models
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.Applications
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.RivlinShear
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.BiotFourier
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.VolumetricIsochoric
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.PrincipalStretches
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.Tangent
+public import LeanSolid.ContinuumMechanics.Hyperelasticity
 public import LeanSolid.ContinuumMechanics.Objectivity
 public import LeanSolid.ContinuumMechanics.Balance
 public import LeanSolid.ContinuumMechanics.Polar
@@ -24,18 +23,13 @@ public import LeanSolid.ContinuumMechanics.PiolaFlux
 public import LeanSolid.ContinuumMechanics.PatchTransport
 public import LeanSolid.ContinuumMechanics.Momentum
 public import LeanSolid.ContinuumMechanics.EnergyBalance
-public import LeanSolid.ContinuumMechanics.NewtonianFluid
-public import LeanSolid.ContinuumMechanics.InviscidFlow
+public import LeanSolid.ContinuumMechanics.Fluids
 public import LeanSolid.ContinuumMechanics.Variational
 
 public import LeanSolid.ContinuumMechanics.Mohr
 public import LeanSolid.ContinuumMechanics.Viscoelastic
 public import LeanSolid.ContinuumMechanics.Composites
-public import LeanSolid.ContinuumMechanics.OpenChannel
-public import LeanSolid.ContinuumMechanics.GeotechnicalStrength
+public import LeanSolid.ContinuumMechanics.Geotechnics
 public import LeanSolid.ContinuumMechanics.StressCriteria
-public import LeanSolid.ContinuumMechanics.Hydrostatics
 public import LeanSolid.ContinuumMechanics.Thermoelastic
 public import LeanSolid.ContinuumMechanics.Ellipticity
-public import LeanSolid.ContinuumMechanics.BoundaryLayer
-public import LeanSolid.ContinuumMechanics.Seepage

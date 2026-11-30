@@ -1,6 +1,6 @@
 module
 
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.Theorems
+public import LeanSolid.Constitutive.Hyperelasticity.Theorems
 import Mathlib.Tactic.Abel
 
 @[expose] public section

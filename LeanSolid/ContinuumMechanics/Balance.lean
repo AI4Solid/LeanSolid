@@ -1,6 +1,6 @@
 module
 
-public import LeanSolid.ContinuumMechanics.Hyperelasticity.Theorems
+public import LeanSolid.Constitutive.Hyperelasticity.Theorems
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.Ring
 

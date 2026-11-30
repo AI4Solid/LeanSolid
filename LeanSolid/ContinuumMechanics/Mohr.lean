@@ -186,7 +186,9 @@ theorem abs_tau'_le : |s.tau' θ| ≤ s.radius :=
     nlinarith [s.mohr_circle θ, s.radius_sq, sq_nonneg (s.sigmaX' θ - s.center)])
 
 /-- The **principal angle** `θ_p = ½ arg ((σx - σy)/2 + i τxy)`, so that
-`cos 2θ_p = ((σx - σy)/2)/R` and `sin 2θ_p = τxy/R`. -/
+`cos 2θ_p = ((σx - σy)/2)/R` and `sin 2θ_p = τxy/R` for nonzero radius.
+The angle is measured from the original Cartesian x axis to the major
+principal axis. If the radius vanishes, all directions are principal. -/
 noncomputable def principalAngle : ℝ := Complex.arg ⟨(s.σx - s.σy) / 2, s.τxy⟩ / 2
 
 /-- `R cos 2θ_p = (σx - σy)/2`. -/

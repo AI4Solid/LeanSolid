@@ -44,10 +44,8 @@ theorem matched_iff (lam mu α R A B : ℝ) (hR : R ≠ 0) (hmod : lam + 2 * mu 
 
 /-- For u = Ar the two total in-plane normal strains are constant and equal. -/
 theorem interior_strain (A : ℝ) {r : ℝ} (hr : r ≠ 0) :
-    deriv (fun s : ℝ => A * s) r = A ∧ (A * r) / r = A := by
-  constructor
-  · simp
-  · exact mul_div_cancel_right₀ A hr
+    deriv (fun s : ℝ => A * s) r = A ∧ (A * r) / r = A :=
+  strain_of_linear_displacement A hr
 
 /-- The eigenstrain shifts both interior in-plane normal stresses by the same amount.
 The interior traction is constant, so radial equilibrium holds. -/

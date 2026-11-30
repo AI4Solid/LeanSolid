@@ -67,7 +67,8 @@ open LeanSolid.Math
 
 variable {n : ℕ}
 
-def grad (h : Vector n → ℝ) (x : Vector n) : Vector n := fun i => partialDeriv h i x
+/-- Cartesian gradient of the hydraulic head. -/
+def grad (h : Vector n → ℝ) (x : Vector n) : Vector n := coordinateGradient h x
 
 /-! ### Darcy's law and the seepage equation -/
 

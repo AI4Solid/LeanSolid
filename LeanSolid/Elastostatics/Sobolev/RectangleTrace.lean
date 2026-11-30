@@ -126,6 +126,31 @@ theorem derivativeMap_ae {a b L : ℝ} (u : smoothFixed a b) (v : ℝ × ℝ) :
 noncomputable def topEvaluation (a b L : ℝ) : Trials a b →ₗ[ℝ] Vec (Edge a b) :=
   components (topMap a b L)
 
+/-- The L² top evaluation is represented by the pointwise top values. -/
+theorem topEvaluation_ae {a b L : ℝ} (u : Trials a b) (i : Fin 2) :
+    ⇑(topEvaluation a b L u i) =ᵐ[volume.restrict (Icc a b)] fun x => (u i).val (x, L) := by
+  have hc : Continuous (fun x : ℝ => (u i).val (x, L)) :=
+    (u i).property.1.continuous.comp (continuous_id.prodMk continuous_const)
+  have hf := (memLp_two_iff_integrable_sq
+    (μ := volume.restrict (Icc a b)) hc.aestronglyMeasurable).2
+    ((hc.pow 2).continuousOn.integrableOn_compact isCompact_Icc)
+  change ⇑(hf.toLp _) =ᵐ[_] _
+  exact hf.coeFn_toLp
+
+/-- A trial with zero pointwise displacement along the top has zero top evaluation. -/
+theorem topEvaluation_eq_zero {a b L : ℝ} (u : Trials a b)
+    (hu : ∀ i x, (u i).val (x, L) = 0) : topEvaluation a b L u = 0 := by
+  apply PiLp.ext
+  intro i
+  change topMap a b L (u i) = 0
+  unfold topMap toLpLinear
+  have hzero : (fun x : ℝ => (u i).val (x, L)) = 0 := funext (hu i)
+  have hmem : MemLp (0 : ℝ → ℝ) 2 (volume.restrict (Icc a b)) := MemLp.zero
+  have hf : MemLp (fun x : ℝ => (u i).val (x, L)) 2 (volume.restrict (Icc a b)) := by
+    rw [hzero]
+    exact hmem
+  exact (toLp_congr hf hmem hzero).trans (MemLp.toLp_zero hmem)
+
 /-- Completed bulk graph of the smooth bottom-fixed trial functions. -/
 @[expose] noncomputable def bottomFixedSpace (a b L : ℝ) : Submodule ℝ (Graph a b L) :=
   (LinearMap.range (trialGraph a b L)).topologicalClosure
@@ -184,6 +209,12 @@ bottom-fixed rectangular space. -/
 noncomputable def topTractionLoad {a b L : ℝ} (hL : 0 < L) (t : Vec (Edge a b)) :
     bottomFixedSpace a b L →L[ℝ] ℝ :=
   (innerSL ℝ t).comp (topTrace hL)
+
+/-- The top traction load is the L² pairing with the rectangular top trace. -/
+theorem topTractionLoad_apply {a b L : ℝ} (hL : 0 < L) (t : Vec (Edge a b))
+    (u : bottomFixedSpace a b L) :
+    topTractionLoad hL t u = ⟪t, topTrace hL u⟫_ℝ := by
+  rw [topTractionLoad, ContinuousLinearMap.comp_apply, innerSL_apply_apply]
 
 /-- The normal derivative controls both displacement components on smooth bottom-fixed trials. -/
 theorem trial_normal_poincare {a b L : ℝ} (hL : 0 < L) (u : Trials a b) :
