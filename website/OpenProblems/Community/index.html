@@ -32,6 +32,7 @@
               <th scope="col">Problem</th>
               <th scope="col">Contributor</th>
               <th scope="col">Solution status</th>
+              <th scope="col">Date added</th>
             </tr>
           </thead>
           <tbody>
@@ -39,12 +40,20 @@
               <th scope="row"><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CommunityProblems/buckling-mode-for-bimodular-plate.md">Buckling Mode for bimodular plate</a></th>
               <td><a href="https://github.com/ssong26">ssong26</a></td>
               <td>Partially solved</td>
+              <td><time datetime="2026-11-30">2026-11-30</time></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CommunityProblems/t-stress-for-pressurized-cracks.md">T-Stress and Path Stability of Pressurized Cracks</a></th>
+              <td><a href="https://github.com/ssong26">ssong26</a></td>
+              <td>Partially solved</td>
+              <td><time datetime="2026-11-30">2026-11-30</time></td>
             </tr>
             <!-- Copy this example when adding a problem.
             <tr>
               <th scope="row"><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CommunityProblems/short-problem-name.md">Problem title</a></th>
               <td>Contributor name</td>
               <td>Open</td>
+              <td><time datetime="YYYY-MM-DD">YYYY-MM-DD</time></td>
             </tr>
             -->
           </tbody>
@@ -58,7 +67,7 @@
       <ol class="updates compact">
         <li>Fork <a href="https://github.com/AI4Solid/LeanSolid/fork">LeanSolid on GitHub</a>, clone your fork, and create a branch from <code>main</code>, for example <code>community/short-problem-name</code>.</li>
         <li>Copy the <a href="https://github.com/AI4Solid/LeanSolid/blob/main/CommunityProblems/TEMPLATE.md">problem template</a> to <code>CommunityProblems/short-problem-name.md</code>. Describe the question, the assumptions, and the literature you checked.</li>
-        <li>Add a row to <code>website/OpenProblems/Community/index.html</code> using the example in its source. Match the title, contributor, and solution status to the Markdown record. Link the title to the record on <code>AI4Solid/LeanSolid</code>’s <code>main</code> branch.</li>
+        <li>Add a row to <code>website/OpenProblems/Community/index.html</code> using the example in its source. Match the title, contributor, solution status, and initial submission date to the Markdown record. Link the title to the record on <code>AI4Solid/LeanSolid</code>’s <code>main</code> branch.</li>
         <li>Commit both files, push your branch to your fork with <code>git push -u origin community/short-problem-name</code>, and <a href="https://github.com/AI4Solid/LeanSolid/compare">open a pull request</a> against <code>AI4Solid/LeanSolid:main</code>.</li>
       </ol>
       <p class="compact">Maintainers review the problem statement, references, and proposed solution status in the pull request. After approval and merge, GitHub Pages publishes the list update. To report progress later, open a pull request updating the Markdown record and its list entry if the status changes.</p>
