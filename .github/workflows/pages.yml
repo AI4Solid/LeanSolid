@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'website/**'
+      - 'LeanSolid.lean'
+      - 'LeanSolid/**'
+      - 'scripts/generate_library_map.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -22,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/generate_library_map.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Map | LeanSolid</title>
+  <meta name="description" content="Explore the modules and import relationships in LeanSolid.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/LibraryMap/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="map.css">
+  <script defer src="modules.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/LeanSolid/">LeanSolid</a><nav class="nav" aria-label="Main navigation"><a href="../">LeanSolid home</a><a href="../OpenProblems/">OpenProblems</a><a href="https://github.com/AI4Solid/LeanSolid">GitHub</a></nav></div></header>
+<main id="content">
+  <section class="map-heading wrap">
+    <h1>Library Map</h1>
+    <p>Explore the imports that connect LeanSolid’s mechanics areas.</p>
+  </section>
+  <div class="wrap map-layout">
+    <figure class="map-figure">
+      <svg id="library-graph" viewBox="0 0 760 620" role="group" aria-label="Interactive LeanSolid import graph"></svg>
+      <figcaption>Choose an area to highlight its connections. Larger nodes contain more modules. Arrows point from the importing area to its dependency.</figcaption>
+      <noscript><p>Enable JavaScript to explore the map, or browse the <a href="https://github.com/AI4Solid/LeanSolid/blob/main/LeanSolid.lean">LeanSolid entry points</a>.</p></noscript>
+    </figure>
+    <aside class="map-panel" id="module-details" aria-labelledby="area-title">
+      <label for="area-picker">Mechanics area</label>
+      <select id="area-picker"></select>
+      <h2 id="area-title" aria-live="polite"></h2>
+      <p id="area-summary"></p>
+      <div id="area-details"></div>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid">Website source</a></div></footer>
+</body>
+</html>
