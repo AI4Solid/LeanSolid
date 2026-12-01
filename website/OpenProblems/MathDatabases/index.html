@@ -14,20 +14,29 @@
 <main id="content">
   <section class="hero">
     <div class="wrap">
-      <h1>Math Problem Databases</h1>
+      <h1 id="page-title">Math Problem Databases</h1>
       <a class="secondary" href="../">Back to OpenProblems</a>
     </div>
   </section>
-  <section aria-label="Math Problem Databases">
-    <div class="wrap grid">
-      <a class="card source-card" href="https://amathr.org/problems/">
-        <h2>AMR Problem Lists</h2>
-        <p>A subject index of published problem collections in analysis, applied mathematics, and other fields.</p>
-      </a>
-      <a class="card source-card" href="https://mathdb.com/">
-        <h2>MathDB</h2>
-        <p>A community database of mathematical conjectures, open problems, and related results.</p>
-      </a>
+  <section aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="problem-table-scroll" role="region" aria-labelledby="page-title" tabindex="0">
+        <table class="problem-table community-problem-table" aria-labelledby="page-title">
+          <thead>
+            <tr><th scope="col">Database</th><th scope="col">Description</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://amathr.org/problems/">AMR Problem Lists</a></th>
+              <td>A subject index of published problem collections in analysis, applied mathematics, and other fields.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://mathdb.com/">MathDB</a></th>
+              <td>A community database of mathematical conjectures, open problems, and related results.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </main>
