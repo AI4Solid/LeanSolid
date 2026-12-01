@@ -2,6 +2,10 @@
 
 <!-- metrics-paper: partial -->
 
+**Field:** Micromechanics
+
+**Brief description:** A circular inclusion with uniform dilatational eigenstrain has uniform interior strain.
+
 **Primary reference.** J. D. Eshelby, *The determination of the elastic field of an ellipsoidal inclusion, and related problems*, *Proceedings of the Royal Society of London. Series A*, 241(1226), 376–396 (1957). The result associated with this entry is the uniform interior strain induced by a homogeneous transformation strain in an ellipsoidal inclusion. [Original paper](https://doi.org/10.1098/rspa.1957.0133)
 
 ## From the classical statement to Lean

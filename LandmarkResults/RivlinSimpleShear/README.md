@@ -2,6 +2,10 @@
 
 <!-- metrics-paper: partial -->
 
+**Field:** Hyperelasticity
+
+**Brief description:** Derives nominal and Cauchy stresses for incompressible simple shear.
+
 **Primary reference.** R. S. Rivlin, *Large elastic deformations of isotropic materials IV. Further developments of the general theory*, *Philosophical Transactions of the Royal Society of London. Series A*, 241(835), 379–397 (1948). One application in the paper derives the surface forces needed for simple shear of a cuboid. [Original paper](https://doi.org/10.1098/rsta.1948.0024)
 
 **Formalization status.** Verified classical result within the stated scope. Partial coverage of the paper.

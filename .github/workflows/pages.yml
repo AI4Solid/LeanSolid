@@ -7,7 +7,9 @@ on:
       - 'website/**'
       - 'LeanSolid.lean'
       - 'LeanSolid/**'
+      - 'LandmarkResults/**'
       - 'scripts/generate_library_map.py'
+      - 'scripts/generate_landmark_page.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/generate_library_map.py
+      - run: python3 scripts/generate_landmark_page.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

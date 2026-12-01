@@ -2,6 +2,10 @@
 
 <!-- metrics-paper: partial -->
 
+**Field:** Rigid-body mechanics
+
+**Brief description:** Gives lower bounds on the contacts needed to immobilize a rigid body.
+
 Xanthippi Markenscoff, Luqun Ni, and Christos H. Papadimitriou, *The Geometry of Grasping*, The International Journal of Robotics Research 9(1), 61–74 (1990). [Publisher abstract and DOI](https://doi.org/10.1177/027836499000900102)
 
 A local copy supplied for this project was consulted. The PDF is kept outside the repository.

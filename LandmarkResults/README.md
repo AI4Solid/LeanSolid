@@ -14,4 +14,4 @@ This index connects classical results in solid and rigid-body mechanics to their
 
 Each row records a verified classical result. The individual entries state how much of the original publication is covered.
 
-For each new entry, identify the particular result within the paper, map its quantities and assumptions to Lean, and describe the scope of the existing proof. Link to the library declaration as the source of the proof. These entries are documentation and require no additional Lean imports.
+For each new entry, identify the particular result within the paper, map its quantities and assumptions to Lean, and describe the scope of the existing proof. Link to the library declaration as the source of the proof. In the entry README, include a `**Field:**` line, a one-sentence `**Brief description:**` line, and the coverage marker used to generate the website. These entries are documentation and require no additional Lean imports.

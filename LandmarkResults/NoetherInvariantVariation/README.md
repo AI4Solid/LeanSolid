@@ -2,6 +2,10 @@
 
 <!-- metrics-paper: partial -->
 
+**Field:** Analytical mechanics
+
+**Brief description:** Connects invariance of a Lagrangian action to a conserved quantity.
+
 **Primary reference.** Emmy Noether, *Invariante Variationsprobleme*, Nachrichten von der Königlichen Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-physikalische Klasse (1918), pp. 235–257. [German facsimile and transcription](https://de.wikisource.org/wiki/Index:InvarianteVariationsprobleme.djvu) · [English translation by M. A. Tavel](https://arxiv.org/abs/physics/0503066)
 
 ## From the classical statement to Lean

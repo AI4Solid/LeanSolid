@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from generate_landmark_page import read_landmarks
+
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKDOWN = ROOT / "README.md"
@@ -86,15 +88,7 @@ def collect_metrics() -> dict[str, str]:
     library_files = [ROOT / "LeanSolid.lean", *(ROOT / "LeanSolid").rglob("*.lean")]
     lines = sum(count_lean_lines(file.read_text(encoding="utf-8-sig")) for file in library_files)
 
-    index = (ROOT / "LandmarkResults/README.md").read_text(encoding="utf-8")
-    entries = re.findall(r"^\| \[[^\]]+\]\(([^)]+/README\.md)\)", index, re.MULTILINE)
-    coverage = []
-    for entry in dict.fromkeys(entries):
-        path = ROOT / "LandmarkResults" / entry
-        markers = re.findall(r"<!-- metrics-paper: (complete|partial) -->", path.read_text(encoding="utf-8"))
-        if len(markers) != 1:
-            raise SystemExit(f"Expected one metrics-paper coverage marker in {path}")
-        coverage.append(markers[0])
+    coverage = [entry[3] for entry in read_landmarks()]
     registry = RegistryRows()
     registry.feed((ROOT / "website/OpenProblems/index.html").read_text(encoding="utf-8"))
     return {

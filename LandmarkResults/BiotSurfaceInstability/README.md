@@ -2,6 +2,10 @@
 
 <!-- metrics-paper: partial -->
 
+**Field:** Elastic instability
+
+**Brief description:** Identifies the onset of surface wrinkling under plane-strain compression.
+
 **Primary reference.** M. A. Biot, *Surface instability of rubber in compression*, *Applied Scientific Research, Section A*, 12, 168–182 (1963). This entry verifies the critical stretch criterion for a plane-strain surface mode in an incompressible neo-Hookean half-space. [Original paper](https://doi.org/10.1007/BF03184638)
 
 **Formalization status.** Verified classical result within the stated scope. Partial coverage of the paper.
