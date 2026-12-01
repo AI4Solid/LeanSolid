@@ -1,7 +1,6 @@
 """Refresh LeanSolid's README and website metrics from the current library."""
 
 import argparse
-from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
@@ -55,24 +54,6 @@ def count_lean_lines(source: str) -> int:
     return lines + has_code
 
 
-class RegistryRows(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.in_registry = False
-        self.rows = 0
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "table":
-            self.in_registry = attrs.get("aria-labelledby") == "problems"
-        elif self.in_registry and tag == "th" and attrs.get("scope") == "row":
-            self.rows += 1
-
-    def handle_endtag(self, tag):
-        if tag == "table":
-            self.in_registry = False
-
-
 def collect_metrics() -> dict[str, str]:
     result = subprocess.run(
         ["lake", "lean", "scripts/ProjectMetrics.lean"], cwd=ROOT,
@@ -89,15 +70,12 @@ def collect_metrics() -> dict[str, str]:
     lines = sum(count_lean_lines(file.read_text(encoding="utf-8-sig")) for file in library_files)
 
     coverage = [entry[3] for entry in read_landmarks()]
-    registry = RegistryRows()
-    registry.feed((ROOT / "website/OpenProblems/index.html").read_text(encoding="utf-8"))
     return {
         "declarations": f"{declarations:,}",
         "verified": f"{verified:,} / {total:,}",
         "papers": f"{coverage.count('complete')} complete · {coverage.count('partial')} partial",
         "landmarks": f"{len(coverage):,}",
         "lines": f"{lines:,}",
-        "problems": f"{registry.rows:,}",
     }
 
 

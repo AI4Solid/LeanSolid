@@ -12,3 +12,4 @@ public import LeanSolid.LinearElasticity.Rigid
 public import LeanSolid.LinearElasticity.Compatibility
 public import LeanSolid.LinearElasticity.Cartesian
 public import LeanSolid.LinearElasticity.CartesianCompatibility
+public import LeanSolid.LinearElasticity.PressurizedCylinder

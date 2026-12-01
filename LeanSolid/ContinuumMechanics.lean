@@ -5,6 +5,8 @@ public import LeanSolid.ContinuumMechanics.BasedStatics
 public import LeanSolid.ContinuumMechanics.PrincipalBases
 public import LeanSolid.ContinuumMechanics.Cylindrical
 public import LeanSolid.ContinuumMechanics.CylindricalAxis
+public import LeanSolid.ContinuumMechanics.Spherical
+public import LeanSolid.ContinuumMechanics.SphericalCenter
 public import LeanSolid.ContinuumMechanics.Corollaries
 public import LeanSolid.ContinuumMechanics.Rates
 public import LeanSolid.ContinuumMechanics.Hyperelasticity

@@ -3,6 +3,8 @@ module
 public import LeanSolid.Math.BasedComponents
 public import LeanSolid.Math.BoundedMultiplier
 public import LeanSolid.Math.Calculus.FaceTraceL2
+public import LeanSolid.Math.Calculus.FrameDivergence
+public import LeanSolid.Math.Calculus.MovingFrameDivergence
 public import LeanSolid.Math.Calculus.PoincareStar
 public import LeanSolid.Math.Calculus.TensorPath
 public import LeanSolid.Math.Calculus.Theorems

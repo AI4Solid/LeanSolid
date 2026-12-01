@@ -61,9 +61,11 @@ Public topic imports are `LeanSolid.ContinuumMechanics.Fluids` for fluid mechani
 - [Material symmetry reductions](LeanSolid/Constitutive/LinearElasticity/Cubic.lean) use reflections in material axes to obtain the nine-constant orthotropic form and add cyclic permutation symmetry to obtain the three-constant cubic form. The cubic quadratic form splits into volumetric, deviatoric-normal, and shear contributions, yielding `C₁₁ + 2C₁₂ > 0`, `C₁₁ − C₁₂ > 0`, and `C₄₄ > 0` as necessary and sufficient conditions. [Crystal stability criteria](https://doi.org/10.1103/PhysRevB.90.224104)
 - The general energy-positivity theorem connects to Mathlib's `Matrix.PosDef`. Closed-form orthotropic criteria and transverse isotropy remain to be formalized. [Hyperelastic tangent results](LeanSolid/Constitutive/Hyperelasticity/Tangent.lean) include the Saint Venant--Kirchhoff finite-strain tangent, a compression example with negative rank-one work, and the isochoric neo-Hookean first Piola increment. The [Lamé ellipticity criterion](LeanSolid/ContinuumMechanics/Ellipticity.lean) covers the linear acoustic tensor.
 
-## Assumptions and open work
+The [solid cylinder benchmark](LeanSolid/LinearElasticity/PressurizedCylinder.lean)
+verifies an affine displacement for uniform lateral pressure and traction-free
+ends, including Cartesian equilibrium on the axis.
 
-- **Pending axisymmetric benchmark.** Verify a solid circular cylinder in small-strain isotropic elasticity under uniform lateral pressure with traction-free ends. Use the existing axisymmetric balance reduction, axis regularity, and Cauchy traction results to check the benchmark against the three-dimensional equations and boundary conditions. [Axisymmetric balance and traction](LeanSolid/ContinuumMechanics/Cylindrical.lean) · [Axis regularity](LeanSolid/ContinuumMechanics/CylindricalAxis.lean)
+## Assumptions and open work
 
 - The [upstream attribution record](docs/LINEAR_ELASTICITY_UPSTREAM.md) identifies the pinned lean-mechanics revision, source files, and the LeanSolid adaptations used for Linear Elasticity 1.
 

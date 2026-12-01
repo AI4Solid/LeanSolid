@@ -1,21 +1,14 @@
 module
 
-public import LeanSolid.Math.BasedComponents
-public import LeanSolid.ContinuumMechanics.SpatialStatics
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Prod
+public import LeanSolid.ContinuumMechanics.Cylindrical.Divergence
+public import LeanSolid.ContinuumMechanics.BasedStatics
+import LeanSolid.Math.Calculus.MovingFrameDivergence
+import Mathlib.Tactic.FinCases
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! # Cylindrical coordinates and the moving orthonormal basis
-
-The parametrization and the basis use the order radial, circumferential, axial.
-The angle is a local coordinate away from the axis. Its coordinate tangent has
-length `r` for `0 < r`.
--/
+/-! # Axisymmetric stress, traction, and equilibrium -/
 
 @[expose] public section
 
@@ -25,134 +18,10 @@ open LeanSolid.Math
 open scoped RealInnerProductSpace Topology
 open Filter
 
-/-- Cartesian components of the point parametrized by radius, angle, and height. -/
-noncomputable def position (r theta z : ℝ) : LeanSolid.Math.Vector 3 :=
-  ![r * Real.cos theta, r * Real.sin theta, z]
-
-/-- Unit radial direction in the fixed Cartesian basis. -/
-noncomputable def radial (theta : ℝ) : LeanSolid.Math.Vector 3 :=
-  ![Real.cos theta, Real.sin theta, 0]
-
-/-- Unit circumferential direction in the fixed Cartesian basis. -/
-noncomputable def circumferential (theta : ℝ) : LeanSolid.Math.Vector 3 :=
-  ![-Real.sin theta, Real.cos theta, 0]
-
-/-- Unit axial direction in the fixed Cartesian basis. -/
-noncomputable def axial : LeanSolid.Math.Vector 3 := ![0, 0, 1]
-
-/-- The three physical unit directions, represented as Euclidean vectors. -/
-noncomputable def directions (theta : ℝ) (i : Fin 3) : EuclideanSpace ℝ (Fin 3) :=
-  WithLp.toLp 2 (![radial theta, circumferential theta, axial] i)
-
-theorem directions_orthonormal (theta : ℝ) : Orthonormal ℝ (directions theta) := by
-  rw [orthonormal_iff_ite]
-  intro i j
-  rw [PiLp.inner_apply]
-  fin_cases i <;> fin_cases j <;>
-    simp [directions, radial, circumferential, axial, Fin.sum_univ_succ, pow_two] <;>
-      nlinarith [Real.sin_sq_add_cos_sq theta]
-
-/-- The cylindrical orthonormal basis at a specified angle. Its angles describe
-points off the axis when it is used as a spatial frame. -/
-noncomputable def basis (theta : ℝ) : OrthonormalBasis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3)) :=
-  OrthonormalBasis.mk (directions_orthonormal theta)
-    ((directions_orthonormal theta).linearIndependent.span_eq_top_of_card_eq_finrank (by simp)).ge
-
-@[simp] theorem basis_apply (theta : ℝ) (i : Fin 3) :
-    basis theta i = directions theta i :=
-  congrFun (OrthonormalBasis.coe_mk _ _) i
-
-/-- The radial unit vector rotates into the circumferential unit vector. -/
-theorem hasDerivAt_radial (theta : ℝ) (i : Fin 3) :
-    HasDerivAt (fun t => radial t i) (circumferential theta i) theta := by
-  fin_cases i
-  · exact Real.hasDerivAt_cos theta
-  · exact Real.hasDerivAt_sin theta
-  · simpa [radial, circumferential] using (hasDerivAt_const theta (0 : ℝ))
-
-/-- The circumferential unit vector rotates into the negative radial direction. -/
-theorem hasDerivAt_circumferential (theta : ℝ) (i : Fin 3) :
-    HasDerivAt (fun t => circumferential t i) (-radial theta i) theta := by
-  fin_cases i
-  · exact (Real.hasDerivAt_sin theta).neg
-  · exact Real.hasDerivAt_cos theta
-  · simpa [radial, circumferential] using (hasDerivAt_const theta (0 : ℝ))
-
-/-- The angular coordinate tangent is radius times the physical unit direction. -/
-theorem hasDerivAt_position_angle (r theta z : ℝ) (i : Fin 3) :
-    HasDerivAt (fun t => position r t z i) (r * circumferential theta i) theta := by
-  fin_cases i
-  · exact (Real.hasDerivAt_cos theta).const_mul r
-  · exact (Real.hasDerivAt_sin theta).const_mul r
-  · simpa [position, circumferential] using (hasDerivAt_const theta z)
-
-theorem hasDerivAt_position_radius (r theta z : ℝ) :
-    HasDerivAt (fun s => position s theta z) (radial theta) r := by
-  apply hasDerivAt_pi.mpr
-  intro i
-  fin_cases i
-  · simpa [position, radial] using (hasDerivAt_id r).mul_const (Real.cos theta)
-  · simpa [position, radial] using (hasDerivAt_id r).mul_const (Real.sin theta)
-  · simpa [position, radial] using (hasDerivAt_const r z)
-
-theorem hasDerivAt_position_height (r theta z : ℝ) :
-    HasDerivAt (position r theta) axial z := by
-  apply hasDerivAt_pi.mpr
-  intro i
-  fin_cases i
-  · exact hasDerivAt_const z (r * Real.cos theta)
-  · exact hasDerivAt_const z (r * Real.sin theta)
-  · exact hasDerivAt_id z
-
-/-- Resolve a Cartesian unit vector into the cylindrical unit directions at an angle. -/
-theorem cartesianUnit_eq (theta : ℝ) (j : Fin 3) :
-    (Pi.single j (1 : ℝ) : LeanSolid.Math.Vector 3) =
-      radial theta j • radial theta + circumferential theta j • circumferential theta +
-        axial j • axial := by
-  funext k
-  fin_cases j <;> fin_cases k <;>
-    simp [radial, circumferential, axial] <;>
-    nlinarith [Real.sin_sq_add_cos_sq theta]
-
-/-- Cartesian divergence resolved along the three cylindrical unit directions.
-This evaluates derivatives of the Cartesian stress, so the angular term still
-includes the change in the stress basis. -/
-theorem tensorDivergence_eq_directional (A : LeanSolid.Math.Vector 3 → Tensor 3)
-    (x : LeanSolid.Math.Vector 3) (theta : ℝ) (i : Fin 3) :
-    tensorDivergence A x i =
-      (∑ j, fderiv ℝ (fun y => A y i j) x (radial theta) * radial theta j) +
-      (∑ j, fderiv ℝ (fun y => A y i j) x (circumferential theta) * circumferential theta j) +
-      (∑ j, fderiv ℝ (fun y => A y i j) x axial * axial j) := by
-  simp only [tensorDivergence, partialDeriv, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [cartesianUnit_eq theta j]
-  simp [mul_comm]
-
-/-- At nonzero radius, the Cartesian divergence can be evaluated by derivatives
-along the three coordinate curves. The angular derivative is divided by radius. -/
-theorem tensorDivergence_eq_chart (A : LeanSolid.Math.Vector 3 → Tensor 3)
-    (r theta z : ℝ) (hr : r ≠ 0) (i : Fin 3)
-    (hA : ∀ j, DifferentiableAt ℝ (fun x => A x i j) (position r theta z)) :
-    tensorDivergence A (position r theta z) i =
-      (∑ j, deriv (fun s => A (position s theta z) i j) r * radial theta j) +
-      (∑ j, (deriv (fun t => A (position r t z) i j) theta / r) * circumferential theta j) +
-      (∑ j, deriv (fun s => A (position r theta s) i j) z * axial j) := by
-  have hAngle : HasDerivAt (fun t => position r t z) (r • circumferential theta) theta :=
-    hasDerivAt_pi.mpr fun j => hasDerivAt_position_angle r theta z j
-  have hRad (j : Fin 3) := ((hA j).hasFDerivAt.comp_hasDerivAt r
-    (hasDerivAt_position_radius r theta z)).deriv
-  have hAx (j : Fin 3) := ((hA j).hasFDerivAt.comp_hasDerivAt z
-    (hasDerivAt_position_height r theta z)).deriv
-  have hCirc (j : Fin 3) :
-      fderiv ℝ (fun x => A x i j) (position r theta z) (circumferential theta) =
-        deriv (fun t => A (position r t z) i j) theta / r := by
-    have h := ((hA j).hasFDerivAt.comp_hasDerivAt theta hAngle).deriv
-    apply (eq_div_iff hr).2
-    simpa [Function.comp_def, smul_eq_mul, mul_comm] using h.symm
-  rw [tensorDivergence_eq_directional A _ theta i]
-  simp_rw [hCirc, ← hRad, ← hAx]
-  rfl
+/-- Cauchy stress components in the cylindrical frame at the given angle. -/
+noncomputable def axisymmetricStressBased (rr hoop zz rz theta : ℝ) :
+    BasedMatrix (basis theta).toBasis (basis theta).toBasis :=
+  ⟨!![rr, 0, rz; 0, hoop, 0; rz, 0, zz]⟩
 
 /-- Cartesian stress of a symmetric axisymmetric state with no circumferential
 shear. The inputs are radial, hoop, axial and radial–axial stress components. -/
@@ -169,16 +38,27 @@ theorem hasDerivAt_axisymmetricStress_angle (rr hoop zz rz theta : ℝ) (i j : F
       ((rr - hoop) * (circumferential theta i * radial theta j +
         radial theta i * circumferential theta j) +
         rz * (circumferential theta i * axial j + axial i * circumferential theta j)) theta := by
-  have er := hasDerivAt_radial theta
-  have et := hasDerivAt_circumferential theta
-  have ez (k : Fin 3) := hasDerivAt_const theta (axial k)
-  have h := ((((er i).mul (er j)).const_mul rr).add
-    (((et i).mul (et j)).const_mul hoop)).add
-    (hasDerivAt_const theta (zz * (axial i * axial j))) |>.add
-    (((er i).mul (ez j)).add ((ez i).mul (er j)) |>.const_mul rz)
+  let Q (t : ℝ) : Tensor 3 :=
+    Matrix.of fun m l => (![radial t, circumferential t, axial] l) m
+  let D : Tensor 3 :=
+    Matrix.of fun m l => (![circumferential theta, -radial theta, 0] l) m
+  let S := (axisymmetricStressBased rr hoop zz rz theta).components
+  have hQ : HasTensorDerivAt Q D theta := by
+    intro m l
+    fin_cases l
+    · exact hasDerivAt_radial theta m
+    · exact hasDerivAt_circumferential theta m
+    · exact hasDerivAt_const theta (axial m)
+  have hRep (t : ℝ) : axisymmetricStress rr hoop zz rz t = Q t * S * (Q t).transpose := by
+    ext m l
+    simp [axisymmetricStress, Q, S, axisymmetricStressBased, Function.swap, Matrix.mul_apply, Matrix.vecMulVec_apply,
+      Fin.sum_univ_succ, smul_eq_mul]
+    ring
+  have h := hQ.frameConjugation (hasTensorDerivAt_const S theta) i j
   convert h using 1
-  · rfl
-  · ring
+  · exact funext fun t => congrArg (fun M : Tensor 3 => M i j) (hRep t)
+  · simp [Q, D, S, axisymmetricStressBased, Function.swap, Matrix.mul_apply, Fin.sum_univ_succ]
+    ring
 
 /-- Contracting the angular stress derivative against the unit circumferential
 direction gives the curvature terms before division by the radius. -/
@@ -227,16 +107,34 @@ private theorem stress_mul_axial (rr hoop zz rz theta : ℝ) (i : Fin 3) :
   simp [axisymmetricStress, Matrix.add_mulVec, Matrix.smul_mulVec,
     Matrix.vecMulVec_mulVec, hrz, htz, hzz, smul_eq_mul, add_comm]
 
+/-- A meridional normal and its resulting traction use the same cylindrical basis. -/
+theorem axisymmetricTractionBased_components (rr hoop zz rz theta nr nz : ℝ) :
+    (spatialTractionBased (axisymmetricStressBased rr hoop zz rz theta)
+      ⟨![nr, 0, nz]⟩).components = ![rr * nr + rz * nz, 0, rz * nr + zz * nz] := by
+  funext i
+  fin_cases i <;> simp [spatialTractionBased_components, spatialTraction, axisymmetricStressBased,
+    Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+
 /-- The Cauchy traction on a surface of revolution with a supplied meridional
 unit normal has only radial and axial components. -/
 theorem axisymmetricTraction (rr hoop zz rz theta nr nz : ℝ) :
     spatialTraction (axisymmetricStress rr hoop zz rz theta)
       (nr • radial theta + nz • axial) =
       (rr * nr + rz * nz) • radial theta + (rz * nr + zz * nz) • axial := by
-  funext i
-  simp only [spatialTraction, Matrix.mulVec_add, Matrix.mulVec_smul, Pi.add_apply,
-    Pi.smul_apply, smul_eq_mul, stress_mul_radial, stress_mul_axial]
-  ring
+  let traction := spatialTractionBased (axisymmetricStressBased rr hoop zz rz theta)
+    ⟨![nr, 0, nz]⟩
+  have hCartesian : spatialTraction (axisymmetricStress rr hoop zz rz theta)
+      (nr • radial theta + nz • axial) =
+      traction.components 0 • radial theta + traction.components 2 • axial := by
+    funext i
+    simp only [spatialTraction, Matrix.mulVec_add, Matrix.mulVec_smul, Pi.add_apply,
+      Pi.smul_apply, smul_eq_mul, stress_mul_radial, stress_mul_axial]
+    simp [traction, spatialTractionBased_components, spatialTraction, axisymmetricStressBased,
+      Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+    ring
+  rw [hCartesian, show traction.components = _ from
+    axisymmetricTractionBased_components rr hoop zz rz theta nr nz]
+  rfl
 
 private theorem deriv_mulVec (T : ℝ → Tensor 3) (v : LeanSolid.Math.Vector 3)
     (t : ℝ) (i : Fin 3) (h : ∀ j, DifferentiableAt ℝ (fun s => T s i j) t) :

@@ -9,13 +9,12 @@
 
 | Metric | Current | How it is counted |
 | :--- | :--- | :--- |
-| **Lean Declarations** | **<!-- metric:declarations -->2,480<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
-| **Verified Theorems** | **<!-- metric:verified -->1,831 / 1,831<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
+| **Lean Declarations** | **<!-- metric:declarations -->2,550<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
+| **Verified Theorems** | **<!-- metric:verified -->1,882 / 1,882<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
 | **Formalized Papers** | **<!-- metric:papers -->1 complete · 6 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
 | **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
-| **Lines of Lean** | **<!-- metric:lines -->32,945<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->33,782<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
-| **Open Problems** | **<!-- metric:problems -->5<!-- /metric:problems -->** | Registered questions in the [OpenProblems Registry](https://ai4solid.github.io/LeanSolid/OpenProblems/), including entries with partial progress. |
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
 
@@ -45,9 +44,10 @@ For research questions and their source literature, see [Formalization of Open P
 - `import LeanSolid.Constitutive.Hyperelasticity` for stored energies, stresses, tangents, and material benchmarks. The `LeanSolid.ContinuumMechanics.Hyperelasticity` entry also includes Biot surface bifurcation.
 - `import LeanSolid.Constitutive.LinearElasticity` for stress, compliance, stiffness, and Voigt material symmetry results.
   For isotropic Lamé stress, stiffness, compliance and energy results, use `LeanSolid.Constitutive.LinearElasticity.Lame`.
-- `import LeanSolid.ContinuumMechanics` for the deformation gradient, Cauchy–Green tensors, Green–Lagrange strain, Piola stresses, and strong static balance. `LeanSolid.ContinuumMechanics.Cylindrical` provides the moving cylindrical frame and the off-axis pointwise axisymmetric equilibrium reduction. `LeanSolid.ContinuumMechanics.CylindricalAxis` provides axis compatibility and extends balance under Cartesian regularity.
+- `import LeanSolid.ContinuumMechanics` for the deformation gradient, Cauchy–Green tensors, Green–Lagrange strain, Piola stresses, and strong static balance. `LeanSolid.ContinuumMechanics.Cylindrical.Frame` provides the moving cylindrical frame independently of stress. `LeanSolid.ContinuumMechanics.Cylindrical` includes its tensor divergence, stress, traction, and off-axis equilibrium formulas. `LeanSolid.ContinuumMechanics.CylindricalAxis` provides axis compatibility and extends balance under Cartesian regularity.
+- `import LeanSolid.ContinuumMechanics.Spherical` for the spherical orthonormal frame, chart scale factors, and tensor divergence in moving spherical components. `LeanSolid.ContinuumMechanics.SphericalCenter` provides a Cartesian reconstruction regular at the center.
 - `import LeanSolid.Math.BasedComponents` for vectors and linear maps represented in specified bases. `LeanSolid.ContinuumMechanics.BasedKinematics` and `LeanSolid.ContinuumMechanics.BasedStatics` connect these components to the Cartesian strain and traction formulas. `LeanSolid.ContinuumMechanics.PrincipalBases` declares the reference and current principal bases separately.
-- `import LeanSolid.LinearElasticity` for small-strain kinematics, constitutive laws, compatibility, and Voigt notation.
+- `import LeanSolid.LinearElasticity` for small-strain kinematics, constitutive laws, compatibility, and Voigt notation. The [pressurized solid cylinder](LeanSolid/LinearElasticity/PressurizedCylinder.lean) verifies a three-dimensional solution with traction-free ends.
 - `import LeanSolid.LinearElasticity.Plane` for plane stress and plane strain reductions of the three-dimensional isotropic law.
 - `import LeanSolid.RigidBody` for three-dimensional rigid body dynamics, including linear momentum, torque, angular momentum, and Newton–Euler balance.
 - `import LeanSolid.RigidBody.RotatingFrame` for velocity and acceleration transport in a rotating frame with a fixed origin, and Newton's law with Coriolis, centrifugal, and Euler terms.
