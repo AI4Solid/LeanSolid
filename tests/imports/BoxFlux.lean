@@ -1,0 +1,10 @@
+module
+import LeanSolid.ContinuumMechanics.BoxFlux
+
+#check LeanSolid.ContinuumMechanics.spatialDivergence
+#check LeanSolid.ContinuumMechanics.boxBoundaryFlux
+#check LeanSolid.ContinuumMechanics.integral_spatialDivergence_box
+#check LeanSolid.ContinuumMechanics.boxBoundaryFlux_eq_sum_boxFaceFlux
+#check LeanSolid.ContinuumMechanics.boxFaceFlux_upper_eq_neg_lower
+#check_failure LeanSolid.ContinuumMechanics.hasDerivAt_reynolds_boxFlux
+#check_failure LeanSolid.ContinuumMechanics.piolaFlux

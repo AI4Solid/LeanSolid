@@ -88,34 +88,6 @@ theorem hasDerivAt_reynolds_finitePartition {ι : Type*} [Fintype ι]
   filter_upwards [hPartition] with s hs
   exact integral_finite_iUnion_ae (region s) (φ s) hs.1 hs.2.1 hs.2.2
 
-/-- The signed integral of one upper or lower reference face. -/
-noncomputable def boxFaceFlux (a b : Vector 3) (w : Vector 3 → Vector 3)
-    (i : Fin 3) (upper : Bool) : ℝ :=
-  if upper then
-    ∫ y in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), w (i.insertNth (b i) y) i
-  else
-    -(∫ y in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), w (i.insertNth (a i) y) i)
-
-theorem boxBoundaryFlux_eq_sum_boxFaceFlux (a b : Vector 3) (w : Vector 3 → Vector 3) :
-    boxBoundaryFlux a b w = ∑ p : Fin 3 × Bool, boxFaceFlux a b w p.1 p.2 := by
-  rw [Fintype.sum_prod_type]
-  unfold boxBoundaryFlux
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp [boxFaceFlux, sub_eq_add_neg, add_comm]
-
-/-- Shared upper and lower faces cancel when they have a common parameter
-domain and the two coordinate flux integrands agree there. -/
-theorem boxFaceFlux_upper_eq_neg_lower
-    (a b c d : Vector 3) (w z : Vector 3 → Vector 3) (i : Fin 3)
-    (hDomain : Icc (a ∘ i.succAbove) (b ∘ i.succAbove) =
-      Icc (c ∘ i.succAbove) (d ∘ i.succAbove))
-    (hFlux : ∀ y ∈ Icc (a ∘ i.succAbove) (b ∘ i.succAbove),
-      w (i.insertNth (b i) y) i = z (i.insertNth (c i) y) i) :
-    boxFaceFlux a b w i true = -boxFaceFlux c d z i false := by
-  simp only [boxFaceFlux, Bool.false_eq_true, ite_false, ite_true, neg_neg]
-  rw [← hDomain]
-  exact setIntegral_congr_fun measurableSet_Icc hFlux
-
 /-- For adjacent reference boxes placed by the same map, the Piola fluxes on
 their common face cancel even when the placed face is curved. -/
 theorem piolaFaceFlux_cancel_adjacent

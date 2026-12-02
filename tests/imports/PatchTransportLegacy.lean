@@ -1,0 +1,9 @@
+module
+import LeanSolid.ContinuumMechanics.PatchTransport
+
+#check LeanSolid.ContinuumMechanics.boxFaceFlux
+#check LeanSolid.ContinuumMechanics.boxBoundaryFlux_eq_sum_boxFaceFlux
+#check LeanSolid.ContinuumMechanics.boxFaceFlux_upper_eq_neg_lower
+#check LeanSolid.ContinuumMechanics.hasDerivAt_reynolds_boxFlux
+#check LeanSolid.ContinuumMechanics.integral_spatialDivergence_image_box
+#check LeanSolid.ContinuumMechanics.integral_spatialDivergence_eq_exterior_deformedBoxUnion

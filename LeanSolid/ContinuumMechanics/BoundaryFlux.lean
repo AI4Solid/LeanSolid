@@ -1,7 +1,7 @@
 module
 
 public import LeanSolid.ContinuumMechanics.Transport
-public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import LeanSolid.ContinuumMechanics.BoxFlux
 import LeanSolid.Math.Calculus.Theorems
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
@@ -14,10 +14,6 @@ namespace LeanSolid.ContinuumMechanics
 noncomputable section
 
 variable {n : ℕ}
-
-/-- Cartesian divergence of a spatial vector field. -/
-def spatialDivergence (v : Vector n → Vector n) (x : Vector n) : ℝ :=
-  (deformationGradient v x).trace
 
 /-- Scalar flux carried by the spatial velocity. -/
 def advectiveFlux (g : Vector n → ℝ) (v : Vector n → Vector n) (x : Vector n) : Vector n :=
@@ -34,23 +30,6 @@ theorem spatialDivergence_advectiveFlux (g : Vector n → ℝ) (v : Vector n →
   simp only [spatialDivergence, deformationGradient, Matrix.trace, Matrix.diag_apply,
     Matrix.of_apply, advectiveFlux, Pi.smul_apply, smul_eq_mul, h, Finset.sum_add_distrib,
     Finset.mul_sum]
-
-/-- Net outward flux over a Cartesian box, given by integrals on opposite faces. -/
-def boxBoundaryFlux (a b : Vector (n + 1)) (w : Vector (n + 1) → Vector (n + 1)) : ℝ :=
-  ∑ i : Fin (n + 1),
-    ((∫ y in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), w (i.insertNth (b i) y) i) -
-      ∫ y in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), w (i.insertNth (a i) y) i)
-
-theorem integral_spatialDivergence_box {a b : Vector (n + 1)} (hab : a ≤ b)
-    (w : Vector (n + 1) → Vector (n + 1))
-    (hw : ∀ i, Differentiable ℝ (fun x => w x i))
-    (hInt : IntegrableOn (spatialDivergence w) (Icc a b)) :
-    (∫ x in Icc a b, spatialDivergence w x) = boxBoundaryFlux a b w := by
-  have h := integral_divergence_of_hasFDerivAt_off_countable' a b hab
-    (fun i x => w x i) (fun i x => fderiv ℝ (fun y => w y i) x)
-    ∅ Set.countable_empty (fun i => (hw i).continuous.continuousOn)
-    (fun x _ i => (hw i x).hasFDerivAt) hInt
-  exact h
 
 /-- Boundary form of scalar Reynolds transport at a time when the spatial region
 is a Cartesian box. The supplied volume-rate theorem can come from reference transport. -/

@@ -13,7 +13,7 @@
 | **Verified Theorems** | **<!-- metric:verified -->1,883 / 1,883<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
 | **Formalized Papers** | **<!-- metric:papers -->1 complete · 6 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
 | **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
-| **Lines of Lean** | **<!-- metric:lines -->33,824<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->33,834<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
@@ -76,6 +76,8 @@ Use the module in the middle column after `import`. The last column gives declar
 | Where are strong spatial balance and a worked boundary-value solution? | [`LeanSolid.LinearElasticity.PressurizedCylinder`](LeanSolid/LinearElasticity/PressurizedCylinder.lean) | `IsSpatialEquilibriumOn`, `PressurizedCylinder.solves` |
 | Where is weak equilibrium with prescribed displacement? | [`LeanSolid.Elastostatics.Sobolev.Dirichlet.Theorems`](LeanSolid/Elastostatics/Sobolev/Dirichlet/Theorems.lean) | `IsDirichletWeakSolution`, `existsUnique_dirichlet` |
 | How does a hyperelastic energy give second Piola stress? | [`LeanSolid.Constitutive.Hyperelasticity.EnergyModels`](LeanSolid/Constitutive/Hyperelasticity/EnergyModels.lean) | `secondPiolaStress`, `saintVenantKirchhoff_secondPiola` |
+| How does integrated divergence give outward flux on a Cartesian box? | [`LeanSolid.ContinuumMechanics.BoxFlux`](LeanSolid/ContinuumMechanics/BoxFlux.lean) | `boxBoundaryFlux`, `integral_spatialDivergence_box`, `boxBoundaryFlux_eq_sum_boxFaceFlux` |
+| How do boundary fluxes transform or cancel across placed boxes? | [`LeanSolid.ContinuumMechanics.PatchTransport`](LeanSolid/ContinuumMechanics/PatchTransport.lean) | `piolaFaceFlux_cancel_adjacent`, `integral_spatialDivergence_eq_exterior_deformedBoxUnion` |
 
 For smooth fields, `Korn.strain_eq_strainField` connects the component notation used in variational integration by parts to the Cartesian strain field. Dirichlet weak solutions quantify over zero-boundary Sobolev test fields. [Variational strain and integration by parts](LeanSolid/Elastostatics/Sobolev/Variational.lean) · [Weak equilibrium](LeanSolid/Elastostatics/Sobolev/Dirichlet/Definitions.lean)
 
