@@ -1,9 +1,9 @@
 module
 
 public import LeanSolid.ContinuumMechanics.Statics
-public import LeanSolid.Math.BasedComponents
+public import LeanSolid.ContinuumMechanics.BasedSpatialStatics
 
-/-! # Traction and stress conversion in specified bases -/
+/-! # Nominal traction and stress conversion in specified bases -/
 
 public section
 
@@ -14,34 +14,11 @@ open LeanSolid.Math Module
 variable {n : ℕ} {Ref Cur : Type*}
   [AddCommGroup Ref] [Module ℝ Ref] [AddCommGroup Cur] [Module ℝ Cur]
 
-/-- Current traction in the same basis as both indices of the Cauchy stress. -/
-noncomputable def spatialTractionBased {cur : Basis (Fin n) ℝ Cur}
-    (σ : BasedMatrix cur cur) (normal : BasedVector cur) : BasedVector cur :=
-  σ.apply normal
-
-/-- Evaluate current traction on component arrays in their shared basis. -/
-theorem spatialTractionBased_components {cur : Basis (Fin n) ℝ Cur}
-    (σ : BasedMatrix cur cur) (normal : BasedVector cur) :
-    (spatialTractionBased σ normal).components =
-      spatialTraction σ.components normal.components := by rfl
-
 /-- Nominal traction in the current basis, from a normal in the Piola input basis. -/
 noncomputable def nominalTractionBased {ref : Basis (Fin n) ℝ Ref}
     {cur : Basis (Fin n) ℝ Cur} (P : BasedMatrix ref cur) (normal : BasedVector ref) :
     BasedVector cur :=
   P.apply normal
-
-/-- Cauchy stress acts on a current normal and gives a spatial force per unit current area. -/
-theorem spatialTraction_components (cur : Basis (Fin n) ℝ Cur)
-    (σ : Cur →ₗ[ℝ] Cur) (normal : Cur) :
-    (BasedVector.ofVector cur (σ normal)).components =
-      spatialTraction (BasedMatrix.ofLinearMap cur cur σ).components
-        (BasedVector.ofVector cur normal).components :=
-  let stress := BasedMatrix.ofLinearMap cur cur σ
-  let direction := BasedVector.ofVector cur normal
-  have h : spatialTractionBased stress direction = BasedVector.ofVector cur (σ normal) :=
-    BasedMatrix.ofLinearMap_apply σ normal
-  (congrArg BasedVector.components h).symm
 
 /-- First Piola stress acts on a reference normal and gives a spatial force per unit reference area. -/
 theorem nominalTraction_components (ref : Basis (Fin n) ℝ Ref) (cur : Basis (Fin n) ℝ Cur)

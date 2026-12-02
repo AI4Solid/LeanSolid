@@ -44,4 +44,11 @@ theorem hasTensorDerivAt_const (A : Tensor n) (t : ℝ) :
     HasTensorDerivAt (fun _ => A) 0 t :=
   fun i j => hasDerivAt_const t (A i j)
 
+/-- A fixed vector can be contracted after differentiating the entries of a tensor row. -/
+theorem deriv_tensor_mulVec (A : ℝ → Tensor n) (v : Vector n) (t : ℝ) (i : Fin n)
+    (h : ∀ j, DifferentiableAt ℝ (fun s => A s i j) t) :
+    deriv (fun s => (A s).mulVec v i) t = ∑ j, deriv (fun s => A s i j) t * v j :=
+  (HasDerivAt.fun_sum (u := Finset.univ) fun j _ =>
+    (h j).hasDerivAt.mul_const (v j)).deriv
+
 end LeanSolid.Math

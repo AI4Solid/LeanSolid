@@ -17,20 +17,6 @@ open LeanSolid.Math
 
 variable {n : ℕ}
 
-theorem strainField_apply (u : Vector n → Vector n) (x : Vector n) (i j : Fin n) :
-    strainField u x i j =
-      (1 / 2 : ℝ) * (partialDeriv (fun y => u y i) j x +
-        partialDeriv (fun y => u y j) i x) := rfl
-
-theorem strainField_symm (u : Vector n → Vector n) (x : Vector n) :
-    (strainField u x).transpose = strainField u x :=
-  strain_transpose (displacementGradient u x)
-
-theorem strainField_of_skew_gradient (u : Vector n → Vector n) (x : Vector n)
-    (h : (displacementGradient u x).transpose = -displacementGradient u x) :
-    strainField u x = 0 :=
-  (symPart_eq_zero_iff _).2 h
-
 theorem stressField_symm (lam mu : ℝ) (u : Vector n → Vector n) (x : Vector n) :
     (stress lam mu (strainField u x)).transpose = stress lam mu (strainField u x) :=
   stress_transpose lam mu _ (strainField_symm u x)
