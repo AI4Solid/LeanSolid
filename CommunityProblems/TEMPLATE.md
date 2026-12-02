@@ -2,7 +2,7 @@
 
 - **Contributor** — Name or GitHub handle
 - **Topic** — Branch of mechanics and relevant keywords
-- **Solution status** — Open, Partially solved, or Solved
+- **Solution status** — Open, Partially solved, Preprint stage, or Solved
 - **Literature checked** — YYYY-MM-DD
 
 ## The question

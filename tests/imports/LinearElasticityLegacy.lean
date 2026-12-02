@@ -1,0 +1,6 @@
+module
+import LeanSolid.LinearElasticity.Theorems
+#check LeanSolid.LinearElasticity.greenStrain_one_add
+#check LeanSolid.LinearElasticity.strain_transpose
+#check LeanSolid.LinearElasticity.stress_compliance
+#check LeanSolid.LinearElasticity.traction_dot_comm

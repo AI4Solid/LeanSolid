@@ -1,0 +1,20 @@
+module
+import LeanSolid.ContinuumMechanics.Cylindrical
+#check LeanSolid.ContinuumMechanics.Cylindrical.angularStressDerivative_contraction
+#check LeanSolid.ContinuumMechanics.Cylindrical.axisymmetricStress
+#check LeanSolid.ContinuumMechanics.Cylindrical.axisymmetricStressBased
+#check LeanSolid.ContinuumMechanics.Cylindrical.axisymmetricTraction
+#check LeanSolid.ContinuumMechanics.Cylindrical.axisymmetricTractionBased_components
+#check LeanSolid.ContinuumMechanics.Cylindrical.axisymmetric_equilibrium_iff
+#check LeanSolid.ContinuumMechanics.Cylindrical.basis
+#check LeanSolid.ContinuumMechanics.Cylindrical.hasDerivAt_axisymmetricStress_angle
+#check LeanSolid.ContinuumMechanics.Cylindrical.tensorDivergence_axisymmetric
+#check LeanSolid.ContinuumMechanics.cauchyFromPiolaBased
+#check LeanSolid.ContinuumMechanics.cauchyFromPiolaBased_components
+#check LeanSolid.ContinuumMechanics.cauchyFromPiolaMap
+#check LeanSolid.ContinuumMechanics.cauchyFromPiolaMap_components
+#check LeanSolid.ContinuumMechanics.nominalTractionBased
+#check LeanSolid.ContinuumMechanics.nominalTraction_components
+#check LeanSolid.ContinuumMechanics.spatialTractionBased
+#check LeanSolid.ContinuumMechanics.spatialTractionBased_components
+#check LeanSolid.ContinuumMechanics.spatialTraction_components

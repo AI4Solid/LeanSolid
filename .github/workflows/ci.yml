@@ -16,3 +16,9 @@ jobs:
         with:
           auto-config: 'false'
           build: 'true'
+      - name: Check public import compatibility
+        shell: bash
+        run: |
+          for check in tests/imports/*.lean; do
+            lake lean "$check"
+          done

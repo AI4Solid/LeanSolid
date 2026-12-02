@@ -128,6 +128,15 @@ theorem integrable_mul_cs {F G : (Fin n → ℝ) → ℝ} (hF : Continuous F) (h
 def strain (φ : Fin n → (Fin n → ℝ) → ℝ) (i j : Fin n) (x : Fin n → ℝ) : ℝ :=
   (partialDeriv (φ i) j x + partialDeriv (φ j) i x) / 2
 
+/-- The component-first notation used in integration by parts agrees with the
+Cartesian small-strain field evaluated at the same point. -/
+theorem strain_eq_strainField (φ : Fin n → (Fin n → ℝ) → ℝ)
+    (i j : Fin n) (x : Fin n → ℝ) :
+    strain φ i j x = LinearElasticity.strainField (fun y k => φ k y) x i j := by
+  rw [LinearElasticity.strainField_apply]
+  unfold strain
+  ring
+
 /-- `Σᵢⱼ εᵢⱼ(φ) εᵢⱼ(ψ) = Σᵢⱼ εᵢⱼ(φ) ∂ⱼψᵢ`, by symmetry of `ε(φ)`. -/
 theorem strain_contract (φ ψ : Fin n → (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     ∑ i, ∑ j, strain φ i j x * strain ψ i j x = ∑ i, ∑ j, strain φ i j x * partialDeriv (ψ i) j x := by

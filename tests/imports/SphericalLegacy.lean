@@ -1,0 +1,23 @@
+module
+import LeanSolid.ContinuumMechanics.Spherical
+#check LeanSolid.ContinuumMechanics.Spherical.azimuthFrameRate
+#check LeanSolid.ContinuumMechanics.Spherical.azimuthal
+#check LeanSolid.ContinuumMechanics.Spherical.basis
+#check LeanSolid.ContinuumMechanics.Spherical.basis_components
+#check LeanSolid.ContinuumMechanics.Spherical.frame
+#check LeanSolid.ContinuumMechanics.Spherical.frameMatrix
+#check LeanSolid.ContinuumMechanics.Spherical.frame_orthonormal
+#check LeanSolid.ContinuumMechanics.Spherical.hasDerivAt_position_azimuth
+#check LeanSolid.ContinuumMechanics.Spherical.hasDerivAt_position_polar
+#check LeanSolid.ContinuumMechanics.Spherical.hasDerivAt_position_radius
+#check LeanSolid.ContinuumMechanics.Spherical.hasDerivAt_radial_azimuth
+#check LeanSolid.ContinuumMechanics.Spherical.hasDerivAt_radial_polar
+#check LeanSolid.ContinuumMechanics.Spherical.polar
+#check LeanSolid.ContinuumMechanics.Spherical.polarFrameRate
+#check LeanSolid.ContinuumMechanics.Spherical.position
+#check LeanSolid.ContinuumMechanics.Spherical.radial
+#check LeanSolid.ContinuumMechanics.Spherical.sphericalStress
+#check LeanSolid.ContinuumMechanics.Spherical.tensorDivergence_eq_chart
+#check LeanSolid.ContinuumMechanics.Spherical.tensorDivergence_spherical
+#check LeanSolid.ContinuumMechanics.Spherical.tensorDivergence_spherical_closedAngles
+#check LeanSolid.ContinuumMechanics.Spherical.tensorDivergence_spherical_components

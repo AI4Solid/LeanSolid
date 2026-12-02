@@ -1,0 +1,10 @@
+module
+import LeanSolid.ContinuumMechanics.Hyperelasticity.Models
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.neoHookeanEnergy
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.neoHookeanInvariants
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.neoHookean_firstPiola
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.neoHookean_secondPiola
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.saintVenantKirchhoff
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.saintVenantKirchhoff_secondPiola
+#check LeanSolid.LinearElasticity.hasDerivAt_energyDensity
+#check LeanSolid.LinearElasticity.traction_dot_comm

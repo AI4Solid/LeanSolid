@@ -9,11 +9,11 @@
 
 | Metric | Current | How it is counted |
 | :--- | :--- | :--- |
-| **Lean Declarations** | **<!-- metric:declarations -->2,550<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
-| **Verified Theorems** | **<!-- metric:verified -->1,882 / 1,882<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
+| **Lean Declarations** | **<!-- metric:declarations -->2,551<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
+| **Verified Theorems** | **<!-- metric:verified -->1,883 / 1,883<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
 | **Formalized Papers** | **<!-- metric:papers -->1 complete · 6 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
 | **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
-| **Lines of Lean** | **<!-- metric:lines -->33,818<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->33,824<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
@@ -61,6 +61,23 @@ For research questions and their source literature, see [Formalization of Open P
 - `import LeanSolid.AntiPlane` for antiplane elasticity, including wedge, crack, inclusion, and strip solutions.
 - `import LeanSolid.Anisotropic` for the Stroh formulation.
 - `import LeanSolid` for all project modules and the examples.
+
+### Find a definition or theorem by concept
+
+Use the module in the middle column after `import`. The last column gives declarations to look up in Lean.
+
+| Question | Module | Definition and representative result |
+| --- | --- | --- |
+| How does a displacement gradient give infinitesimal strain? | [`LeanSolid.LinearElasticity.SmallStrain`](LeanSolid/LinearElasticity/SmallStrain.lean) | `strainField`, `strainField_apply` |
+| How does the deformation gradient give Green–Lagrange strain? | [`LeanSolid.ContinuumMechanics.Theorems`](LeanSolid/ContinuumMechanics/Theorems.lean) | `greenStrain`, `greenStrain_one_add` |
+| How do I recover strain from isotropic Lamé stress? | [`LeanSolid.Constitutive.LinearElasticity.Lame`](LeanSolid/Constitutive/LinearElasticity/Lame.lean) | `stress`, `compliance`, `stress_compliance` |
+| How do I apply Cauchy stress to a current normal in a specified basis? | [`LeanSolid.ContinuumMechanics.BasedSpatialStatics`](LeanSolid/ContinuumMechanics/BasedSpatialStatics.lean) | `spatialTractionBased`, `spatialTractionBased_components` |
+| How do I convert first Piola stress to Cauchy stress in specified bases? | [`LeanSolid.ContinuumMechanics.BasedStatics`](LeanSolid/ContinuumMechanics/BasedStatics.lean) | `cauchyFromPiolaBased`, `cauchyFromPiolaBased_components` |
+| Where are strong spatial balance and a worked boundary-value solution? | [`LeanSolid.LinearElasticity.PressurizedCylinder`](LeanSolid/LinearElasticity/PressurizedCylinder.lean) | `IsSpatialEquilibriumOn`, `PressurizedCylinder.solves` |
+| Where is weak equilibrium with prescribed displacement? | [`LeanSolid.Elastostatics.Sobolev.Dirichlet.Theorems`](LeanSolid/Elastostatics/Sobolev/Dirichlet/Theorems.lean) | `IsDirichletWeakSolution`, `existsUnique_dirichlet` |
+| How does a hyperelastic energy give second Piola stress? | [`LeanSolid.Constitutive.Hyperelasticity.EnergyModels`](LeanSolid/Constitutive/Hyperelasticity/EnergyModels.lean) | `secondPiolaStress`, `saintVenantKirchhoff_secondPiola` |
+
+For smooth fields, `Korn.strain_eq_strainField` connects the component notation used in variational integration by parts to the Cartesian strain field. Dirichlet weak solutions quantify over zero-boundary Sobolev test fields. [Variational strain and integration by parts](LeanSolid/Elastostatics/Sobolev/Variational.lean) · [Weak equilibrium](LeanSolid/Elastostatics/Sobolev/Dirichlet/Definitions.lean)
 
 ## Build
 

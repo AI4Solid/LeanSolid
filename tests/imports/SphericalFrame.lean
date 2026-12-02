@@ -1,0 +1,5 @@
+module
+import LeanSolid.ContinuumMechanics.Spherical.Frame
+#check LeanSolid.ContinuumMechanics.Spherical.basis
+#check LeanSolid.ContinuumMechanics.Spherical.frameMatrix
+#check LeanSolid.ContinuumMechanics.Spherical.hasDerivAt_position_azimuth

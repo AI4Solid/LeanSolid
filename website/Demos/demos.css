@@ -1,0 +1,11 @@
+.demo-intro{background:#eae2fa}
+.demo-intro h1{margin:0;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.05em}
+.demo-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),22rem));gap:1rem;margin-top:1.5rem}
+.demo-walkthrough{max-width:55rem;padding-top:2.65rem}
+.demo-walkthrough section{scroll-margin-top:1rem}
+.demo-walkthrough h4{margin-bottom:.35rem}
+.demo-steps{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem}
+.demo-steps a{font-weight:650}
+#lean-source{padding:.75rem 1rem;border:1px solid var(--line);border-radius:.35rem;background:white}
+#lean-source summary{cursor:pointer;font-weight:650}
+#source-preview{max-height:34rem}

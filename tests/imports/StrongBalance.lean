@@ -1,0 +1,6 @@
+module
+import LeanSolid.ContinuumMechanics.SpatialStatics
+
+#check LeanSolid.ContinuumMechanics.IsSpatialEquilibriumOn
+#check LeanSolid.ContinuumMechanics.spatialTraction_dot_comm
+#check_failure LeanSolid.Elastostatics.Sobolev.IsDirichletWeakSolution

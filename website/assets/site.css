@@ -39,4 +39,7 @@ main section:not(.hero){padding-block:2.65rem;border-bottom:1px solid var(--line
 .metrics-build img{display:block;height:1.25rem;width:auto}
 .course-reference{padding-top:.65rem;border-top:1px solid var(--line);color:var(--accent);font-size:.9rem;font-weight:650}
 .teaching-note{margin:1rem 0 0;color:var(--muted)}
+.demo-card{background:#f1ecff;border-color:#cfc1ef;border-top-color:#7957b8}
+.demo-card h3{color:#53318c}
+.demo-card:hover{border-color:#7957b8}
 @media(max-width:45rem){.metrics-table th,.metrics-table td{padding:.75rem .9rem}}

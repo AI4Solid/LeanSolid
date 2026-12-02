@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demos | LeanSolid</title>
+  <meta name="description" content="Follow a LeanSolid proof from the mechanics question to the Lean source and its verification output.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/Demos/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="demos.css">
+  <script src="source.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../">LeanSolid</a>
+      <a href="./" aria-current="page">Demos</a>
+      <a href="https://github.com/AI4Solid/LeanSolid">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <section class="demo-intro">
+    <div class="wrap">
+      <h1>LeanSolid demos</h1>
+      <p>Pick a worked example and follow it from the mechanics question to Lean’s output.</p>
+      <nav class="demo-picker" aria-label="Choose a demo">
+        <a class="card source-card demo-card" href="#j-integral">
+          <h3>J-integral</h3>
+          <p>Check when the integral vanishes around a rectangle.</p>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <article id="j-integral" class="wrap demo-walkthrough" aria-labelledby="j-title">
+    <h2 id="j-title">J-integral on a rectangle</h2>
+    <nav class="demo-steps" aria-label="Walkthrough steps">
+      <a href="#question">1. Mechanics question</a>
+      <a href="#lean">2. Lean and terminal</a>
+      <a href="#output">3. Read the output</a>
+    </nav>
+
+    <section id="question" aria-labelledby="question-title">
+      <h3 id="question-title">1. What are we proving?</h3>
+      <p>The J-integral measures the net outward flux of <em>W</em><strong>e</strong><sub>1</sub> − <strong>σ</strong><sup>T</sup>∂<sub>1</sub><strong>u</strong> across a contour. Here <em>W</em> is the elastic strain energy density, <strong>σ</strong> is the stress, and ∂<sub>1</sub><strong>u</strong> is the derivative of the displacement in the first coordinate direction. For suitable cracked bodies, J gives the energy release rate associated with crack advance. <a href="https://esag.harvard.edu/rice/015_Rice_PathIndepInt_JAM68.pdf">Rice’s original paper</a></p>
+      <p>We prove <strong>J = 0</strong> on the boundary of a rectangle in two-dimensional, homogeneous isotropic small-strain elasticity. The Lean statement assumes a <em>C</em><sup>2</sup> displacement on the whole plane and zero stress divergence throughout the rectangle. Displacement, stress, and energy density can all vary with position. Smoothness covers the entire enclosed region, so this result applies to contours with a smooth elastic field across their interior.</p>
+    </section>
+
+    <section id="lean" aria-labelledby="lean-title">
+      <h3 id="lean-title">2. Write and run the Lean proof</h3>
+      <p><code>jFlux</code> defines the flux using LeanSolid’s <code>stressPowerFlux</code>. The theorem <code>j_zero_of_lame_equilibrium</code> builds the stress and energy from the same displacement field and Lamé parameters. Its conclusion sets <code>boxBoundaryFlux</code>, the outward integral over the four sides, equal to zero.</p>
+      <pre><code>noncomputable def jFlux (W : Vector 2 → ℝ) (σ : Vector 2 → Tensor 2)
+    (du_dx₁ : Vector 2 → Vector 2) (x : Vector 2) : Vector 2 :=
+  W x • Pi.single (0 : Fin 2) (1 : ℝ) - stressPowerFlux σ du_dx₁ x</code></pre>
+      <details id="lean-source">
+        <summary>Show the complete Lean file</summary>
+        <pre id="source-preview" hidden><code></code></pre>
+        <p id="source-status" role="status" hidden></p>
+      </details>
+      <p><a href="JIntegralDemo.lean" download>Download JIntegralDemo.lean</a></p>
+
+      <h4>Run it locally</h4>
+      <p>Install <a href="https://github.com/leanprover/elan">Elan</a> if you need the Lean toolchain. For a fresh checkout, run these commands in a terminal. If you already built LeanSolid, run just the final command from the repository root.</p>
+      <pre><code>git clone https://github.com/AI4Solid/LeanSolid.git
+cd LeanSolid
+lake exe cache get
+lake build LeanSolid
+lake env lean website/Demos/JIntegralDemo.lean</code></pre>
+      <p>The file includes <code>#print axioms j_zero_of_lame_equilibrium</code> so a successful run also reports which axioms the theorem uses.</p>
+    </section>
+
+    <section id="output" aria-labelledby="output-title">
+      <h3 id="output-title">3. Read what Lean returns</h3>
+      <p>A successful run exits with status zero and prints this line from <code>#print axioms</code>.</p>
+      <pre><code>'j_zero_of_lame_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
+      <p>In plain language, Lean accepted the proof. The list names three standard Lean axioms used by the proof and its dependencies. The absence of <code>sorryAx</code> means the proof does not rely on a placeholder.</p>
+      <h4>What did Lean check?</h4>
+      <p>When we take the divergence of the stress term, the product rule gives two contributions. The part from differentiating stress vanishes by equilibrium. The part from differentiating the displacement gradient exactly cancels the energy derivative, by the elastic law and equality of mixed partial derivatives. The divergence is then zero throughout the rectangle. The divergence theorem turns that into zero net flux across the four sides.</p>
+      <p>To see the individual goals, open the file in VS Code with the Lean 4 extension and move the cursor through the proof. The Lean InfoView shows what remains to prove at each step.</p>
+    </section>
+  </article>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="../#scope">Implemented scope</a></div></footer>
+</body>
+</html>

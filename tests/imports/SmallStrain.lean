@@ -1,0 +1,14 @@
+module
+import LeanSolid.LinearElasticity.SmallStrain
+#check LeanSolid.LinearElasticity.displacementGradient
+#check LeanSolid.LinearElasticity.strain
+#check LeanSolid.LinearElasticity.strainField
+#check LeanSolid.LinearElasticity.strainField_apply
+#check LeanSolid.LinearElasticity.strainField_of_skew_gradient
+#check LeanSolid.LinearElasticity.strainField_symm
+#check LeanSolid.LinearElasticity.strain_transpose
+#check_failure LeanSolid.LinearElasticity.greenStrain
+#check_failure LeanSolid.LinearElasticity.planeCompatibility_of_displacement
+#check_failure LeanSolid.LinearElasticity.stress
+#check_failure LeanSolid.LinearElasticity.traction
+#check_failure LeanSolid.LinearElasticity.traction_dot_comm

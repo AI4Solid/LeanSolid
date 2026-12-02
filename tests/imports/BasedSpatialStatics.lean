@@ -1,0 +1,7 @@
+module
+import LeanSolid.ContinuumMechanics.BasedSpatialStatics
+#check LeanSolid.ContinuumMechanics.spatialTractionBased
+#check LeanSolid.ContinuumMechanics.spatialTractionBased_components
+#check LeanSolid.ContinuumMechanics.spatialTraction_components
+#check_failure LeanSolid.ContinuumMechanics.cauchyFromPiolaBased
+#check_failure LeanSolid.ContinuumMechanics.nominalTraction
