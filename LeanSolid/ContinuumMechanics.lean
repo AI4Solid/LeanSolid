@@ -25,6 +25,7 @@ public import LeanSolid.ContinuumMechanics.PiolaFlux
 public import LeanSolid.ContinuumMechanics.PatchTransport
 public import LeanSolid.ContinuumMechanics.Momentum
 public import LeanSolid.ContinuumMechanics.EnergyBalance
+public import LeanSolid.ContinuumMechanics.Noether
 public import LeanSolid.ContinuumMechanics.Fluids
 public import LeanSolid.ContinuumMechanics.Variational
 

@@ -10,6 +10,9 @@ public import LeanSolid.Math.Calculus.TensorPath
 public import LeanSolid.Math.Calculus.Theorems
 public import LeanSolid.Math.Calculus.Wirtinger
 public import LeanSolid.Math.CompactEstimate
+public import LeanSolid.Math.FirstVariation
+public import LeanSolid.Math.HigherVariation
+public import LeanSolid.Math.ParametricField
 public import LeanSolid.Math.RadialIntegrability
 public import LeanSolid.Math.Theorems
 public import LeanSolid.Math.VectorL2
