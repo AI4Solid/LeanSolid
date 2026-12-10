@@ -1,0 +1,53 @@
+module
+
+import LeanSolid
+
+#check LeanSolid.Elastostatics.SphericalInclusion.spherical_dilatation
+#check LeanSolid.Elastostatics.SphericalInclusion.spherical_interface
+#check LeanSolid.Elastostatics.Eshelby.UniformInteriorTheorem
+#check LeanSolid.Elastostatics.Eshelby.acoustic_mul_inverseAcoustic
+#check LeanSolid.Elastostatics.Eshelby.strainField_angularEigenstrain
+#check LeanSolid.Elastostatics.Eshelby.polarizationLoad_apply
+#check LeanSolid.Elastostatics.Eshelby.grad_eq_of_eigenstrainEquilibrium
+#check LeanSolid.Elastostatics.Eshelby.Ellipsoid.map_denormalized_volume
+#check LeanSolid.Elastostatics.Eshelby.volume_ballSection
+#check LeanSolid.Elastostatics.Eshelby.map_unitProjection_volume_unitBall
+#check LeanSolid.Elastostatics.Eshelby.memLp_displacementSpectrum
+#check LeanSolid.Elastostatics.Eshelby.memLp_gradientSpectrum
+#check LeanSolid.Elastostatics.Eshelby.lineDeriv_inverseDisplacementSpectrum
+#check LeanSolid.Elastostatics.Eshelby.exists_inverseDisplacementSpectrum
+#check LeanSolid.Elastostatics.Eshelby.exists_smooth_approx_fourierGraph
+#check LeanSolid.Elastostatics.Eshelby.displacementFourierGraph_mem_H10
+#check LeanSolid.Elastostatics.Eshelby.sum_lineDeriv_inverseStressSpectrum_eq_zero
+#check LeanSolid.Elastostatics.Eshelby.sum_integral_lineDeriv_mul_fourierInv_eq_zero
+#check LeanSolid.Elastostatics.Eshelby.fourierEigenstrainDisplacement_equilibrium
+#check LeanSolid.Elastostatics.Eshelby.uniformInterior
+#check LeanSolid.Elastostatics.Eshelby.angularEshelby_apply_eq_semiaxis
+#check LeanSolid.Elastostatics.Eshelby.eigenstrainStress_fourierInterior_ae
+#check LeanSolid.Elastostatics.Eshelby.integral_interiorStoredEnergy_fourier
+#check LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_fourier
+#check LeanSolid.Elastostatics.Eshelby.inhomogeneousInclusion
+#check LeanSolid.Elastostatics.Eshelby.inhomogeneousInclusion_of_remoteStress
+
+#print axioms LeanSolid.Elastostatics.SphericalInclusion.spherical_dilatation
+#print axioms LeanSolid.Elastostatics.SphericalInclusion.spherical_interface
+#print axioms LeanSolid.Elastostatics.Eshelby.uniformInterior
+#print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_apply_eq_semiaxis
+#print axioms LeanSolid.Elastostatics.Eshelby.eigenstrainStress_fourierInterior_ae
+#print axioms LeanSolid.Elastostatics.Eshelby.integral_interiorStoredEnergy_fourier
+#print axioms LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_fourier
+#print axioms LeanSolid.Elastostatics.Eshelby.remoteStressPotential_eq
+#print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousRemoteStressPotential_fourier
+#print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInteractionEnergy_fourier
+#print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInclusion
+#print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInclusion_of_remoteStress
+#print axioms LeanSolid.Elastostatics.Eshelby.angularDisplacement_ae_eq_fourierEigenstrainDisplacement_wholeSpace
+#print axioms LeanSolid.Elastostatics.Eshelby.exteriorStrain_eq_of_eigenstrain_interface
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_angularDisplacement_exterior_boundary
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_displacementGradient_exterior_boundary
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_strainField_exterior_boundary
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_stress_exterior_boundary
+#print axioms LeanSolid.Elastostatics.Eshelby.exteriorBoundaryGradient_traction
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_sq_mul_angularDisplacement_ray_eq_integral
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_sq_mul_angularDisplacement_ray_eq_kelvin
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinPartial_eq

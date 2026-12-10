@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -64,5 +65,37 @@ theorem exterior_farField (B : ℝ) :
     Tendsto (fun r : ℝ => B / r ^ 2) atTop (𝓝 0) := by
   have h : Tendsto (fun r : ℝ => r⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero
   simpa [div_eq_mul_inv, inv_pow] using (h.pow 2).const_mul B
+
+/-- Unique matching amplitudes within the spherical radial ansatz for a uniform
+dilatational eigenstrain. Both materials have the same Lamé coefficients. -/
+theorem spherical_dilatation (lam mu α R : ℝ) (hR : 0 < R) (hμ : 0 < mu)
+    (hbulk : 0 < 3 * lam + 2 * mu) :
+    ∃! AB : ℝ × ℝ, IsMatched lam mu α R AB.1 AB.2 := by
+  have hmod : 3 * lam + 6 * mu ≠ 0 := by
+    have h : 0 < 3 * lam + 6 * mu := by linarith
+    exact h.ne'
+  let A := amplitude lam mu α
+  refine ⟨(A, A * R ^ 3), (matched_iff lam mu α R A _ hR.ne' hmod).mpr ⟨rfl, rfl⟩, ?_⟩
+  intro AB hAB
+  obtain ⟨hA, hB⟩ := (matched_iff lam mu α R AB.1 AB.2 hR.ne' hmod).mp hAB
+  exact Prod.ext hA (hB.trans (congrArg (fun a => a * R ^ 3) hA))
+
+/-- The displacement and the two constitutive evaluations of radial traction
+agree at the spherical interface. The traction uses the same radial normal
+on both sides. -/
+theorem spherical_interface (lam mu α R : ℝ) (hR : 0 < R) (hμ : 0 < mu)
+    (hbulk : 0 < 3 * lam + 2 * mu) :
+    let A := amplitude lam mu α
+    let B := A * R ^ 3
+    A * R = B / R ^ 2 ∧
+      sphSigR lam mu (A - α) ((A - α) * R) R =
+        sphSigR lam mu (-2 * B / R ^ 3) (B / R ^ 2) R := by
+  obtain ⟨⟨A, B⟩, hm, _⟩ := spherical_dilatation lam mu α R hR hμ hbulk
+  have hmod : 3 * lam + 6 * mu ≠ 0 := by
+    have h : 0 < 3 * lam + 6 * mu := by linarith
+    exact h.ne'
+  obtain ⟨rfl, rfl⟩ := (matched_iff lam mu α R A B hR.ne' hmod).mp hm
+  exact ⟨hm.1, by rw [(interior_stress lam mu _ _ hR.ne').1,
+    (exterior_stress lam mu _ hR.ne').1]; exact hm.2⟩
 
 end LeanSolid.Elastostatics.SphericalInclusion

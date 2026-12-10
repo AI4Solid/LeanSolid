@@ -2,6 +2,7 @@ module
 
 public import LeanSolid.Elastostatics.Eigenstrain
 public import LeanSolid.Elastostatics.SphericalInclusion
+public import LeanSolid.Elastostatics.Eshelby
 public import LeanSolid.Elastostatics.ComplementaryEnergy
 
 public import LeanSolid.Elastostatics.Corollaries

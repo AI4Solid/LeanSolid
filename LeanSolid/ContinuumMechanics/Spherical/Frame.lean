@@ -3,6 +3,7 @@ module
 public import LeanSolid.Math.Definitions
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
@@ -109,5 +110,24 @@ theorem frame_dot (theta phi : ℝ) (i j : Fin 3) :
 /-- The columns are the spherical unit vectors expressed in Cartesian coordinates. -/
 noncomputable def frameMatrix (theta phi : ℝ) : Tensor 3 :=
   Matrix.of fun i j => frame theta phi j i
+
+/-- The ordered radial, polar and azimuthal basis has positive orientation. -/
+theorem det_frameMatrix (theta phi : ℝ) : (frameMatrix theta phi).det = 1 := by
+  calc
+    _ = (Real.sin theta ^ 2 + Real.cos theta ^ 2) *
+        (Real.sin phi ^ 2 + Real.cos phi ^ 2) := by
+      simp [Matrix.det_fin_three, frameMatrix, frame, radial, polar, azimuthal,
+        -Real.sin_sq_add_cos_sq]
+      ring
+    _ = 1 := by rw [Real.sin_sq_add_cos_sq, Real.sin_sq_add_cos_sq, mul_one]
+
+/-- Determinant of the matrix of spherical coordinate tangents, ordered by
+radius, polar angle and azimuth. -/
+theorem det_coordinateTangents (r theta phi : ℝ) :
+    (Matrix.of fun (i j : Fin 3) => (![1, r, r * Real.sin theta] : Vector 3) j *
+      frameMatrix theta phi i j).det = r ^ 2 * Real.sin theta := by
+  rw [Matrix.det_mul_row, det_frameMatrix]
+  simp [Fin.prod_univ_three]
+  ring
 
 end LeanSolid.ContinuumMechanics.Spherical
