@@ -1,6 +1,6 @@
 # Eshelby's Ellipsoidal Inclusion Problem
 
-<!-- metrics-paper: partial -->
+<!-- metrics-paper: core-complete -->
 
 **Field:** Micromechanics
 

@@ -8,6 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "https://github.com/AI4Solid/LeanSolid/blob/main/"
 ROW = re.compile(r"^\| \[([^\]]+)\]\(([^)]+/README\.md)\) \| (.+?) \| (.+?) \|\s*$", re.MULTILINE)
+COVERAGE_LABELS = {"complete": "Complete", "core-complete": "Core results complete", "partial": "Partial"}
 
 
 def read_metadata(document, field, path):
@@ -27,9 +28,9 @@ def read_landmarks():
             raise ValueError(f"Duplicate landmark entry: {path}")
         seen.add(path)
         document = (directory / path).read_text(encoding="utf-8")
-        coverage = re.findall(r"<!-- metrics-paper: (complete|partial) -->", document)
-        if len(coverage) != 1:
-            raise ValueError(f"Expected one coverage marker in {path}")
+        coverage = re.findall(r"<!-- metrics-paper: ([^ ]+) -->", document)
+        if len(coverage) != 1 or coverage[0] not in COVERAGE_LABELS:
+            raise ValueError(f"Expected one valid coverage marker in {path}")
         field = read_metadata(document, "Field", path)
         description = read_metadata(document, "Brief description", path)
         entries.append((title, path, reference.replace("*", ""), coverage[0], field, description))
@@ -44,7 +45,7 @@ def render_rows(entries):
             f'            <tr>\n'
             f'              <th scope="row"><a href="{escape(REPOSITORY + str(entry_path))}">{escape(title)}</a></th>\n'
             f'              <td>{escape(reference)}</td>\n'
-            f'              <td>{coverage.capitalize()}</td>\n'
+            f'              <td>{COVERAGE_LABELS[coverage]}</td>\n'
             f'              <td>{escape(field)}</td>\n'
             f'              <td>{escape(description)}</td>\n'
             f'            </tr>'
@@ -66,14 +67,14 @@ def update_blocks(path, values):
 
 def main():
     entries = read_landmarks()
-    complete = sum(entry[3] == "complete" for entry in entries)
-    counts = {"landmarks": str(len(entries)), "complete": str(complete),
-              "partial": str(len(entries) - complete)}
+    counts = {status: str(sum(entry[3] == status for entry in entries)) for status in COVERAGE_LABELS}
+    counts["landmarks"] = str(len(entries))
     update_blocks(ROOT / "website/LandmarkResults/index.html",
                   {**counts, "landmark-rows": f"\n{render_rows(entries)}\n          "})
     update_blocks(ROOT / "website/index.html", {
         "landmarks": counts["landmarks"],
-        "papers": f'{counts["complete"]} complete · {counts["partial"]} partial',
+        "papers": f'{counts["complete"]} complete · {counts["core-complete"]} core complete · '
+                  f'{counts["partial"]} partial',
     })
 
 
