@@ -37,6 +37,7 @@ import LeanSolid
 #print axioms LeanSolid.Elastostatics.Eshelby.integral_interiorStoredEnergy_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.remoteStressPotential_eq
+#print axioms LeanSolid.Elastostatics.Eshelby.backgroundStressPotential_eq
 #print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousRemoteStressPotential_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInteractionEnergy_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInclusion

@@ -172,6 +172,54 @@ theorem integrable_adjustedEnergyDensity (e : Ellipsoid) (lam mu : ℝ)
     simpa [Set.indicator_of_mem hx, W, τ, g, sub_eq_add_neg] using h.symm
   · simp [Set.indicator_of_notMem hx]
 
+/-- Renormalized whole-space potential in a prescribed background strain
+field. Subtract the background density and the work of its Cauchy stress
+on the compatible strain increment pointwise before integrating. -/
+noncomputable def backgroundStressPotential (e : Ellipsoid) (lam mu : ℝ)
+    (εstar : Tensor 3) (background : Vector 3 → Tensor 3) (U : WholeSpaceDisplacement) : ℝ :=
+  ∫ x, LinearElasticity.energyDensity lam mu
+      (background x + (weakStrainTensor U x - e.interior.indicator (fun _ => εstar) x)) -
+    LinearElasticity.energyDensity lam mu (background x) -
+    contract (LinearElasticity.stress lam mu (background x)) (weakStrainTensor U x)
+
+/-- The residual coupling with a nonuniform background stress is its
+volume pairing with the transformation strain over the inclusion. Only
+this local stress pairing needs to be integrable. -/
+theorem backgroundStressPotential_eq (e : Ellipsoid) (lam mu : ℝ)
+    (εstar : Tensor 3) (background : Vector 3 → Tensor 3) (U : WholeSpaceDisplacement)
+    (hbackground : IntegrableOn (fun x =>
+      contract (LinearElasticity.stress lam mu (background x)) εstar) e.interior) :
+    backgroundStressPotential e lam mu εstar background U =
+      wholeSpaceStoredEnergy e lam mu εstar U -
+        ∫ x in e.interior, contract (LinearElasticity.stress lam mu (background x)) εstar := by
+  let W := LinearElasticity.energyDensity (n := 3) lam mu
+  let σ (x : Vector 3) := LinearElasticity.stress lam mu (background x)
+  let f (x : Vector 3) := W (weakStrainTensor U x - e.interior.indicator (fun _ => εstar) x)
+  let c (x : Vector 3) := contract (σ x) εstar
+  have hpoint (x : Vector 3) :
+      W (background x + (weakStrainTensor U x - e.interior.indicator (fun _ => εstar) x)) -
+        W (background x) - contract (σ x) (weakStrainTensor U x) =
+      f x - e.interior.indicator c x := by
+    let B := weakStrainTensor U x - e.interior.indicator (fun _ => εstar) x
+    have h := LinearElasticity.energyDensity_add_smul lam mu 1 (background x) B
+    simp only [one_smul, one_mul, one_pow] at h
+    change W (background x + B) = W (background x) + contract (σ x) B + W B at h
+    change W (background x + B) - W (background x) - _ = _
+    rw [h]
+    by_cases hx : x ∈ e.interior
+    · simp only [B, f, Set.indicator_of_mem hx, sub_eq_add_neg, ← neg_one_smul ℝ εstar,
+        contract_add_right, contract_smul_right, c]
+      ring
+    · simp only [B, f, Set.indicator_of_notMem hx, sub_zero]
+      ring
+  unfold backgroundStressPotential
+  change (∫ x, W _ - W (background x) - contract (σ x) (weakStrainTensor U x)) = _
+  simp_rw [hpoint]
+  rw [integral_sub (integrable_adjustedEnergyDensity e lam mu εstar U)
+    (hbackground.integrable_indicator e.isOpen_interior.measurableSet),
+    integral_indicator e.isOpen_interior.measurableSet]
+  rfl
+
 /-- The finite whole-space potential under prescribed uniform remote stress. The
 background energy and the work of the remote stress on the compatible strain
 increment are subtracted pointwise before integration. -/
@@ -188,34 +236,13 @@ theorem remoteStressPotential_eq (e : Ellipsoid) (lam mu : ℝ)
     (εstar εRemote : Tensor 3) (U : WholeSpaceDisplacement) :
     remoteStressPotential e lam mu εstar εRemote U = wholeSpaceStoredEnergy e lam mu εstar U -
       volume.real e.interior * contract (LinearElasticity.stress lam mu εRemote) εstar := by
-  let W := LinearElasticity.energyDensity (n := 3) lam mu
-  let σRemote := LinearElasticity.stress lam mu εRemote
-  let f (x : Vector 3) := W (weakStrainTensor U x - e.interior.indicator (fun _ => εstar) x)
-  let c := contract σRemote εstar
-  have hpoint (x : Vector 3) :
-      W (εRemote + (weakStrainTensor U x - e.interior.indicator (fun _ => εstar) x)) -
-        W εRemote - contract σRemote (weakStrainTensor U x) = f x - e.interior.indicator (fun _ => c) x := by
-    let B := weakStrainTensor U x - e.interior.indicator (fun _ => εstar) x
-    have h := LinearElasticity.energyDensity_add_smul lam mu 1 εRemote B
-    simp only [one_smul, one_mul, one_pow] at h
-    change W (εRemote + B) = W εRemote + contract σRemote B + W B at h
-    change W (εRemote + B) - W εRemote - _ = _
-    rw [h]
-    by_cases hx : x ∈ e.interior
-    · simp only [B, f, Set.indicator_of_mem hx, sub_eq_add_neg, ← neg_one_smul ℝ εstar,
-        contract_add_right, contract_smul_right, c, σRemote, W]
-      ring
-    · simp only [B, f, Set.indicator_of_notMem hx, sub_zero, σRemote, W]
-      ring
+  let c := contract (LinearElasticity.stress lam mu εRemote) εstar
   have hc : IntegrableOn (fun _ : Vector 3 => c) e.interior :=
     integrableOn_const (hs := e.volume_interior_lt_top.ne)
-  unfold remoteStressPotential
-  change (∫ x, W _ - W εRemote - contract σRemote (weakStrainTensor U x)) = _
-  simp_rw [hpoint]
-  rw [integral_sub (integrable_adjustedEnergyDensity e lam mu εstar U)
-    (hc.integrable_indicator e.isOpen_interior.measurableSet),
-    integral_indicator e.isOpen_interior.measurableSet, integral_const,
-    measureReal_restrict_apply_univ, smul_eq_mul]
-  rfl
+  change backgroundStressPotential e lam mu εstar (fun _ => εRemote) U =
+    wholeSpaceStoredEnergy e lam mu εstar U - volume.real e.interior * c
+  rw [backgroundStressPotential_eq e lam mu εstar (fun _ => εRemote) U hc]
+  change wholeSpaceStoredEnergy e lam mu εstar U - (∫ _ in e.interior, c) = _
+  rw [integral_const, measureReal_restrict_apply_univ, smul_eq_mul]
 
 end LeanSolid.Elastostatics.Eshelby
