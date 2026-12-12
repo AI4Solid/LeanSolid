@@ -14,6 +14,7 @@ namespace LeanSolid.Elastostatics.Sobolev
 
 open LeanSolid.Math MeasureTheory Set
 open scoped SchwartzMap LineDeriv
+open scoped Topology
 
 variable {n : ℕ}
 
@@ -152,17 +153,18 @@ theorem grad_weakDerivative {U : G n} (hU : U ∈ H10 (univ : Set (Vector n)))
   change A U = B U at he
   simpa only [A, B, hInner, d] using he
 
-/-- On any open set where a displacement component has a globally smooth
+/-- On any open set where a displacement component has a continuously differentiable
 representative, its graph derivative agrees with the classical derivative. -/
-theorem grad_ae_eq_partialDeriv {U : G n} (hU : U ∈ H10 (univ : Set (Vector n)))
+theorem grad_ae_eq_partialDeriv_of_contDiffOn {U : G n} (hU : U ∈ H10 (univ : Set (Vector n)))
     {Ω : Set (Vector n)} (hΩ : IsOpen Ω) (i j : Fin n) {f : Vector n → ℝ}
-    (hf : ContDiff ℝ 1 f) (hrep : (disp U i : Vector n → ℝ) =ᵐ[volume.restrict Ω] f) :
+    (hf : ContDiffOn ℝ 1 f Ω) (hrep : (disp U i : Vector n → ℝ) =ᵐ[volume.restrict Ω] f) :
     (grad U i j : Vector n → ℝ) =ᵐ[volume.restrict Ω] partialDeriv f j := by
   let D := partialDeriv f j
-  have hD : Continuous D := Korn.continuous_pd hf j
+  have hD : ContinuousOn D Ω :=
+    (hf.continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply continuousOn_const
   have hloc : LocallyIntegrableOn (fun x => grad U i j x - D x) Ω volume :=
-    (((Lp.memLp (grad U i j)).locallyIntegrable (by norm_num)).sub
-      hD.locallyIntegrable).locallyIntegrableOn Ω
+    (((Lp.memLp (grad U i j)).locallyIntegrable (by norm_num)).locallyIntegrableOn Ω).sub
+      (hD.locallyIntegrableOn hΩ.measurableSet)
   have hz := hΩ.ae_eq_zero_of_integral_contDiff_smul_eq_zero hloc (fun g hg hgc hgs => by
     let φ := hgc.toSchwartzMap hg
     have hφ (x : Vector n) : φ x = g x := rfl
@@ -182,11 +184,36 @@ theorem grad_ae_eq_partialDeriv {U : G n} (hU : U ∈ H10 (univ : Set (Vector n)
           rfl
         simp [hzero]
     rw [hcomp] at hw
-    have hclassical := Korn.integral_mul_pd (hg.of_le (by simp)) hf hgc j
+    have hprod {a b : Vector n → ℝ} (ha : ContinuousOn a Ω) (hb : Continuous b)
+        (hbc : HasCompactSupport b) (hbs : tsupport b ⊆ Ω) :
+        Integrable (fun x => a x * b x) := by
+      apply Continuous.integrable_of_hasCompactSupport _ hbc.mul_left
+      apply continuous_iff_continuousAt.mpr
+      intro x
+      by_cases hx : x ∈ Ω
+      · exact (ha.continuousAt (hΩ.mem_nhds hx)).mul hb.continuousAt
+      · have hb0 : b =ᶠ[𝓝 x] 0 := notMem_tsupport_iff_eventuallyEq.mp (fun h => hx (hbs h))
+        have hz : ContinuousAt (fun _ : Vector n => (0 : ℝ)) x := continuousAt_const
+        apply hz.congr
+        filter_upwards [hb0] with y hy
+        change (0 : ℝ) = a y * b y
+        change b y = 0 at hy
+        simp [hy]
+    have hg1 : ContDiff ℝ 1 g := hg.of_le (by simp)
+    have hgs' : tsupport (partialDeriv g j) ⊆ Ω :=
+      (tsupport_fderiv_apply_subset ℝ (Pi.single j 1)).trans hgs
+    have h₂ : Integrable (fun x => g x * D x) := by
+      simpa only [mul_comm] using hprod hD hg.continuous hgc hgs
+    have hclassical : (∫ x, g x * D x) = -(∫ x, partialDeriv g j x * f x) := by
+      apply integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
+      · simpa only [partialDeriv, mul_comm] using
+          hprod hf.continuousOn (Korn.continuous_pd hg1 j) (Korn.hasCompactSupport_pd hgc j) hgs'
+      · exact h₂
+      · simpa only [mul_comm] using hprod hf.continuousOn hg.continuous hgc hgs
+      · exact fun x _ => hg1.differentiable one_ne_zero x
+      · exact fun x hx => (hf.contDiffAt (hΩ.mem_nhds (hgs hx))).differentiableAt one_ne_zero
     have h₁ : Integrable (fun x => g x * grad U i j x) :=
       ((φ.memLp 2 volume).integrable_mul (Lp.memLp (grad U i j)))
-    have h₂ : Integrable (fun x => g x * D x) :=
-      (hg.continuous.mul hD).integrable_of_hasCompactSupport hgc.mul_right
     have he : (∫ x, g x * grad U i j x) = ∫ x, g x * D x := by
       calc
         _ = ∫ x, grad U i j x * g x := by simp_rw [mul_comm]
@@ -197,5 +224,13 @@ theorem grad_ae_eq_partialDeriv {U : G n} (hU : U ∈ H10 (univ : Set (Vector n)
   apply (ae_restrict_iff' hΩ.measurableSet).mpr
   filter_upwards [hz] with x hx hmem
   exact sub_eq_zero.mp (hx hmem)
+
+/-- Global smoothness is sufficient for identifying the graph derivative
+on an open set. -/
+theorem grad_ae_eq_partialDeriv {U : G n} (hU : U ∈ H10 (univ : Set (Vector n)))
+    {Ω : Set (Vector n)} (hΩ : IsOpen Ω) (i j : Fin n) {f : Vector n → ℝ}
+    (hf : ContDiff ℝ 1 f) (hrep : (disp U i : Vector n → ℝ) =ᵐ[volume.restrict Ω] f) :
+    (grad U i j : Vector n → ℝ) =ᵐ[volume.restrict Ω] partialDeriv f j :=
+  grad_ae_eq_partialDeriv_of_contDiffOn hU hΩ i j hf.contDiffOn hrep
 
 end LeanSolid.Elastostatics.Sobolev

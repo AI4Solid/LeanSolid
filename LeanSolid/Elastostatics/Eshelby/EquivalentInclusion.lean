@@ -135,28 +135,29 @@ noncomputable def symmetricMatchingOperator (e : Ellipsoid) (lam₀ mu₀ lam₁
         LinearElasticity.stress_transpose _ _ _ hS])
 
 /-- The elastic energy is nonnegative for positive shear and bulk moduli. -/
-private theorem energyDensity_nonneg_of_physical (lam mu : ℝ) (hμ : 0 < mu)
+theorem energyDensity_nonneg_of_physical (lam mu : ℝ) (hμ : 0 < mu)
     (hb : 0 < 3 * lam + 2 * mu) (A : Tensor 3) :
     0 ≤ LinearElasticity.energyDensity lam mu A := by
   rw [LinearElasticity.energyDensity_volumetric_deviatoric]
   exact add_nonneg (mul_nonneg (by positivity) (sq_nonneg _))
     (mul_nonneg hμ.le (contract_self_nonneg _))
 
-/-- Positive phase energies rule out a nonzero equivalent eigenstrain
-in the kernel of the stress-matching operator. -/
-theorem eq_zero_of_matchingOperator_eq_zero (e : Ellipsoid) (lam₀ mu₀ lam₁ mu₁ : ℝ)
+/-- For a strain in the kernel of stress matching, the exterior matrix
+energy and the interior inclusion energy sum to zero. This identity also
+applies at zero inclusion stiffness. -/
+theorem matchingOperator_kernel_energy_balance (e : Ellipsoid) (lam₀ mu₀ lam₁ mu₁ : ℝ)
     (hμ₀ : 0 < mu₀) (hb₀ : 0 < 3 * lam₀ + 2 * mu₀)
-    (hμ₁ : 0 < mu₁) (hb₁ : 0 < 3 * lam₁ + 2 * mu₁)
     (Q : Tensor 3) (hQ : Q.transpose = Q)
-    (h : matchingOperator e lam₀ mu₀ lam₁ mu₁ Q = 0) : Q = 0 := by
+    (h : matchingOperator e lam₀ mu₀ lam₁ mu₁ Q = 0) :
+    let U := fourierEigenstrainDisplacement e lam₀ mu₀ Q hμ₀.ne' (by linarith)
+    (∫ x in e.interiorᶜ, LinearElasticity.energyDensity lam₀ mu₀ (weakStrainTensor U x)) +
+      volume.real e.interior * LinearElasticity.energyDensity lam₁ mu₁
+        (angularEshelby e lam₀ mu₀ Q) = 0 := by
   have hLong : lam₀ + 2 * mu₀ ≠ 0 := by linarith
   let U := fourierEigenstrainDisplacement e lam₀ mu₀ Q hμ₀.ne' hLong
   let S := angularEshelby e lam₀ mu₀ Q
   let W (x : Vector 3) := LinearElasticity.energyDensity lam₀ mu₀ (weakStrainTensor U x)
   let v := volume.real e.interior
-  have hv : 0 < v := by
-    apply ENNReal.toReal_pos _ e.volume_interior_lt_top.ne
-    exact (e.isOpen_interior.measure_pos volume ⟨e.center, e.center_mem_interior⟩).ne'
   have hcontrast : LinearElasticity.stress lam₀ mu₀ Q =
       LinearElasticity.stress lam₀ mu₀ S - LinearElasticity.stress lam₁ mu₁ S := by
     change LinearElasticity.stress lam₀ mu₀ Q +
@@ -187,17 +188,72 @@ theorem eq_zero_of_matchingOperator_eq_zero (e : Ellipsoid) (lam₀ mu₀ lam₁
       contract_add_left, contract_smul_left]
     ring
   rw [hc, LinearElasticity.energyDensity_eq_half_stress_contract] at hsplit
+  change (∫ x in e.interiorᶜ, W x) + v * LinearElasticity.energyDensity lam₁ mu₁ S = 0
+  rw [LinearElasticity.energyDensity_eq_half_stress_contract]
+  linarith
+
+/-- A fixed point of the Eshelby map has zero weak strain almost everywhere
+in the matrix outside the inclusion. -/
+theorem weakStrainTensor_exterior_ae_zero_of_angularEshelby_eq_self
+    (e : Ellipsoid) (lam mu : ℝ) (hμ : 0 < mu) (hb : 0 < 3 * lam + 2 * mu)
+    (Q : Tensor 3) (hQ : Q.transpose = Q) (hS : angularEshelby e lam mu Q = Q) :
+    let U := fourierEigenstrainDisplacement e lam mu Q hμ.ne' (by linarith)
+    weakStrainTensor U =ᵐ[volume.restrict e.interiorᶜ] fun _ => 0 := by
+  let U := fourierEigenstrainDisplacement e lam mu Q hμ.ne' (show lam + 2 * mu ≠ 0 by linarith)
+  have hm : matchingOperator e lam mu 0 0 Q = 0 := by
+    change LinearElasticity.stress lam mu Q +
+      (LinearElasticity.stress 0 0 (angularEshelby e lam mu Q) -
+        LinearElasticity.stress lam mu (angularEshelby e lam mu Q)) = 0
+    simp [hS, LinearElasticity.stress]
+  have hw := matchingOperator_kernel_energy_balance e lam mu 0 0 hμ hb Q hQ hm
+  have hz : (∫ x in e.interiorᶜ,
+      LinearElasticity.energyDensity lam mu (weakStrainTensor U x)) = 0 := by
+    have he : LinearElasticity.energyDensity 0 0 (angularEshelby e lam mu Q) = 0 := by
+      simp [LinearElasticity.energyDensity_eq_half_stress_contract, LinearElasticity.stress, contract]
+    simpa only [he, mul_zero, add_zero] using hw
+  have hnonneg (x : Vector 3) :
+      0 ≤ LinearElasticity.energyDensity lam mu (weakStrainTensor U x) :=
+    energyDensity_nonneg_of_physical lam mu hμ hb _
+  have ha := (integral_eq_zero_iff_of_nonneg hnonneg
+    (integrable_energyDensity_weakStrainTensor lam mu (U : G 3)).integrableOn).1 hz
+  change weakStrainTensor U =ᵐ[volume.restrict e.interiorᶜ] fun _ => 0
+  filter_upwards [ha] with x hx
+  by_contra hne
+  have hsym : (weakStrainTensor U x).transpose = weakStrainTensor U x := by
+    ext i j
+    change strain (U : G 3) j i x = strain (U : G 3) i j x
+    rw [strain_apply, strain_apply, add_comm]
+  exact ((LinearElasticity.energyPosDef3_iff lam mu).mpr ⟨hμ, hb⟩ _ hsym hne).ne' hx
+
+/-- Positive phase energies rule out a nonzero equivalent eigenstrain
+in the kernel of the stress-matching operator. -/
+theorem eq_zero_of_matchingOperator_eq_zero (e : Ellipsoid) (lam₀ mu₀ lam₁ mu₁ : ℝ)
+    (hμ₀ : 0 < mu₀) (hb₀ : 0 < 3 * lam₀ + 2 * mu₀)
+    (hμ₁ : 0 < mu₁) (hb₁ : 0 < 3 * lam₁ + 2 * mu₁)
+    (Q : Tensor 3) (hQ : Q.transpose = Q)
+    (h : matchingOperator e lam₀ mu₀ lam₁ mu₁ Q = 0) : Q = 0 := by
+  have hLong : lam₀ + 2 * mu₀ ≠ 0 := by linarith
+  let U := fourierEigenstrainDisplacement e lam₀ mu₀ Q hμ₀.ne' hLong
+  let S := angularEshelby e lam₀ mu₀ Q
+  let W (x : Vector 3) := LinearElasticity.energyDensity lam₀ mu₀ (weakStrainTensor U x)
+  let v := volume.real e.interior
+  have hv : 0 < v := by
+    apply ENNReal.toReal_pos _ e.volume_interior_lt_top.ne
+    exact (e.isOpen_interior.measure_pos volume ⟨e.center, e.center_mem_interior⟩).ne'
+  have hbalance : (∫ x in e.interiorᶜ, W x) +
+      v * LinearElasticity.energyDensity lam₁ mu₁ S = 0 :=
+    matchingOperator_kernel_energy_balance e lam₀ mu₀ lam₁ mu₁ hμ₀ hb₀ Q hQ h
   have hout : 0 ≤ ∫ x in e.interiorᶜ, W x :=
     integral_nonneg fun x => energyDensity_nonneg_of_physical lam₀ mu₀ hμ₀ hb₀ _
   have hS : S = 0 := by
     by_contra hne
     have hpos := (LinearElasticity.energyPosDef3_iff lam₁ mu₁).mpr ⟨hμ₁, hb₁⟩
       S (angularEshelby_symmetric e lam₀ mu₀ Q) hne
-    rw [LinearElasticity.energyDensity_eq_half_stress_contract] at hpos
-    nlinarith only [hsplit, hout, mul_pos hv hpos]
+    linarith only [hbalance, hout, mul_pos hv hpos]
   have hzero : LinearElasticity.stress lam₀ mu₀ Q = 0 := by
-    rw [hcontrast, hS]
-    simp [← LinearElasticity.stiffness_apply]
+    change LinearElasticity.stress lam₀ mu₀ Q +
+      (LinearElasticity.stress lam₁ mu₁ S - LinearElasticity.stress lam₀ mu₀ S) = 0 at h
+    simpa [hS, ← LinearElasticity.stiffness_apply] using h
   have hcomp := LinearElasticity.compliance_stress lam₀ mu₀ Q hμ₀.ne'
     (by simpa using hb₀.ne')
   rw [hzero] at hcomp
@@ -205,12 +261,10 @@ theorem eq_zero_of_matchingOperator_eq_zero (e : Ellipsoid) (lam₀ mu₀ lam₁
 
 /-- For physically positive matrix and inclusion moduli, the equivalent
 eigenstrain exists and is unique among symmetric tensors. -/
-theorem existsUnique_matchesInteriorStress (e : Ellipsoid) (lam₀ mu₀ lam₁ mu₁ : ℝ)
+theorem bijective_symmetricMatchingOperator (e : Ellipsoid) (lam₀ mu₀ lam₁ mu₁ : ℝ)
     (hμ₀ : 0 < mu₀) (hb₀ : 0 < 3 * lam₀ + 2 * mu₀)
-    (hμ₁ : 0 < mu₁) (hb₁ : 0 < 3 * lam₁ + 2 * mu₁)
-    (remote transformation : Tensor 3) (hr : remote.transpose = remote)
-    (ht : transformation.transpose = transformation) :
-    ∃! Q : symmetricTensors, MatchesInteriorStress e lam₀ mu₀ lam₁ mu₁ remote transformation Q := by
+    (hμ₁ : 0 < mu₁) (hb₁ : 0 < 3 * lam₁ + 2 * mu₁) :
+    Function.Bijective (symmetricMatchingOperator e lam₀ mu₀ lam₁ mu₁) := by
   let F := symmetricMatchingOperator e lam₀ mu₀ lam₁ mu₁
   have hinj : Function.Injective F := by
     apply (LinearMap.ker_eq_bot.mp ?_)
@@ -219,7 +273,18 @@ theorem existsUnique_matchesInteriorStress (e : Ellipsoid) (lam₀ mu₀ lam₁ 
     apply Subtype.ext
     apply eq_zero_of_matchingOperator_eq_zero e lam₀ mu₀ lam₁ mu₁ hμ₀ hb₀ hμ₁ hb₁ Q Q.property
     exact congrArg Subtype.val (LinearMap.mem_ker.mp h)
-  have hsurj := LinearMap.surjective_of_injective hinj
+  exact ⟨hinj, LinearMap.surjective_of_injective hinj⟩
+
+/-- A uniform far-field strain and transformation strain determine a
+unique symmetric equivalent strain by stress matching. -/
+theorem existsUnique_matchesInteriorStress (e : Ellipsoid) (lam₀ mu₀ lam₁ mu₁ : ℝ)
+    (hμ₀ : 0 < mu₀) (hb₀ : 0 < 3 * lam₀ + 2 * mu₀)
+    (hμ₁ : 0 < mu₁) (hb₁ : 0 < 3 * lam₁ + 2 * mu₁)
+    (remote transformation : Tensor 3) (hr : remote.transpose = remote)
+    (ht : transformation.transpose = transformation) :
+    ∃! Q : symmetricTensors, MatchesInteriorStress e lam₀ mu₀ lam₁ mu₁ remote transformation Q := by
+  let F := symmetricMatchingOperator e lam₀ mu₀ lam₁ mu₁
+  have ⟨hinj, hsurj⟩ := bijective_symmetricMatchingOperator e lam₀ mu₀ lam₁ mu₁ hμ₀ hb₀ hμ₁ hb₁
   let b : symmetricTensors :=
     ⟨LinearElasticity.stress lam₀ mu₀ remote -
       LinearElasticity.stress lam₁ mu₁ (remote - transformation), by
@@ -306,7 +371,7 @@ theorem eq_zero_of_inhomogeneousEquilibrium_zero (e : Ellipsoid) (lam₀ mu₀ l
     exact norm_eq_zero.mp hn
   exact Subtype.ext (eq_zero_of_grad_eq_zero_wholeSpace U.property hg)
 
-private theorem integrableOn_stress_contract (e : Ellipsoid) (lam mu : ℝ)
+theorem integrableOn_stress_contract (e : Ellipsoid) (lam mu : ℝ)
     (A : Tensor 3) (U V : G 3) :
     IntegrableOn (fun x => contract (LinearElasticity.stress lam mu (A + weakStrainTensor U x))
       (weakStrainTensor V x)) e.interior := by

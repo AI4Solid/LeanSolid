@@ -196,6 +196,58 @@ instance instCompleteSpace (Ω : Set (Fin n → ℝ)) : CompleteSpace (H10 Ω) :
 theorem graph_mem_H10 {Ω : Set (Fin n → ℝ)} (u : testFields Ω) : graph Ω u ∈ H10 Ω :=
   Submodule.le_topologicalClosure _ (LinearMap.mem_range_self _ u)
 
+/-- Test-field extension by zero is built into the ambient graph, so
+zero-trace graph spaces are monotone under domain inclusion. -/
+theorem H10_mono {Ω Ω' : Set (Fin n → ℝ)} (h : Ω ⊆ Ω') : H10 Ω ≤ H10 Ω' := by
+  refine Submodule.topologicalClosure_minimal _ ?_ (isClosed_H10 Ω')
+  rintro _ ⟨w, rfl⟩
+  let v : testFields Ω' := ⟨w.val, fun i =>
+    ⟨(w.property i).1, (w.property i).2.1, (w.property i).2.2.trans h⟩⟩
+  exact graph_mem_H10 v
+
+/-- Any whole-space graph can be approximated by a single smooth compactly
+supported graph admissible in every sufficiently large ball. -/
+theorem exists_testGraph_approx_in_largeBalls {U : G n}
+    (hU : U ∈ H10 (Set.univ : Set (Fin n → ℝ))) {ε : ℝ} (hε : 0 < ε) :
+    ∃ V : G n, dist U V < ε ∧
+      ∃ R : ℝ, ∀ r ≥ R, ∃ w : testFields (Metric.ball (0 : Fin n → ℝ) r),
+        graph _ w = V := by
+  have hc : U ∈ closure (Set.range (graph (Set.univ : Set (Fin n → ℝ)))) := hU
+  obtain ⟨V, ⟨w, rfl⟩, hdist⟩ := Metric.mem_closure_iff.mp hc ε hε
+  let K := ⋃ i : Fin n, tsupport (w.val i)
+  have hK : IsCompact K := isCompact_iUnion fun i => (w.property i).2.1
+  obtain ⟨R, _, hR⟩ := hK.isBounded.subset_ball_lt 0 (0 : Fin n → ℝ)
+  refine ⟨graph _ w, by simpa only [dist_comm] using hdist, R, ?_⟩
+  intro r hr
+  let v : testFields (Metric.ball (0 : Fin n → ℝ) r) := ⟨w.val, fun i =>
+    ⟨(w.property i).1, (w.property i).2.1,
+      (Set.subset_iUnion (fun i => tsupport (w.val i)) i).trans
+        (hR.trans (Metric.ball_subset_ball hr))⟩⟩
+  exact ⟨v, rfl⟩
+
+/-- Minimum values of a continuous functional on zero-trace spaces of
+expanding balls converge to its whole-space minimum value. -/
+theorem tendsto_minimum_largeBalls (energy : G n → ℝ) {U : G n}
+    (hcont : ContinuousAt energy U)
+    (hU : U ∈ H10 (Set.univ : Set (Fin n → ℝ)))
+    (hmin : ∀ V ∈ H10 (Set.univ : Set (Fin n → ℝ)), energy U ≤ energy V)
+    (u : ℝ → G n)
+    (hu : ∀ᶠ r in Filter.atTop, u r ∈ H10 (Metric.ball (0 : Fin n → ℝ) r) ∧
+      ∀ V ∈ H10 (Metric.ball (0 : Fin n → ℝ) r), energy (u r) ≤ energy V) :
+    Filter.Tendsto (fun r => energy (u r)) Filter.atTop (nhds (energy U)) := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε hε
+  obtain ⟨δ, hδ, hd⟩ := Metric.continuousAt_iff.mp hcont ε hε
+  obtain ⟨V, hV, R, hR⟩ := exists_testGraph_approx_in_largeBalls hU hδ
+  have hv := hd (by simpa only [dist_comm] using hV)
+  filter_upwards [hu, Filter.eventually_ge_atTop R] with r hur hr
+  obtain ⟨w, rfl⟩ := hR r hr
+  have hlo := hmin (u r) (H10_mono (Set.subset_univ _) hur.1)
+  have hhi := hur.2 _ (graph_mem_H10 w)
+  rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hlo)]
+  rw [Real.dist_eq] at hv
+  exact (sub_le_sub_right hhi _).trans_lt ((le_abs_self _).trans_lt hv)
+
 /-! ### Gradient, strain and divergence -/
 
 /-- The displacement component `U ↦ u` of `U = (u, g) ∈ G`. -/

@@ -23,6 +23,84 @@ import LeanSolid
 #check LeanSolid.Elastostatics.Eshelby.fourierEigenstrainDisplacement_equilibrium
 #check LeanSolid.Elastostatics.Eshelby.uniformInterior
 #check LeanSolid.Elastostatics.Eshelby.angularEshelby_apply_eq_semiaxis
+#check LeanSolid.Elastostatics.Eshelby.angularEshelby_normal
+#check LeanSolid.Elastostatics.Eshelby.angularEshelby_shear
+#check LeanSolid.Elastostatics.Eshelby.sum_axisWeight
+#check LeanSolid.Elastostatics.Eshelby.polarBelt_decay
+#check LeanSolid.Elastostatics.Eshelby.angularDisplacement_exterior_bound
+#check LeanSolid.Elastostatics.Eshelby.angularDisplacement_bounded
+#check LeanSolid.Elastostatics.Eshelby.ballDipole_uniform_bound
+#check LeanSolid.Elastostatics.Eshelby.measurable_angularDisplacement_component
+#check LeanSolid.Elastostatics.Eshelby.integrableOn_inverseSquare
+#check LeanSolid.Elastostatics.Eshelby.tendsto_integral_ballDipole
+#check LeanSolid.Elastostatics.Eshelby.spectralDisplacement_skew
+#check LeanSolid.Elastostatics.Eshelby.region_inner_real
+#check LeanSolid.Elastostatics.Eshelby.fourierRegion_integral_skew
+#check LeanSolid.Elastostatics.Eshelby.average_fourierRegion_eq_ballDipole
+#check LeanSolid.Elastostatics.Eshelby.kelvinVolume_ae_eq_fourierRegion
+#check LeanSolid.Elastostatics.Eshelby.tendsto_sq_mul_kelvinVolume
+#check LeanSolid.Elastostatics.Eshelby.regionStoredEnergy_eq
+#check LeanSolid.Elastostatics.Eshelby.regionStoredEnergy_fourier
+#check LeanSolid.Elastostatics.Eshelby.tendsto_ballDipole
+#check LeanSolid.Elastostatics.Eshelby.locallyIntegrable_kelvinPartial
+#check LeanSolid.Elastostatics.Eshelby.integrableOn_kelvinVolume_all
+#check LeanSolid.Elastostatics.Eshelby.tendsto_legendreF
+#check LeanSolid.Elastostatics.Eshelby.tendsto_legendreE
+#check LeanSolid.Elastostatics.Eshelby.tendsto_ellipticPlate_weights
+#check LeanSolid.Elastostatics.Eshelby.tendsto_ellipticPlate_shear
+#check LeanSolid.Elastostatics.Eshelby.tendsto_ellipticPlate_inPlane
+#check LeanSolid.Elastostatics.Eshelby.hasDerivAt_legendreF
+#check LeanSolid.Elastostatics.Eshelby.hasDerivAt_legendreE
+#check LeanSolid.Elastostatics.Eshelby.legendreRoot_confocal
+#check LeanSolid.Elastostatics.Eshelby.hasDerivAt_confocalF
+#check LeanSolid.Elastostatics.Eshelby.hasDerivAt_confocalE
+#check LeanSolid.Elastostatics.Eshelby.hasDerivAt_confocalBoundary
+#check LeanSolid.Elastostatics.Eshelby.axisWeight_triaxial
+#check LeanSolid.Elastostatics.Eshelby.tendsto_oblate_deficit_div_ratio
+#check LeanSolid.Elastostatics.Eshelby.tendsto_axisPairWeight_div_ratio
+#check LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_oblate_div_ratio
+#check LeanSolid.Elastostatics.Eshelby.shearAccommodation_equatorial_symmetry
+#check LeanSolid.Elastostatics.Eshelby.tendsto_inPlane_deficit_oblate_div_ratio
+#check LeanSolid.Elastostatics.Eshelby.axisDensity_integral
+#check LeanSolid.Elastostatics.Eshelby.axisDensity_integrable
+#check LeanSolid.Elastostatics.Eshelby.principalShear_symm
+#check LeanSolid.Elastostatics.Eshelby.shearAccommodation_comm
+#check LeanSolid.Elastostatics.Eshelby.constrained_shear_residual
+#check LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_shear
+#check LeanSolid.Elastostatics.Eshelby.axisPairWeight_nonneg
+#check LeanSolid.Elastostatics.Eshelby.axisPairWeight_le
+#check LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_of_axisWeight_zero
+#check LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_oblate
+#check LeanSolid.Elastostatics.Eshelby.axisWeight_mono_transverse
+#check LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_thinPlate
+#check LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_thinPlate
+#check LeanSolid.Elastostatics.Eshelby.angularEshelby_dilatation_normal
+#check LeanSolid.Elastostatics.Eshelby.trace_angularEshelby_dilatation
+#check LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_dilatation
+#check LeanSolid.Elastostatics.Eshelby.axisWeight_oblate
+#check LeanSolid.Elastostatics.Eshelby.axisWeight_prolate
+#check LeanSolid.Elastostatics.Eshelby.axisWeight_equatorial
+#check LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_oblate
+#check LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_prolate
+#check LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_equatorial
+#check LeanSolid.Elastostatics.Eshelby.axisIntegral₂_comm
+#check LeanSolid.Elastostatics.Eshelby.axisIntegral₂_difference
+#check LeanSolid.Elastostatics.Eshelby.axisIntegral₂_quotient
+#check LeanSolid.Elastostatics.Eshelby.axisPairWeight_reduction
+#check LeanSolid.Elastostatics.Eshelby.sum_sq_mul_principalIntegral₂
+#check LeanSolid.Elastostatics.Eshelby.sum_principalIntegral₂
+#check LeanSolid.Elastostatics.Eshelby.principalIntegral₂_diagonal
+#check LeanSolid.Elastostatics.Eshelby.principalIntegral₂_repeated
+#check LeanSolid.Elastostatics.Eshelby.sum_axisPairWeight
+#check LeanSolid.Elastostatics.Eshelby.axisWeight_integral
+#check LeanSolid.Elastostatics.Eshelby.axisPairWeight_integral
+#check LeanSolid.Elastostatics.Eshelby.axisPairWeight_self_integral
+#check LeanSolid.Elastostatics.Eshelby.axisPairWeight_repeated
+#check LeanSolid.Elastostatics.Eshelby.axisWeight_sphere
+#check LeanSolid.Elastostatics.Eshelby.axisPairWeight_sphere
+#check LeanSolid.Elastostatics.Eshelby.angularEshelby_sphere_normal
+#check LeanSolid.Elastostatics.Eshelby.angularEshelby_sphere_shear
+#check LeanSolid.Elastostatics.Eshelby.angularEshelby_sphere
 #check LeanSolid.Elastostatics.Eshelby.eigenstrainStress_fourierInterior_ae
 #check LeanSolid.Elastostatics.Eshelby.integral_interiorStoredEnergy_fourier
 #check LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_fourier
@@ -33,15 +111,107 @@ import LeanSolid
 #print axioms LeanSolid.Elastostatics.SphericalInclusion.spherical_interface
 #print axioms LeanSolid.Elastostatics.Eshelby.uniformInterior
 #print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_apply_eq_semiaxis
+#print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_normal
+#print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_shear
+#print axioms LeanSolid.Elastostatics.Eshelby.sum_axisWeight
+#print axioms LeanSolid.Elastostatics.Eshelby.polarBelt_decay
+#print axioms LeanSolid.Elastostatics.Eshelby.angularDisplacement_exterior_bound
+#print axioms LeanSolid.Elastostatics.Eshelby.angularDisplacement_bounded
+#print axioms LeanSolid.Elastostatics.Eshelby.ballDipole_uniform_bound
+#print axioms LeanSolid.Elastostatics.Eshelby.measurable_angularDisplacement_component
+#print axioms LeanSolid.Elastostatics.Eshelby.integrableOn_inverseSquare
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_integral_ballDipole
+#print axioms LeanSolid.Elastostatics.Eshelby.spectralDisplacement_skew
+#print axioms LeanSolid.Elastostatics.Eshelby.region_inner_real
+#print axioms LeanSolid.Elastostatics.Eshelby.fourierRegion_integral_skew
+#print axioms LeanSolid.Elastostatics.Eshelby.average_fourierRegion_eq_ballDipole
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinVolume_ae_eq_fourierRegion
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_sq_mul_kelvinVolume
+#print axioms LeanSolid.Elastostatics.Eshelby.regionStoredEnergy_eq
+#print axioms LeanSolid.Elastostatics.Eshelby.regionStoredEnergy_fourier
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_ballDipole
+#print axioms LeanSolid.Elastostatics.Eshelby.locallyIntegrable_kelvinPartial
+#print axioms LeanSolid.Elastostatics.Eshelby.integrableOn_kelvinVolume_all
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_legendreF
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_legendreE
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_ellipticPlate_weights
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_ellipticPlate_shear
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_ellipticPlate_inPlane
+#print axioms LeanSolid.Elastostatics.Eshelby.hasDerivAt_legendreF
+#print axioms LeanSolid.Elastostatics.Eshelby.hasDerivAt_legendreE
+#print axioms LeanSolid.Elastostatics.Eshelby.legendreRoot_confocal
+#print axioms LeanSolid.Elastostatics.Eshelby.hasDerivAt_confocalF
+#print axioms LeanSolid.Elastostatics.Eshelby.hasDerivAt_confocalE
+#print axioms LeanSolid.Elastostatics.Eshelby.hasDerivAt_confocalBoundary
+#print axioms LeanSolid.Elastostatics.Eshelby.axisWeight_triaxial
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_oblate_deficit_div_ratio
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_axisPairWeight_div_ratio
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_oblate_div_ratio
+#print axioms LeanSolid.Elastostatics.Eshelby.shearAccommodation_equatorial_symmetry
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_inPlane_deficit_oblate_div_ratio
+#print axioms LeanSolid.Elastostatics.Eshelby.axisDensity_integral
+#print axioms LeanSolid.Elastostatics.Eshelby.axisDensity_integrable
+#print axioms LeanSolid.Elastostatics.Eshelby.principalShear_symm
+#print axioms LeanSolid.Elastostatics.Eshelby.shearAccommodation_comm
+#print axioms LeanSolid.Elastostatics.Eshelby.constrained_shear_residual
+#print axioms LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_shear
+#print axioms LeanSolid.Elastostatics.Eshelby.axisPairWeight_nonneg
+#print axioms LeanSolid.Elastostatics.Eshelby.axisPairWeight_le
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_of_axisWeight_zero
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_oblate
+#print axioms LeanSolid.Elastostatics.Eshelby.axisWeight_mono_transverse
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_thinPlate
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_shearAccommodation_thinPlate
+#print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_dilatation_normal
+#print axioms LeanSolid.Elastostatics.Eshelby.trace_angularEshelby_dilatation
+#print axioms LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_dilatation
+#print axioms LeanSolid.Elastostatics.Eshelby.axisWeight_oblate
+#print axioms LeanSolid.Elastostatics.Eshelby.axisWeight_prolate
+#print axioms LeanSolid.Elastostatics.Eshelby.axisWeight_equatorial
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_oblate
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_prolate
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_axisWeight_equatorial
+#print axioms LeanSolid.Elastostatics.Eshelby.axisIntegral₂_comm
+#print axioms LeanSolid.Elastostatics.Eshelby.axisIntegral₂_difference
+#print axioms LeanSolid.Elastostatics.Eshelby.axisIntegral₂_quotient
+#print axioms LeanSolid.Elastostatics.Eshelby.axisPairWeight_reduction
+#print axioms LeanSolid.Elastostatics.Eshelby.sum_sq_mul_principalIntegral₂
+#print axioms LeanSolid.Elastostatics.Eshelby.sum_principalIntegral₂
+#print axioms LeanSolid.Elastostatics.Eshelby.principalIntegral₂_diagonal
+#print axioms LeanSolid.Elastostatics.Eshelby.principalIntegral₂_repeated
+#print axioms LeanSolid.Elastostatics.Eshelby.sum_axisPairWeight
+#print axioms LeanSolid.Elastostatics.Eshelby.axisWeight_integral
+#print axioms LeanSolid.Elastostatics.Eshelby.axisPairWeight_integral
+#print axioms LeanSolid.Elastostatics.Eshelby.axisPairWeight_self_integral
+#print axioms LeanSolid.Elastostatics.Eshelby.axisPairWeight_repeated
+#print axioms LeanSolid.Elastostatics.Eshelby.axisWeight_sphere
+#print axioms LeanSolid.Elastostatics.Eshelby.axisPairWeight_sphere
+#print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_sphere_normal
+#print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_sphere_shear
+#print axioms LeanSolid.Elastostatics.Eshelby.angularEshelby_sphere
 #print axioms LeanSolid.Elastostatics.Eshelby.eigenstrainStress_fourierInterior_ae
 #print axioms LeanSolid.Elastostatics.Eshelby.integral_interiorStoredEnergy_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.wholeSpaceStoredEnergy_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.remoteStressPotential_eq
 #print axioms LeanSolid.Elastostatics.Eshelby.backgroundStressPotential_eq
+#print axioms LeanSolid.Elastostatics.Eshelby.backgroundStressPotential_fourier
+#print axioms LeanSolid.Elastostatics.Eshelby.backgroundStressPotential_eq_graphWork
 #print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousRemoteStressPotential_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInteractionEnergy_fourier
 #print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInclusion
 #print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousInclusion_of_remoteStress
+#print axioms LeanSolid.Elastostatics.Eshelby.angularDisplacement_ae_eq_inhomogeneousEquilibrium
+#print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousStress_exterior_ae
+#print axioms LeanSolid.Elastostatics.Eshelby.inhomogeneousStress_exteriorTrace_traction
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_rigidEquivalentStrain_atTop
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_rigidDisplacement_atTop
+#print axioms LeanSolid.Elastostatics.Eshelby.ellipsoidalCavity
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_cavityDisplacement
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_inhomogeneousDirichletStoredEnergy
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_singleInclusion_diluteEnergy
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_singleInclusion_diluteStress
+#print axioms LeanSolid.Elastostatics.Eshelby.eventually_multipleInclusion_diluteStress
+#print axioms LeanSolid.Elastostatics.Eshelby.eq_of_rigidInclusionEquilibrium
 #print axioms LeanSolid.Elastostatics.Eshelby.angularDisplacement_ae_eq_fourierEigenstrainDisplacement_wholeSpace
 #print axioms LeanSolid.Elastostatics.Eshelby.exteriorStrain_eq_of_eigenstrain_interface
 #print axioms LeanSolid.Elastostatics.Eshelby.tendsto_angularDisplacement_exterior_boundary
@@ -52,3 +222,123 @@ import LeanSolid
 #print axioms LeanSolid.Elastostatics.Eshelby.tendsto_sq_mul_angularDisplacement_ray_eq_integral
 #print axioms LeanSolid.Elastostatics.Eshelby.tendsto_sq_mul_angularDisplacement_ray_eq_kelvin
 #print axioms LeanSolid.Elastostatics.Eshelby.kelvinPartial_eq
+#check LeanSolid.Elastostatics.Eshelby.regionBackgroundStressPotential_eq
+#print axioms LeanSolid.Elastostatics.Eshelby.regionBackgroundStressPotential_eq
+#check LeanSolid.Elastostatics.Eshelby.inclusionTraction_zeroTrace
+#print axioms LeanSolid.Elastostatics.Eshelby.inclusionTraction_zeroTrace
+#check LeanSolid.Elastostatics.Eshelby.regionBettiInteraction
+#print axioms LeanSolid.Elastostatics.Eshelby.regionBettiInteraction
+#check LeanSolid.Elastostatics.Eshelby.regionPotential_eq_reciprocalWork
+#print axioms LeanSolid.Elastostatics.Eshelby.regionPotential_eq_reciprocalWork
+#check LeanSolid.Elastostatics.Eshelby.tangential_eq_of_coherent
+#print axioms LeanSolid.Elastostatics.Eshelby.tangential_eq_of_coherent
+#check LeanSolid.Elastostatics.Eshelby.traction_eq_of_weak_balance
+#print axioms LeanSolid.Elastostatics.Eshelby.traction_eq_of_weak_balance
+#check LeanSolid.Elastostatics.Eshelby.fourierRegion_strain_jump
+#print axioms LeanSolid.Elastostatics.Eshelby.fourierRegion_strain_jump
+#check LeanSolid.Elastostatics.Eshelby.continuous_region_integral_sub
+#print axioms LeanSolid.Elastostatics.Eshelby.continuous_region_integral_sub
+#check LeanSolid.Elastostatics.Eshelby.continuous_kelvinVolumeDisplacement
+#print axioms LeanSolid.Elastostatics.Eshelby.continuous_kelvinVolumeDisplacement
+#check LeanSolid.Elastostatics.Eshelby.continuous_kelvinRegionField
+#print axioms LeanSolid.Elastostatics.Eshelby.continuous_kelvinRegionField
+#check LeanSolid.Elastostatics.Eshelby.fourierRegion_unique_continuous
+#print axioms LeanSolid.Elastostatics.Eshelby.fourierRegion_unique_continuous
+#check LeanSolid.Elastostatics.Eshelby.hasFDerivAt_kelvinVolume_exterior
+#print axioms LeanSolid.Elastostatics.Eshelby.hasFDerivAt_kelvinVolume_exterior
+#check LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinVolume_sub
+#print axioms LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinVolume_sub
+#check LeanSolid.Elastostatics.Eshelby.kelvinRegionField_eqOn_angular
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinRegionField_eqOn_angular
+#check LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinVolume_interior
+#print axioms LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinVolume_interior
+#check LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinRegionField
+#print axioms LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinRegionField
+#check LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_local
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_local
+#check LeanSolid.Elastostatics.Eshelby.polarizedDipole_bounds
+#print axioms LeanSolid.Elastostatics.Eshelby.polarizedDipole_bounds
+#check LeanSolid.Elastostatics.Eshelby.polarizedDipole_increment
+#print axioms LeanSolid.Elastostatics.Eshelby.polarizedDipole_increment
+#check LeanSolid.Elastostatics.Eshelby.inverseSquare_small_set
+#print axioms LeanSolid.Elastostatics.Eshelby.inverseSquare_small_set
+#check LeanSolid.Elastostatics.Eshelby.tendsto_inverseSquare_thin
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_inverseSquare_thin
+#check LeanSolid.Elastostatics.Eshelby.tendsto_kelvinVolume_thin
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_kelvinVolume_thin
+#check LeanSolid.Elastostatics.Eshelby.tendsto_thin_volume
+#print axioms LeanSolid.Elastostatics.Eshelby.tendsto_thin_volume
+#check LeanSolid.Elastostatics.Eshelby.hasFDerivAt_kelvinVolume_thin
+#print axioms LeanSolid.Elastostatics.Eshelby.hasFDerivAt_kelvinVolume_thin
+#check LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinVolume_sub_thin
+#print axioms LeanSolid.Elastostatics.Eshelby.differentiableAt_kelvinVolume_sub_thin
+#check LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_thin
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_thin
+#check LeanSolid.Elastostatics.Eshelby.integrableOn_inverseCube_of_quartic
+#print axioms LeanSolid.Elastostatics.Eshelby.integrableOn_inverseCube_of_quartic
+#check LeanSolid.Elastostatics.Eshelby.contact_volume_le
+#print axioms LeanSolid.Elastostatics.Eshelby.contact_volume_le
+#check LeanSolid.Elastostatics.Eshelby.integrableOn_inverseCube_of_contact
+#print axioms LeanSolid.Elastostatics.Eshelby.integrableOn_inverseCube_of_contact
+#check LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_contact
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_contact
+#check LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_of_quadratic_contact
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinVolume_jump_of_quadratic_contact
+#check LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_polarTrace
+#print axioms LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_polarTrace
+#check LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_angular_exterior
+#print axioms LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_angular_exterior
+#check LeanSolid.Elastostatics.Eshelby.continuous_angularDisplacement
+#print axioms LeanSolid.Elastostatics.Eshelby.continuous_angularDisplacement
+#check LeanSolid.Elastostatics.Eshelby.kelvinRegionField_eq_angular
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinRegionField_eq_angular
+#check LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_kelvin_ellipsoid_inside
+#print axioms LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_kelvin_ellipsoid_inside
+#check LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_kelvin_ellipsoid_outside
+#print axioms LeanSolid.Elastostatics.Eshelby.hasFDerivWithinAt_kelvin_ellipsoid_outside
+#check LeanSolid.Elastostatics.Eshelby.kelvinVolume_normal_jump
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinVolume_normal_jump
+#check LeanSolid.Elastostatics.Eshelby.kelvinVolume_strain_jump
+#print axioms LeanSolid.Elastostatics.Eshelby.kelvinVolume_strain_jump
+#check LeanSolid.Elastostatics.Eshelby.AxialSections.integral_partial
+#print axioms LeanSolid.Elastostatics.Eshelby.AxialSections.integral_partial
+#check LeanSolid.Elastostatics.Eshelby.AxialSections.integral_divergence
+#print axioms LeanSolid.Elastostatics.Eshelby.AxialSections.integral_divergence
+#check LeanSolid.Elastostatics.Eshelby.integral_backgroundStress_eq_sectionWork_sub_divergence
+#print axioms LeanSolid.Elastostatics.Eshelby.integral_backgroundStress_eq_sectionWork_sub_divergence
+#check LeanSolid.Elastostatics.Eshelby.integral_backgroundStress_eq_sectionWork
+#print axioms LeanSolid.Elastostatics.Eshelby.integral_backgroundStress_eq_sectionWork
+#check LeanSolid.Elastostatics.Eshelby.integral_backgroundStress_eq_sectionWork_add_body
+#print axioms LeanSolid.Elastostatics.Eshelby.integral_backgroundStress_eq_sectionWork_add_body
+#check LeanSolid.Elastostatics.Eshelby.regionBackgroundStressPotential_eq_sectionWork
+#print axioms LeanSolid.Elastostatics.Eshelby.regionBackgroundStressPotential_eq_sectionWork
+#check LeanSolid.Elastostatics.Eshelby.translatedInteraction_eq
+#print axioms LeanSolid.Elastostatics.Eshelby.translatedInteraction_eq
+#check LeanSolid.Elastostatics.Eshelby.hasFDerivAt_translatedInteraction
+#print axioms LeanSolid.Elastostatics.Eshelby.hasFDerivAt_translatedInteraction
+#check LeanSolid.Elastostatics.Eshelby.translationForce_eq_neg_fderiv
+#print axioms LeanSolid.Elastostatics.Eshelby.translationForce_eq_neg_fderiv
+#check LeanSolid.Elastostatics.Eshelby.translationForce_uniform
+#print axioms LeanSolid.Elastostatics.Eshelby.translationForce_uniform
+#check LeanSolid.Elastostatics.Eshelby.translatedInteraction_zero
+#print axioms LeanSolid.Elastostatics.Eshelby.translatedInteraction_zero
+#check LeanSolid.Elastostatics.Eshelby.div_fourierRegion_dilatation
+#print axioms LeanSolid.Elastostatics.Eshelby.div_fourierRegion_dilatation
+#check LeanSolid.Elastostatics.Eshelby.regionStoredEnergy_dilatation
+#print axioms LeanSolid.Elastostatics.Eshelby.regionStoredEnergy_dilatation
+#check LeanSolid.Elastostatics.Eshelby.AxialSections.flux_congr
+#print axioms LeanSolid.Elastostatics.Eshelby.AxialSections.flux_congr
+#check LeanSolid.Elastostatics.Eshelby.enclosing_cutoff
+#print axioms LeanSolid.Elastostatics.Eshelby.enclosing_cutoff
+#check LeanSolid.Elastostatics.Eshelby.BoundaryFlux.flux_eq_cutoff
+#print axioms LeanSolid.Elastostatics.Eshelby.BoundaryFlux.flux_eq_cutoff
+#check LeanSolid.Elastostatics.Eshelby.reciprocalFlux_normal
+#print axioms LeanSolid.Elastostatics.Eshelby.reciprocalFlux_normal
+#check LeanSolid.Elastostatics.Eshelby.reciprocalFlux_divergence
+#print axioms LeanSolid.Elastostatics.Eshelby.reciprocalFlux_divergence
+#check LeanSolid.Elastostatics.Eshelby.boundaryBettiInteraction
+#print axioms LeanSolid.Elastostatics.Eshelby.boundaryBettiInteraction
+#check LeanSolid.Elastostatics.Eshelby.classicalBettiInteraction
+#print axioms LeanSolid.Elastostatics.Eshelby.classicalBettiInteraction
+#check LeanSolid.Elastostatics.Eshelby.surfaceBettiInteraction
+#print axioms LeanSolid.Elastostatics.Eshelby.surfaceBettiInteraction

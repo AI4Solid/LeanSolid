@@ -57,10 +57,10 @@ theorem variableLameForm_comm (lam mu : Coefficient n) (u v : G n) :
 
 /-- A uniform strain-energy bound gives coercivity on the zero-trace space of any bounded
 domain, using the existing Korn and Poincaré inequalities. -/
-theorem variableLameForm_coercive [NeZero n] {Ω : Set (Fin n → ℝ)}
-    (hΩ : Bornology.IsBounded Ω) {lam mu : Coefficient n} {c : ℝ} (hc : 0 < c)
-    (hbound : ∀ U : H10 Ω, c * ‖strain (U : G n)‖ ^ 2 ≤ variableLameForm lam mu U U) :
-    IsCoercive ((variableLameForm lam mu).bilinearComp (H10 Ω).subtypeL (H10 Ω).subtypeL) := by
+theorem coercive_of_strain_lower [NeZero n] {Ω : Set (Fin n → ℝ)}
+    (hΩ : Bornology.IsBounded Ω) (B : G n →L[ℝ] G n →L[ℝ] ℝ) {c : ℝ} (hc : 0 < c)
+    (hbound : ∀ U : H10 Ω, c * ‖strain (U : G n)‖ ^ 2 ≤ B U U) :
+    IsCoercive (B.bilinearComp (H10 Ω).subtypeL (H10 Ω).subtypeL) := by
   obtain ⟨R, hR⟩ := exists_slab hΩ
   let C := 2 * (1 + 4 * R ^ 2)
   have hC : 0 < C := by unfold C; positivity
@@ -74,10 +74,29 @@ theorem variableLameForm_coercive [NeZero n] {Ω : Set (Fin n → ℝ)}
       _ ≤ (1 + 4 * R ^ 2) * (2 * ‖strain (U : G n)‖ ^ 2) :=
         mul_le_mul_of_nonneg_left hk (by positivity)
       _ = _ := by unfold C; ring
-  change c / C * ‖(U : G n)‖ * ‖(U : G n)‖ ≤ variableLameForm lam mu U U
+  change c / C * ‖(U : G n)‖ * ‖(U : G n)‖ ≤ B U U
   rw [show c / C * ‖(U : G n)‖ * ‖(U : G n)‖ = (c / C) * ‖(U : G n)‖ ^ 2 by ring]
   exact (mul_le_mul_of_nonneg_left hn (div_pos hc hC).le).trans
     (by simpa [← mul_assoc, div_mul_cancel₀ c hC.ne'] using hbound U)
+
+theorem variableLameForm_coercive [NeZero n] {Ω : Set (Fin n → ℝ)}
+    (hΩ : Bornology.IsBounded Ω) {lam mu : Coefficient n} {c : ℝ} (hc : 0 < c)
+    (hbound : ∀ U : H10 Ω, c * ‖strain (U : G n)‖ ^ 2 ≤ variableLameForm lam mu U U) :
+    IsCoercive ((variableLameForm lam mu).bilinearComp (H10 Ω).subtypeL (H10 Ω).subtypeL) :=
+  coercive_of_strain_lower hΩ (variableLameForm lam mu) hc hbound
+
+/-- Coercive strain forms with a load on the ambient graph have a unique
+weak solution in the zero-trace space of a bounded domain. -/
+theorem existsUnique_weakSolution_of_strain_lower [NeZero n] {Ω : Set (Fin n → ℝ)}
+    (hΩ : Bornology.IsBounded Ω) (B : G n →L[ℝ] G n →L[ℝ] ℝ) (L : G n →L[ℝ] ℝ)
+    {c : ℝ} (hc : 0 < c) (hbound : ∀ U : H10 Ω, c * ‖strain (U : G n)‖ ^ 2 ≤ B U U) :
+    ∃! U : H10 Ω, ∀ V : H10 Ω, B U V = L V := by
+  let A := B.bilinearComp (H10 Ω).subtypeL (H10 Ω).subtypeL
+  let f := L.comp (H10 Ω).subtypeL
+  let : CompleteSpace (H10 Ω) := (isClosed_H10 Ω).completeSpace_coe
+  have hA : IsCoercive A := coercive_of_strain_lower (n := n) (Ω := Ω) hΩ B hc hbound
+  obtain ⟨U, hU, huniq⟩ := LeanSolid.Elastostatics.existsUnique_weakSolution (V := H10 Ω) A f hA
+  exact ⟨U, fun V => hU V, fun V hV => huniq V (fun W => hV W)⟩
 
 /-- First variable-coefficient Dirichlet interface, on a prescribed ambient lift. -/
 theorem existsUnique_variableDirichlet [NeZero n] {Ω : Set (Fin n → ℝ)}

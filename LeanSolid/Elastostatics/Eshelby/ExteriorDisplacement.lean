@@ -252,6 +252,24 @@ theorem exteriorBoundaryGradient_mulVec_ray (e : Ellipsoid) (lam mu : ℝ) (τ :
     MulOpposite.op_one, one_smul]
   exact (sub_eq_add_neg _ _).symm
 
+/-- The exterior strain traces at the three principal poles determine
+whether the constant interior strain vanishes. At a pole the gradient
+correction affects only the column normal to the interface. -/
+theorem symPart_angularGradient_eq_zero_of_axial_exteriorTrace (e : Ellipsoid)
+    (lam mu : ℝ) (τ : Tensor 3)
+    (h : ∀ k : Fin 3, symPart
+      (exteriorBoundaryGradient e lam mu τ (EuclideanSpace.single k 1)) = 0) :
+    symPart (angularGradient e lam mu τ) = 0 := by
+  ext i j
+  obtain ⟨k, hki, hkj⟩ : ∃ k : Fin 3, k ≠ i ∧ k ≠ j := by
+    fin_cases i <;> fin_cases j <;> decide
+  have hi : reciprocalDirection e (EuclideanSpace.single k 1) i = 0 := by
+    simp [reciprocalDirection, EuclideanSpace.single, hki.symm]
+  have hj : reciprocalDirection e (EuclideanSpace.single k 1) j = 0 := by
+    simp [reciprocalDirection, EuclideanSpace.single, hkj.symm]
+  have hh := congrArg (fun A : Tensor 3 => A i j) (h k)
+  simpa [symPart, exteriorBoundaryGradient, Matrix.vecMulVec, Function.swap, hi, hj] using hh
+
 /-- The predicted exterior trace and the interior elastic strain give the
 same traction for the homogeneous eigenstrain inclusion. -/
 theorem exteriorBoundaryGradient_traction (e : Ellipsoid) (lam mu : ℝ) (εstar : Tensor 3)
@@ -426,10 +444,10 @@ theorem continuousAt_radialDerivative_transportedPolarDisplacement (e : Ellipsoi
     (isClosed_eq (continuous_const.add continuous_id) continuous_const).isOpen_compl _ u hu
   exact (contDiffOn_transportedDirectionResponse e lam mu τ j hμ hLong T u).of_le le_top
 
-theorem differentiableAt_transportedPolarDisplacement (e : Ellipsoid)
+theorem contDiffAt_transportedPolarDisplacement (e : Ellipsoid)
     (lam mu : ℝ) (τ : Tensor 3) (j : Fin 3) (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0)
     (T : E ≃ₗᵢ[ℝ] E) (u v : E) (hv : u + v ≠ 0) (r : ℝ) (hr : 1 < r) :
-    DifferentiableAt ℝ (Function.uncurry (transportedPolarDisplacement e lam mu τ j T u)) (r, v) := by
+    ContDiffAt ℝ 1 (Function.uncurry (transportedPolarDisplacement e lam mu τ j T u)) (r, v) := by
   let P (p : ℝ × E) := (p.2, (Real.arccos p.1⁻¹, Real.arccos (-p.1⁻¹)))
   let B (p : E × (ℝ × ℝ)) := ∫ θ in p.2.1..p.2.2,
     azimuthIntegral (transportedDirectionResponse e lam mu τ j T u p.1) θ *
@@ -437,28 +455,35 @@ theorem differentiableAt_transportedPolarDisplacement (e : Ellipsoid)
   have hr₀ : 0 < r := zero_lt_one.trans hr
   have hi₀ : 0 < r⁻¹ := inv_pos.mpr hr₀
   have hi₁ : r⁻¹ < 1 := inv_lt_one_of_one_lt₀ hr
-  have hi : DifferentiableAt ℝ (fun p : ℝ × E => p.1⁻¹) (r, v) :=
-    differentiableAt_fst.inv hr₀.ne'
-  have hA : DifferentiableAt ℝ Real.arccos r⁻¹ :=
-    Real.differentiableAt_arccos.mpr ⟨by linarith, hi₁.ne⟩
-  have hB : DifferentiableAt ℝ Real.arccos (-r⁻¹) :=
-    Real.differentiableAt_arccos.mpr ⟨by linarith, by linarith⟩
-  have ha : DifferentiableAt ℝ (fun p : ℝ × E => Real.arccos p.1⁻¹) (r, v) :=
-    DifferentiableAt.comp (g := Real.arccos) (f := fun p : ℝ × E => p.1⁻¹) (r, v) hA hi
-  have hb : DifferentiableAt ℝ (fun p : ℝ × E => Real.arccos (-p.1⁻¹)) (r, v) :=
-    DifferentiableAt.comp (g := Real.arccos) (f := fun p : ℝ × E => -p.1⁻¹) (r, v) hB hi.neg
-  have hp : DifferentiableAt ℝ P (r, v) := differentiableAt_snd.prodMk (ha.prodMk hb)
+  have hi : ContDiffAt ℝ 1 (fun p : ℝ × E => p.1⁻¹) (r, v) :=
+    contDiffAt_fst.inv hr₀.ne'
+  have hA : ContDiffAt ℝ 1 Real.arccos r⁻¹ :=
+    Real.contDiffAt_arccos (by linarith) hi₁.ne
+  have hB : ContDiffAt ℝ 1 Real.arccos (-r⁻¹) :=
+    Real.contDiffAt_arccos (by linarith) (by linarith)
+  have ha : ContDiffAt ℝ 1 (fun p : ℝ × E => Real.arccos p.1⁻¹) (r, v) :=
+    ContDiffAt.comp (g := Real.arccos) (f := fun p : ℝ × E => p.1⁻¹) (r, v) hA hi
+  have hb : ContDiffAt ℝ 1 (fun p : ℝ × E => Real.arccos (-p.1⁻¹)) (r, v) :=
+    ContDiffAt.comp (g := Real.arccos) (f := fun p : ℝ × E => -p.1⁻¹) (r, v) hB hi.neg
+  have hp : ContDiffAt ℝ 1 P (r, v) := contDiffAt_snd.prodMk (ha.prodMk hb)
   have hopen : IsOpen ({v : E | u + v ≠ 0} ×ˢ (Set.univ : Set (ℝ × ℝ))) :=
     (isClosed_eq (continuous_const.add continuous_id) continuous_const).isOpen_compl.prod isOpen_univ
-  have hbelt : DifferentiableAt ℝ B (P (r, v)) :=
+  have hbelt : ContDiffAt ℝ 1 B (P (r, v)) :=
     ((contDiffOn_transportedPolarBelt e lam mu τ j hμ hLong T u).contDiffAt
-      (hopen.mem_nhds ⟨hv, Set.mem_univ _⟩)).differentiableAt (by simp)
-  change DifferentiableAt ℝ (fun p : ℝ × E => p.1 * (B ∘ P) p / (4 * Real.pi)) (r, v)
-  have hd : DifferentiableAt ℝ (B ∘ P) (r, v) :=
-    DifferentiableAt.comp (g := B) (f := P) (r, v) hbelt hp
-  have hm : DifferentiableAt ℝ (fun p : ℝ × E => p.1 * (B ∘ P) p) (r, v) :=
-    differentiableAt_fst.mul hd
-  simpa only [div_eq_mul_inv] using hm.mul_const ((4 * Real.pi)⁻¹)
+      (hopen.mem_nhds ⟨hv, Set.mem_univ _⟩)).of_le (by simp)
+  change ContDiffAt ℝ 1 (fun p : ℝ × E => p.1 * (B ∘ P) p / (4 * Real.pi)) (r, v)
+  have hd : ContDiffAt ℝ 1 (B ∘ P) (r, v) :=
+    ContDiffAt.comp (g := B) (f := P) (r, v) hbelt hp
+  have hm : ContDiffAt ℝ 1 (fun p : ℝ × E => p.1 * (B ∘ P) p) (r, v) :=
+    contDiffAt_fst.mul hd
+  exact hm.div_const (4 * Real.pi)
+
+theorem differentiableAt_transportedPolarDisplacement (e : Ellipsoid)
+    (lam mu : ℝ) (τ : Tensor 3) (j : Fin 3) (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0)
+    (T : E ≃ₗᵢ[ℝ] E) (u v : E) (hv : u + v ≠ 0) (r : ℝ) (hr : 1 < r) :
+    DifferentiableAt ℝ (Function.uncurry (transportedPolarDisplacement e lam mu τ j T u)) (r, v) :=
+  (contDiffAt_transportedPolarDisplacement e lam mu τ j hμ hLong T u v hv r hr).differentiableAt
+    one_ne_zero
 
 theorem hasDerivAt_radius_transportedPolarDisplacement (e : Ellipsoid)
     (lam mu : ℝ) (τ : Tensor 3) (j : Fin 3) (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0)

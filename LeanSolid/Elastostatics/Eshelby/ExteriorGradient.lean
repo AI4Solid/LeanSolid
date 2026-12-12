@@ -4,6 +4,7 @@ public import LeanSolid.Elastostatics.Eshelby.ExteriorDisplacement
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Tactic.Ring
 
 /-! # Cartesian differentiation of the exterior displacement -/
@@ -143,6 +144,35 @@ theorem angularDisplacement_eq_transportedPolarCoordinates (e : Ellipsoid)
   rw [Function.uncurry, transportedPolarDisplacement_eq_angularDisplacement e lam mu τ j hμ hLong
     T u _ (hu.trans (norm_cartesianPolarCoordinates_snd e x hne).symm) hT _ hx,
     denormalized_cartesianPolarCoordinates e x hne]
+
+/-- The angular displacement is continuously differentiable at each point
+strictly outside the ellipsoid. -/
+theorem contDiffAt_angularDisplacement_exterior (e : Ellipsoid)
+    (lam mu : ℝ) (τ : Tensor 3) (j : Fin 3) (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0)
+    (x : Vector 3) (hx : 1 < (cartesianPolarCoordinates e x).1) :
+    ContDiffAt ℝ 1 (fun y => angularDisplacement e lam mu τ y j) x := by
+  let C := cartesianPolarCoordinates e
+  let u := (C x).2
+  have hne : normalizedEuclidean e x ≠ 0 := by
+    intro hz
+    exact (by norm_num : ¬ (1 : ℝ) < 0) (by simpa [cartesianPolarCoordinates, hz] using hx)
+  have hu : ‖u‖ = 1 := norm_cartesianPolarCoordinates_snd e x hne
+  obtain ⟨T, hT⟩ := exists_polarFrame u hu
+  have hu₀ : u ≠ 0 := norm_ne_zero_iff.mp (by rw [hu]; exact one_ne_zero)
+  have hs : u + u ≠ 0 := by
+    rw [← two_smul ℝ]
+    exact smul_ne_zero (by norm_num) hu₀
+  have hCx : ContDiffAt ℝ 1 C x := ((contDiffOn_cartesianPolarCoordinates e).contDiffAt
+    ((isOpen_normalizedEuclidean_ne_zero e).mem_nhds hne)).of_le (by simp)
+  have hF := contDiffAt_transportedPolarDisplacement e lam mu τ j hμ hLong T u u hs (C x).1 hx
+  have hd : ContDiffAt ℝ 1
+      (Function.uncurry (transportedPolarDisplacement e lam mu τ j T u) ∘ C) x :=
+    hF.comp x hCx
+  apply hd.congr_of_eventuallyEq
+  have hcont : ContinuousAt (fun y => (C y).1) x := hCx.continuousAt.fst
+  filter_upwards [hcont.eventually_mem (Ioi_mem_nhds hx)] with y hy
+  exact angularDisplacement_eq_transportedPolarCoordinates e lam mu τ j hμ hLong T u hu hT y
+    (Set.mem_Ioi.mp hy).le
 
 theorem fderiv_angularDisplacement_exterior_apply (e : Ellipsoid)
     (lam mu : ℝ) (τ : Tensor 3) (j : Fin 3) (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0)
@@ -392,6 +422,76 @@ theorem tendsto_strainField_exterior_boundary (e : Ellipsoid)
       Continuous.comp (f := fun G : Tensor 3 => G k) (continuous_apply l) (continuous_apply k)
     exact continuous_const.mul ((hc i j).add (hc j i))
   exact hs.continuousAt.tendsto.comp (tendsto_displacementGradient_exterior_boundary e lam mu τ hμ hLong x hx)
+
+/-- Vanishing classical strain in the open exterior forces the affine
+interior displacement to have zero symmetric gradient. -/
+theorem symPart_angularGradient_eq_zero_of_exteriorStrain_eq_zero
+    (e : Ellipsoid) (lam mu : ℝ) (τ : Tensor 3)
+    (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0)
+    (h : ∀ y : Vector 3, 1 < ∑ i, (e.normalized y i) ^ 2 →
+      LinearElasticity.strainField (angularDisplacement e lam mu τ) y = 0) :
+    symPart (angularGradient e lam mu τ) = 0 := by
+  apply symPart_angularGradient_eq_zero_of_axial_exteriorTrace
+  intro k
+  let u : E := EuclideanSpace.single k 1
+  let ray (r : ℝ) : Vector 3 := e.denormalized (r • u.ofLp)
+  have hnorm (r : ℝ) : ∑ i, (e.normalized (ray r) i) ^ 2 = r ^ 2 := by
+    rw [show e.normalized (ray r) = r • u.ofLp from e.normalized_denormalized _]
+    simp [u, EuclideanSpace.single, PiLp.ofLp_single, Pi.single_apply, mul_ite]
+  have hx : ∑ i, (e.normalized (ray 1) i) ^ 2 = 1 := by rw [hnorm, one_pow]
+  have hu : normalizedEuclidean e (ray 1) = u := by
+    simp [normalizedEuclidean, ray, e.normalized_denormalized]
+  have hc : Continuous ray := by
+    unfold ray Ellipsoid.denormalized
+    exact continuous_pi fun i => continuous_const.add
+      (continuous_const.mul (continuous_id.mul continuous_const))
+  have hr : Tendsto ray (𝓝[Set.Ioi (1 : ℝ)] 1)
+      (𝓝[{y | 1 < ∑ i, (e.normalized y i) ^ 2}] (ray 1)) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨hc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds, ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with r (hr : 1 < r)
+    show 1 < ∑ i, (e.normalized (ray r) i) ^ 2
+    rw [hnorm]
+    nlinarith
+  have ht := ((tendsto_strainField_exterior_boundary e lam mu τ hμ hLong (ray 1) hx).comp hr)
+  rw [hu] at ht
+  have hz : Tendsto (fun r => LinearElasticity.strainField (angularDisplacement e lam mu τ) (ray r))
+      (𝓝[Set.Ioi (1 : ℝ)] 1) (𝓝 0) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [self_mem_nhdsWithin] with r (hr : 1 < r)
+    exact (h (ray r) (by rw [hnorm]; nlinarith)).symm
+  exact tendsto_nhds_unique ht hz
+
+/-- An almost-everywhere exterior strain identity with zero suffices for
+the axial trace test, because the exterior strain is continuous. -/
+theorem symPart_angularGradient_eq_zero_of_exteriorStrain_ae_zero
+    (e : Ellipsoid) (lam mu : ℝ) (τ : Tensor 3)
+    (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0)
+    (h : LinearElasticity.strainField (angularDisplacement e lam mu τ) =ᵐ[
+      MeasureTheory.volume.restrict {y | 1 < (cartesianPolarCoordinates e y).1}]
+        fun _ => 0) :
+    symPart (angularGradient e lam mu τ) = 0 := by
+  let Ω := {y | 1 < (cartesianPolarCoordinates e y).1}
+  have hΩ : IsOpen Ω := isOpen_lt continuous_const (contDiff_normalizedEuclidean e).continuous.norm
+  have hp (i j : Fin 3) : ContinuousOn
+      (partialDeriv (fun y => angularDisplacement e lam mu τ y i) j) Ω := by
+    have hd : ContDiffOn ℝ 1 (fun y => angularDisplacement e lam mu τ y i) Ω :=
+      fun y hy => (contDiffAt_angularDisplacement_exterior e lam mu τ i hμ hLong y hy).contDiffWithinAt
+    exact (hd.continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply continuousOn_const
+  have hc : ContinuousOn (LinearElasticity.strainField (angularDisplacement e lam mu τ)) Ω := by
+    apply continuousOn_pi.mpr
+    intro i
+    apply continuousOn_pi.mpr
+    intro j
+    simp only [LinearElasticity.strainField_apply]
+    exact continuousOn_const.mul ((hp i j).add (hp j i))
+  have hz := MeasureTheory.Measure.eqOn_open_of_ae_eq h hΩ hc continuousOn_const
+  apply symPart_angularGradient_eq_zero_of_exteriorStrain_eq_zero e lam mu τ hμ hLong
+  intro y hy
+  apply hz
+  change 1 < ‖normalizedEuclidean e y‖
+  rw [← normalizedEuclidean_norm_sq] at hy
+  nlinarith [norm_nonneg (normalizedEuclidean e y)]
 
 /-- The matrix stress immediately outside the inclusion is obtained by
 applying matrix stiffness to the exterior strain trace. -/

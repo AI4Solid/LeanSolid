@@ -37,31 +37,60 @@ theorem Ellipsoid.memLp_fourierIndicator (e : Ellipsoid) : MemLp e.fourierIndica
   memLp_indicator_const 2 e.measurableSet_fourierSupport.nullMeasurableSet 1
     (Or.inr e.volume_fourierSupport_ne_top)
 
-/-- Scaling the real part of the Fourier-coordinate indicator reproduces
-the Cartesian polarization component used by the weak load. -/
-theorem realCartesianL2_fourierIndicator (e : Ellipsoid) (c : ℝ) :
-    c • realCartesianL2 (e.memLp_fourierIndicator.toLp e.fourierIndicator) =
-      indicatorConstLp 2 e.isOpen_interior.measurableSet e.volume_interior_lt_top.ne c := by
-  let u := e.memLp_fourierIndicator.toLp e.fourierIndicator
+/-- The indicator of a Cartesian region, expressed in Euclidean Fourier coordinates. -/
+noncomputable def regionFourierIndicator (s : Set (Vector 3)) : E → ℂ :=
+  (Sobolev.Domain.coordinates ⁻¹' s).indicator (fun _ => 1)
+
+private theorem measurableSet_regionFourierSupport {s : Set (Vector 3)} (hs : MeasurableSet s) :
+    MeasurableSet (Sobolev.Domain.coordinates ⁻¹' s) :=
+  hs.preimage Sobolev.Domain.coordinates.continuous.measurable
+
+private theorem volume_regionFourierSupport_ne_top {s : Set (Vector 3)}
+    (hs : MeasurableSet s) (hf : volume s ≠ ⊤) :
+    volume (Sobolev.Domain.coordinates ⁻¹' s) ≠ ⊤ := by
+  rw [Sobolev.Domain.coordinates_measurePreserving.measure_preimage hs.nullMeasurableSet]
+  exact hf
+
+theorem integrable_regionFourierIndicator {s : Set (Vector 3)}
+    (hs : MeasurableSet s) (hf : volume s ≠ ⊤) : Integrable (regionFourierIndicator s) :=
+  (integrable_indicator_iff (measurableSet_regionFourierSupport hs)).2
+    (integrableOn_const (hs := volume_regionFourierSupport_ne_top hs hf))
+
+theorem memLp_regionFourierIndicator {s : Set (Vector 3)}
+    (hs : MeasurableSet s) (hf : volume s ≠ ⊤) : MemLp (regionFourierIndicator s) 2 volume :=
+  memLp_indicator_const 2 (measurableSet_regionFourierSupport hs).nullMeasurableSet 1
+    (Or.inr (volume_regionFourierSupport_ne_top hs hf))
+
+/-- The real Cartesian indicator is the polarization load's source. -/
+theorem realCartesianL2_regionFourierIndicator {s : Set (Vector 3)}
+    (hs : MeasurableSet s) (hf : volume s ≠ ⊤) (c : ℝ) :
+    c • realCartesianL2 ((memLp_regionFourierIndicator hs hf).toLp (regionFourierIndicator s)) =
+      indicatorConstLp 2 hs hf c := by
+  let u := (memLp_regionFourierIndicator hs hf).toLp (regionFourierIndicator s)
   apply Lp.ext
   filter_upwards [Lp.coeFn_smul c (realCartesianL2 u), realCartesianL2_ae u,
     (PiLp.volume_preserving_toLp (Fin 3)).quasiMeasurePreserving.ae
-      e.memLp_fourierIndicator.coeFn_toLp, indicatorConstLp_coeFn (p := 2) (μ := volume)
-        (hs := e.isOpen_interior.measurableSet) (hμs := e.volume_interior_lt_top.ne) (c := c)]
+      (memLp_regionFourierIndicator hs hf).coeFn_toLp, indicatorConstLp_coeFn (p := 2) (μ := volume)
+        (hs := hs) (hμs := hf) (c := c)]
     with x hc hu hf hi
   simp only [Pi.smul_apply] at hc
   rw [hc, hu, hf, hi]
   have hx : Sobolev.Domain.coordinates (WithLp.toLp 2 x : E) = x :=
     Sobolev.Domain.coordinates_apply _
-  by_cases hm : x ∈ e.interior
-  · have he : (WithLp.toLp 2 x : E) ∈ Sobolev.Domain.coordinates ⁻¹' e.interior := by
+  by_cases hm : x ∈ s
+  · have he : (WithLp.toLp 2 x : E) ∈ Sobolev.Domain.coordinates ⁻¹' s := by
       simpa only [Set.mem_preimage, hx] using hm
-    rw [Ellipsoid.fourierIndicator, Set.indicator_of_mem he, Set.indicator_of_mem hm]
+    rw [regionFourierIndicator, Set.indicator_of_mem he, Set.indicator_of_mem hm]
     simp
-  · have he : (WithLp.toLp 2 x : E) ∉ Sobolev.Domain.coordinates ⁻¹' e.interior := by
+  · have he : (WithLp.toLp 2 x : E) ∉ Sobolev.Domain.coordinates ⁻¹' s := by
       simpa only [Set.mem_preimage, hx] using hm
-    rw [Ellipsoid.fourierIndicator, Set.indicator_of_notMem he, Set.indicator_of_notMem hm]
+    rw [regionFourierIndicator, Set.indicator_of_notMem he, Set.indicator_of_notMem hm]
     simp
+
+theorem realCartesianL2_fourierIndicator (e : Ellipsoid) (c : ℝ) :
+    c • realCartesianL2 (e.memLp_fourierIndicator.toLp e.fourierIndicator) =
+      indicatorConstLp 2 e.isOpen_interior.measurableSet e.volume_interior_lt_top.ne c :=
+  realCartesianL2_regionFourierIndicator e.isOpen_interior.measurableSet e.volume_interior_lt_top.ne c
 
 open Sobolev
 
@@ -91,30 +120,41 @@ noncomputable def fourierEigenstrainDisplacement (e : Ellipsoid) (lam mu : ℝ)
     displacementFourierGraph_mem_H10 lam mu (LinearElasticity.stress lam mu εstar)
       hμ hLong e.integrable_fourierIndicator e.memLp_fourierIndicator⟩
 
-/-- The explicit Fourier displacement satisfies the ellipsoid's whole-space
-weak equilibrium equation. -/
-theorem fourierEigenstrainDisplacement_equilibrium (e : Ellipsoid) (lam mu : ℝ)
+/-- The Fourier displacement for a uniform eigenstrain supported on a
+measurable region of finite volume. -/
+noncomputable def fourierRegionEigenstrainDisplacement {s : Set (Vector 3)}
+    (hs : MeasurableSet s) (hf : volume s ≠ ⊤) (lam mu : ℝ)
+    (εstar : Tensor 3) (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0) : WholeSpaceDisplacement :=
+  ⟨displacementFourierGraph lam mu (LinearElasticity.stress lam mu εstar) hμ hLong
+      (integrable_regionFourierIndicator hs hf) (memLp_regionFourierIndicator hs hf),
+    displacementFourierGraph_mem_H10 lam mu (LinearElasticity.stress lam mu εstar) hμ hLong
+      (integrable_regionFourierIndicator hs hf) (memLp_regionFourierIndicator hs hf)⟩
+
+/-- The Fourier displacement satisfies the whole-space virtual-work
+equation for any measurable finite-volume inclusion. -/
+theorem fourierRegionEigenstrainDisplacement_equilibrium {s : Set (Vector 3)}
+    (hs : MeasurableSet s) (hf : volume s ≠ ⊤) (lam mu : ℝ)
     (εstar : Tensor 3) (hε : εstar.transpose = εstar)
     (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0) :
-    IsEigenstrainEquilibrium e lam mu εstar
-      (fourierEigenstrainDisplacement e lam mu εstar hμ hLong) := by
+    ∀ V : WholeSpaceDisplacement,
+      lameForm strain div mu lam (fourierRegionEigenstrainDisplacement hs hf lam mu εstar hμ hLong : G 3) V =
+        constantStressWorkOn s hs hf (LinearElasticity.stress lam mu εstar) V := by
   let τ := LinearElasticity.stress lam mu εstar
-  let U : G 3 := fourierEigenstrainDisplacement e lam mu εstar hμ hLong
-  apply (isEigenstrainEquilibrium_iff_polarizationLoad ..).2
+  let U : G 3 := fourierRegionEigenstrainDisplacement hs hf lam mu εstar hμ hLong
   intro V
   have h := realCartesianFourierStress_strain_work lam mu τ
     (LinearElasticity.stress_transpose lam mu εstar hε) hμ hLong
-    e.integrable_fourierIndicator e.memLp_fourierIndicator V.property
+    (integrable_regionFourierIndicator hs hf) (memLp_regionFourierIndicator hs hf) V.property
   dsimp only at h
   simp only [PiLp.inner_apply] at h
   have hc (j k : Fin 3) :
-      realCartesianFourierStress lam mu τ hμ hLong e.integrable_fourierIndicator
-        e.memLp_fourierIndicator j k =
+      realCartesianFourierStress lam mu τ hμ hLong (integrable_regionFourierIndicator hs hf)
+        (memLp_regionFourierIndicator hs hf) j k =
       lam • ((1 : Tensor 3) j k • div U) + (2 * mu) • strain U j k -
-        indicatorConstLp 2 e.isOpen_interior.measurableSet e.volume_interior_lt_top.ne (τ j k) := by
+        indicatorConstLp 2 hs hf (τ j k) := by
     rw [realCartesianFourierStress_eq lam mu τ hμ hLong
-      e.integrable_fourierIndicator e.memLp_fourierIndicator j k,
-      realCartesianL2_fourierIndicator, Sobolev.div_apply, strain_apply]
+      (integrable_regionFourierIndicator hs hf) (memLp_regionFourierIndicator hs hf) j k,
+      realCartesianL2_regionFourierIndicator hs hf, Sobolev.div_apply, strain_apply]
     change (lam * (1 : Tensor 3) j k) • (∑ l, grad U l l) +
       mu • (grad U j k + grad U k j) - _ = _
     module
@@ -126,13 +166,35 @@ theorem fourierEigenstrainDisplacement_equilibrium (e : Ellipsoid) (lam mu : ℝ
       inner ℝ (strain (V : G 3) j k) (strain U j k)) =
         inner ℝ (strain (V : G 3)) (strain U) := by simp only [PiLp.inner_apply]
   rw [htrace, hshear] at h
-  change lameForm strain div mu lam U V = polarizationLoad e τ V
+  change lameForm strain div mu lam U V = constantStressWorkOn s hs hf τ V
   rw [lameForm_apply, ← real_inner_comm (strain U) (strain (V : G 3)),
     ← real_inner_comm (div U) (div (V : G 3))]
-  unfold polarizationLoad
+  unfold constantStressWorkOn
   simp only [sum_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
     strainComponent_apply]
   simp_rw [← real_inner_comm (indicatorConstLp _ _ _ _)]
   nlinarith only [h]
+
+/-- For a general finite-volume inclusion, the virtual work is the
+integral of the constant polarization stress against the test strain. -/
+theorem fourierRegionEigenstrainDisplacement_virtualWork {s : Set (Vector 3)}
+    (hs : MeasurableSet s) (hf : volume s ≠ ⊤) (lam mu : ℝ)
+    (εstar : Tensor 3) (hε : εstar.transpose = εstar)
+    (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0) (V : WholeSpaceDisplacement) :
+    lameForm strain div mu lam (fourierRegionEigenstrainDisplacement hs hf lam mu εstar hμ hLong : G 3) V =
+      ∫ x in s, contract (LinearElasticity.stress lam mu εstar)
+        (fun i j => strain (V : G 3) i j x) :=
+  (fourierRegionEigenstrainDisplacement_equilibrium hs hf lam mu εstar hε hμ hLong V).trans
+    (constantStressWorkOn_apply s hs hf _ _)
+
+/-- Specialization of the region-independent Fourier equilibrium to an ellipsoid. -/
+theorem fourierEigenstrainDisplacement_equilibrium (e : Ellipsoid) (lam mu : ℝ)
+    (εstar : Tensor 3) (hε : εstar.transpose = εstar)
+    (hμ : mu ≠ 0) (hLong : lam + 2 * mu ≠ 0) :
+    IsEigenstrainEquilibrium e lam mu εstar
+      (fourierEigenstrainDisplacement e lam mu εstar hμ hLong) :=
+  (isEigenstrainEquilibrium_iff_polarizationLoad ..).mpr
+    (fourierRegionEigenstrainDisplacement_equilibrium e.isOpen_interior.measurableSet
+      e.volume_interior_lt_top.ne lam mu εstar hε hμ hLong)
 
 end LeanSolid.Elastostatics.Eshelby

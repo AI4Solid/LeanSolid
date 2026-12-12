@@ -28,25 +28,43 @@ noncomputable abbrev WholeSpaceDisplacement := H10 (Set.univ : Set (Vector 3))
 theorem Ellipsoid.volume_interior_lt_top (e : Ellipsoid) : volume e.interior < ⊤ :=
   e.isBounded_interior.measure_lt_top
 
-/-- Continuous polarization load on the whole-space strain graph. The
-indicator stress is square integrable because the ellipsoid is bounded. -/
-noncomputable def polarizationLoad (e : Ellipsoid) (τ : Tensor 3) : G 3 →L[ℝ] ℝ :=
+/-- The work of a constant stress on a finite-measure region is a
+continuous linear functional of the whole-space strain graph. -/
+noncomputable def constantStressWorkOn (s : Set (Vector 3)) (hs : MeasurableSet s)
+    (hf : volume s ≠ ⊤) (τ : Tensor 3) : G 3 →L[ℝ] ℝ :=
   ∑ i, ∑ j, ((innerSL ℝ (E := L2 3))
-    (indicatorConstLp 2 e.isOpen_interior.measurableSet e.volume_interior_lt_top.ne (τ i j))).comp
+    (indicatorConstLp 2 hs hf (τ i j))).comp
       (strainComponent i j)
 
-theorem polarizationLoad_apply (e : Ellipsoid) (τ : Tensor 3) (U : G 3) :
-    polarizationLoad e τ U = ∫ x in e.interior, contract τ (fun i j => strain U i j x) := by
-  have hf (i j : Fin 3) : IntegrableOn (fun x => τ i j * strain U i j x) e.interior :=
-    (integrableOn_Lp_of_measure_ne_top (strain U i j) (by norm_num)
-      e.volume_interior_lt_top.ne).const_mul _
-  unfold polarizationLoad contract
+theorem constantStressWorkOn_apply (s : Set (Vector 3)) (hs : MeasurableSet s)
+    (hf : volume s ≠ ⊤) (τ : Tensor 3) (U : G 3) :
+    constantStressWorkOn s hs hf τ U = ∫ x in s, contract τ (fun i j => strain U i j x) := by
+  have hi (i j : Fin 3) : IntegrableOn (fun x => τ i j * strain U i j x) s :=
+    (integrableOn_Lp_of_measure_ne_top (strain U i j) (by norm_num) hf).const_mul _
+  unfold constantStressWorkOn contract
   simp only [sum_apply, ContinuousLinearMap.comp_apply, strainComponent_apply,
     innerSL_apply_apply, L2.inner_indicatorConstLp_eq_setIntegral_inner, Real.inner_apply]
-  rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hf i j))]
+  rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hi i j))]
   apply Finset.sum_congr rfl
   intro i _
-  rw [integral_finsetSum _ (fun j _ => hf i j)]
+  rw [integral_finsetSum _ (fun j _ => hi i j)]
+
+/-- Polarization work supported on the ellipsoid. -/
+noncomputable def polarizationLoad (e : Ellipsoid) (τ : Tensor 3) : G 3 →L[ℝ] ℝ :=
+  constantStressWorkOn e.interior e.isOpen_interior.measurableSet e.volume_interior_lt_top.ne τ
+
+theorem polarizationLoad_apply (e : Ellipsoid) (τ : Tensor 3) (U : G 3) :
+    polarizationLoad e τ U = ∫ x in e.interior, contract τ (fun i j => strain U i j x) :=
+  constantStressWorkOn_apply _ _ _ τ U
+
+/-- Polarization work is linear in the constant stress, with coefficients
+given by the integrals of the test strain components over the inclusion. -/
+theorem polarizationLoad_eq_contract_integral (e : Ellipsoid) (τ : Tensor 3) (U : G 3) :
+    polarizationLoad e τ U = contract τ (fun i j => ∫ x in e.interior, strain U i j x) := by
+  unfold polarizationLoad constantStressWorkOn contract
+  simp only [sum_apply, ContinuousLinearMap.comp_apply, strainComponent_apply,
+    innerSL_apply_apply, L2.inner_indicatorConstLp_eq_setIntegral_inner, Real.inner_apply,
+    integral_const_mul]
 
 /-- Weak equilibrium for a constant transformation strain prescribed inside
 the ellipsoid, with no applied load. The right-hand side is the virtual

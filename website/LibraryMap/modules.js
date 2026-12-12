@@ -113,12 +113,16 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.Statics",
       "LeanSolid.Math.Calculus.TensorPath"
     ],
+    "LeanSolid.Constitutive.Hyperelasticity.EnergyModels": [
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Constitutive.LinearElasticity.Lame"
+    ],
     "LeanSolid.Constitutive.Hyperelasticity.Incompressible": [
       "LeanSolid.Constitutive.Hyperelasticity.Theorems",
       "LeanSolid.ContinuumMechanics.Area"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Models": [
-      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Constitutive.Hyperelasticity.EnergyModels",
       "LeanSolid.LinearElasticity.Theorems"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches": [
@@ -187,6 +191,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.Hyperelasticity",
       "LeanSolid.ContinuumMechanics.Mohr",
       "LeanSolid.ContinuumMechanics.Momentum",
+      "LeanSolid.ContinuumMechanics.Noether",
       "LeanSolid.ContinuumMechanics.Objectivity",
       "LeanSolid.ContinuumMechanics.PatchTransport",
       "LeanSolid.ContinuumMechanics.Pillbox",
@@ -195,6 +200,8 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.Polar",
       "LeanSolid.ContinuumMechanics.PrincipalBases",
       "LeanSolid.ContinuumMechanics.Rates",
+      "LeanSolid.ContinuumMechanics.Spherical",
+      "LeanSolid.ContinuumMechanics.SphericalCenter",
       "LeanSolid.ContinuumMechanics.StressCriteria",
       "LeanSolid.ContinuumMechanics.Surface",
       "LeanSolid.ContinuumMechanics.Tetrahedron",
@@ -213,15 +220,23 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.Definitions",
       "LeanSolid.Math.BasedComponents"
     ],
-    "LeanSolid.ContinuumMechanics.BasedStatics": [
-      "LeanSolid.ContinuumMechanics.Statics",
+    "LeanSolid.ContinuumMechanics.BasedSpatialStatics": [
+      "LeanSolid.ContinuumMechanics.SpatialStatics",
       "LeanSolid.Math.BasedComponents"
     ],
+    "LeanSolid.ContinuumMechanics.BasedStatics": [
+      "LeanSolid.ContinuumMechanics.BasedSpatialStatics",
+      "LeanSolid.ContinuumMechanics.Statics"
+    ],
     "LeanSolid.ContinuumMechanics.BoundaryFlux": [
+      "LeanSolid.ContinuumMechanics.BoxFlux",
       "LeanSolid.ContinuumMechanics.Transport",
       "LeanSolid.Math.Calculus.Theorems"
     ],
     "LeanSolid.ContinuumMechanics.BoundaryLayer": [],
+    "LeanSolid.ContinuumMechanics.BoxFlux": [
+      "LeanSolid.ContinuumMechanics.Definitions"
+    ],
     "LeanSolid.ContinuumMechanics.Composites": [
       "LeanSolid.Constitutive.Composites"
     ],
@@ -231,8 +246,21 @@ globalThis.leanSolidModules = {
       "LeanSolid.LinearElasticity.Definitions"
     ],
     "LeanSolid.ContinuumMechanics.Cylindrical": [
-      "LeanSolid.ContinuumMechanics.SpatialStatics",
-      "LeanSolid.Math.BasedComponents"
+      "LeanSolid.ContinuumMechanics.BasedStatics",
+      "LeanSolid.ContinuumMechanics.Cylindrical.Axisymmetric"
+    ],
+    "LeanSolid.ContinuumMechanics.Cylindrical.Axisymmetric": [
+      "LeanSolid.ContinuumMechanics.BasedSpatialStatics",
+      "LeanSolid.ContinuumMechanics.Cylindrical.Divergence",
+      "LeanSolid.Math.Calculus.MovingFrameDivergence"
+    ],
+    "LeanSolid.ContinuumMechanics.Cylindrical.Divergence": [
+      "LeanSolid.ContinuumMechanics.Cylindrical.Frame",
+      "LeanSolid.Math.Calculus.FrameDivergence"
+    ],
+    "LeanSolid.ContinuumMechanics.Cylindrical.Frame": [
+      "LeanSolid.Math.BasedComponents",
+      "LeanSolid.Math.Definitions"
     ],
     "LeanSolid.ContinuumMechanics.CylindricalAxis": [
       "LeanSolid.ContinuumMechanics.Cylindrical"
@@ -333,6 +361,11 @@ globalThis.leanSolidModules = {
       "LeanSolid.LinearElasticity.Theorems",
       "LeanSolid.Math.Calculus.Theorems"
     ],
+    "LeanSolid.ContinuumMechanics.Noether": [
+      "LeanSolid.ContinuumMechanics.EnergyBalance",
+      "LeanSolid.Math.Calculus.Theorems",
+      "LeanSolid.Noether"
+    ],
     "LeanSolid.ContinuumMechanics.Objectivity": [
       "LeanSolid.Constitutive.Hyperelasticity.Theorems"
     ],
@@ -369,6 +402,20 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.ContinuumMechanics.SpatialStatics": [
       "LeanSolid.Math.Calculus.Definitions"
+    ],
+    "LeanSolid.ContinuumMechanics.Spherical": [
+      "LeanSolid.ContinuumMechanics.Spherical.Divergence"
+    ],
+    "LeanSolid.ContinuumMechanics.Spherical.Divergence": [
+      "LeanSolid.ContinuumMechanics.Spherical.Frame",
+      "LeanSolid.Math.Calculus.FrameDivergence",
+      "LeanSolid.Math.Calculus.MovingFrameDivergence"
+    ],
+    "LeanSolid.ContinuumMechanics.Spherical.Frame": [
+      "LeanSolid.Math.Definitions"
+    ],
+    "LeanSolid.ContinuumMechanics.SphericalCenter": [
+      "LeanSolid.ContinuumMechanics.Spherical"
     ],
     "LeanSolid.ContinuumMechanics.Statics": [
       "LeanSolid.ContinuumMechanics.Definitions",
@@ -407,6 +454,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.Elastostatics.Corollaries",
       "LeanSolid.Elastostatics.Eigenstrain",
       "LeanSolid.Elastostatics.ElasticForm.Theorems",
+      "LeanSolid.Elastostatics.Eshelby",
       "LeanSolid.Elastostatics.FixedFace",
       "LeanSolid.Elastostatics.Galerkin",
       "LeanSolid.Elastostatics.Korn.RectangleExtension",
@@ -441,6 +489,359 @@ globalThis.leanSolidModules = {
     "LeanSolid.Elastostatics.ElasticForm.Theorems": [
       "LeanSolid.Elastostatics.ElasticForm.Definitions",
       "LeanSolid.Elastostatics.Theorems"
+    ],
+    "LeanSolid.Elastostatics.Eshelby": [
+      "LeanSolid.Elastostatics.Eshelby.Accommodation",
+      "LeanSolid.Elastostatics.Eshelby.AffineVolume",
+      "LeanSolid.Elastostatics.Eshelby.AngularDisplacement",
+      "LeanSolid.Elastostatics.Eshelby.AngularMoments",
+      "LeanSolid.Elastostatics.Eshelby.AxisRecurrences",
+      "LeanSolid.Elastostatics.Eshelby.BackgroundWork",
+      "LeanSolid.Elastostatics.Eshelby.BallSection",
+      "LeanSolid.Elastostatics.Eshelby.BoundaryDisplacement",
+      "LeanSolid.Elastostatics.Eshelby.Cavity",
+      "LeanSolid.Elastostatics.Eshelby.Dilatation",
+      "LeanSolid.Elastostatics.Eshelby.DiluteStiffness",
+      "LeanSolid.Elastostatics.Eshelby.EllipticPlate",
+      "LeanSolid.Elastostatics.Eshelby.EnclosingWork",
+      "LeanSolid.Elastostatics.Eshelby.EquivalentInclusion",
+      "LeanSolid.Elastostatics.Eshelby.ExteriorGradient",
+      "LeanSolid.Elastostatics.Eshelby.FarField",
+      "LeanSolid.Elastostatics.Eshelby.FourierEquilibrium",
+      "LeanSolid.Elastostatics.Eshelby.FourierEstimates",
+      "LeanSolid.Elastostatics.Eshelby.FourierGraph",
+      "LeanSolid.Elastostatics.Eshelby.FourierReciprocity",
+      "LeanSolid.Elastostatics.Eshelby.FourierResponse",
+      "LeanSolid.Elastostatics.Eshelby.FourierSlice",
+      "LeanSolid.Elastostatics.Eshelby.FourierStress",
+      "LeanSolid.Elastostatics.Eshelby.InhomogeneousEnergy",
+      "LeanSolid.Elastostatics.Eshelby.InhomogeneousFields",
+      "LeanSolid.Elastostatics.Eshelby.InterfaceJump",
+      "LeanSolid.Elastostatics.Eshelby.InteriorStress",
+      "LeanSolid.Elastostatics.Eshelby.KelvinBallLimit",
+      "LeanSolid.Elastostatics.Eshelby.KelvinContact",
+      "LeanSolid.Elastostatics.Eshelby.KelvinContinuity",
+      "LeanSolid.Elastostatics.Eshelby.KelvinConvergence",
+      "LeanSolid.Elastostatics.Eshelby.KelvinEstimates",
+      "LeanSolid.Elastostatics.Eshelby.KelvinFarField",
+      "LeanSolid.Elastostatics.Eshelby.KelvinIdentification",
+      "LeanSolid.Elastostatics.Eshelby.KelvinJump",
+      "LeanSolid.Elastostatics.Eshelby.KelvinLocalization",
+      "LeanSolid.Elastostatics.Eshelby.KelvinSmallSet",
+      "LeanSolid.Elastostatics.Eshelby.KelvinThinLayer",
+      "LeanSolid.Elastostatics.Eshelby.KelvinVolume",
+      "LeanSolid.Elastostatics.Eshelby.Legendre",
+      "LeanSolid.Elastostatics.Eshelby.MomentIdentities",
+      "LeanSolid.Elastostatics.Eshelby.MultipleInclusions",
+      "LeanSolid.Elastostatics.Eshelby.PlateExpansion",
+      "LeanSolid.Elastostatics.Eshelby.PolarBeltBound",
+      "LeanSolid.Elastostatics.Eshelby.PrincipalCoefficients",
+      "LeanSolid.Elastostatics.Eshelby.RadialInversion",
+      "LeanSolid.Elastostatics.Eshelby.RealFourierGraph",
+      "LeanSolid.Elastostatics.Eshelby.RegionDilatation",
+      "LeanSolid.Elastostatics.Eshelby.RegionEnergy",
+      "LeanSolid.Elastostatics.Eshelby.RegionFarField",
+      "LeanSolid.Elastostatics.Eshelby.RegionInteraction",
+      "LeanSolid.Elastostatics.Eshelby.RigidInclusion",
+      "LeanSolid.Elastostatics.Eshelby.SphericalVolume",
+      "LeanSolid.Elastostatics.Eshelby.Spheroid",
+      "LeanSolid.Elastostatics.Eshelby.SpheroidLimits",
+      "LeanSolid.Elastostatics.Eshelby.StoredEnergy",
+      "LeanSolid.Elastostatics.Eshelby.ThinPlate",
+      "LeanSolid.Elastostatics.Eshelby.TranslationForce",
+      "LeanSolid.Elastostatics.Eshelby.TriaxialIntegrals",
+      "LeanSolid.Elastostatics.Eshelby.WeakInclusion",
+      "LeanSolid.Elastostatics.Eshelby.WeakInterface"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.Accommodation": [
+      "LeanSolid.Elastostatics.Eshelby.SpheroidLimits",
+      "LeanSolid.Elastostatics.Eshelby.StoredEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.AffineVolume": [
+      "LeanSolid.Elastostatics.Eshelby.Ellipsoid"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.AngularDisplacement": [
+      "LeanSolid.ContinuumMechanics.Theorems",
+      "LeanSolid.Elastostatics.Eshelby.AngularTensor",
+      "LeanSolid.LinearElasticity.SmallStrain"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.AngularMoments": [
+      "LeanSolid.Elastostatics.Eshelby.AngularTensor",
+      "LeanSolid.Elastostatics.Eshelby.SphericalVolume"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.AngularTensor": [
+      "LeanSolid.Constitutive.LinearElasticity.Lame",
+      "LeanSolid.ContinuumMechanics.Spherical.Frame",
+      "LeanSolid.Elastostatics.Eshelby.Ellipsoid"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.AxisRecurrences": [
+      "LeanSolid.Elastostatics.Eshelby.MomentIdentities"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.BackgroundWork": [
+      "LeanSolid.ContinuumMechanics.EnergyBalance",
+      "LeanSolid.ContinuumMechanics.Theorems",
+      "LeanSolid.Elastostatics.Eshelby.EllipsoidSlices",
+      "LeanSolid.Elastostatics.Eshelby.StoredEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.BallSection": [
+      "LeanSolid.Math.Definitions"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.BoundaryDisplacement": [
+      "LeanSolid.Elastostatics.Eshelby.RadialInversion"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.Cavity": [
+      "LeanSolid.Elastostatics.Eshelby.InhomogeneousFields",
+      "LeanSolid.Elastostatics.Eshelby.RigidInclusion"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.Dilatation": [
+      "LeanSolid.Elastostatics.Eshelby.MomentIdentities",
+      "LeanSolid.Elastostatics.Eshelby.StoredEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.DiluteStiffness": [
+      "LeanSolid.Elastostatics.Eshelby.InhomogeneousEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.DirectionIntegration": [
+      "LeanSolid.Elastostatics.Eshelby.AngularDisplacement",
+      "LeanSolid.Elastostatics.Eshelby.AngularMoments"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.Ellipsoid": [
+      "LeanSolid.Math.Definitions"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.EllipsoidSlices": [
+      "LeanSolid.Elastostatics.Eshelby.Ellipsoid",
+      "LeanSolid.Math.Calculus.Definitions"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.EllipticPlate": [
+      "LeanSolid.Elastostatics.Eshelby.PlateExpansion",
+      "LeanSolid.Elastostatics.Eshelby.TriaxialIntegrals"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.EnclosingFlux": [
+      "LeanSolid.Elastostatics.Eshelby.SectionFlux"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.EnclosingWork": [
+      "LeanSolid.Elastostatics.Eshelby.ReciprocalFlux"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.EquatorScaling": [
+      "LeanSolid.Elastostatics.Eshelby.ExteriorDisplacement",
+      "LeanSolid.Elastostatics.Eshelby.KelvinKernel"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.EquivalentInclusion": [
+      "LeanSolid.Elastostatics.Eshelby.StoredEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.ExteriorDisplacement": [
+      "LeanSolid.Elastostatics.Eshelby.BoundaryDisplacement",
+      "LeanSolid.Elastostatics.Eshelby.PolarDerivative",
+      "LeanSolid.Elastostatics.Eshelby.PolarParametric"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.ExteriorGradient": [
+      "LeanSolid.Elastostatics.Eshelby.ExteriorDisplacement"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FarField": [
+      "LeanSolid.Elastostatics.Eshelby.ExteriorGradient"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierEquilibrium": [
+      "LeanSolid.Elastostatics.Eshelby.RealFourierGraph",
+      "LeanSolid.Elastostatics.Eshelby.WeakInclusion"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierEstimates": [],
+    "LeanSolid.Elastostatics.Eshelby.FourierGraph": [
+      "LeanSolid.Elastostatics.Eshelby.FourierWeakDerivative"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierReciprocity": [
+      "LeanSolid.Elastostatics.Eshelby.FourierEquilibrium"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierResponse": [
+      "LeanSolid.Elastostatics.Eshelby.AngularTensor"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierSlice": [
+      "LeanSolid.Elastostatics.Eshelby.AffineVolume",
+      "LeanSolid.Elastostatics.Eshelby.BallSection",
+      "LeanSolid.Elastostatics.Eshelby.FourierEquilibrium",
+      "LeanSolid.Elastostatics.Eshelby.SectionFourier"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierSpectrum": [
+      "LeanSolid.Elastostatics.Eshelby.FourierEstimates",
+      "LeanSolid.Elastostatics.Eshelby.FourierResponse"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierStress": [
+      "LeanSolid.Elastostatics.Eshelby.FourierSpectrum"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.FourierWeakDerivative": [
+      "LeanSolid.Elastostatics.Eshelby.FourierSpectrum"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.GaussianRegularization": [
+      "LeanSolid.Elastostatics.Eshelby.FourierEstimates"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.InhomogeneousEnergy": [
+      "LeanSolid.Elastostatics.Eshelby.EquivalentInclusion",
+      "LeanSolid.Elastostatics.Sobolev.SchwartzGraph"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.InhomogeneousFields": [
+      "LeanSolid.Elastostatics.Eshelby.EquivalentInclusion",
+      "LeanSolid.Elastostatics.Eshelby.ExteriorGradient",
+      "LeanSolid.Elastostatics.Eshelby.RadialInversion"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.InterfaceJump": [
+      "LeanSolid.Elastostatics.Eshelby.AngularTensor"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.InteriorStress": [
+      "LeanSolid.Elastostatics.Eshelby.RadialInversion"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinBallLimit": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinVolume"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinContact": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinThinLayer"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinContinuity": [
+      "LeanSolid.Elastostatics.Eshelby.WeakInterface"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinConvergence": [
+      "LeanSolid.Elastostatics.Eshelby.PolarBeltBound"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinEstimates": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinLocalization"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinFarField": [
+      "LeanSolid.Elastostatics.Eshelby.MovingEquator"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinIdentification": [
+      "LeanSolid.Elastostatics.Eshelby.FourierReciprocity",
+      "LeanSolid.Elastostatics.Eshelby.KelvinConvergence",
+      "LeanSolid.Elastostatics.Eshelby.RadialInversion"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinJump": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinTrace"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinKernel": [
+      "LeanSolid.Elastostatics.Eshelby.AngularTensor",
+      "LeanSolid.Elastostatics.Eshelby.PlanarGaussian"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinLocalization": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinContinuity"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinSmallSet": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinEstimates"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinThinLayer": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinSmallSet"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinTrace": [
+      "LeanSolid.Elastostatics.Eshelby.BoundaryDisplacement",
+      "LeanSolid.Elastostatics.Eshelby.KelvinContact",
+      "LeanSolid.Elastostatics.Eshelby.PolarTrace"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.KelvinVolume": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinFarField"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.Legendre": [
+      "LeanSolid.Elastostatics.Eshelby.AxisRecurrences"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.MomentIdentities": [
+      "LeanSolid.Elastostatics.Eshelby.AngularDisplacement",
+      "LeanSolid.Elastostatics.Eshelby.PrincipalCoefficients"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.MovingEquator": [
+      "LeanSolid.Elastostatics.Eshelby.EquatorScaling",
+      "LeanSolid.Elastostatics.Eshelby.FarField"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.MultipleInclusions": [
+      "LeanSolid.Elastostatics.Eshelby.InhomogeneousEnergy",
+      "LeanSolid.Elastostatics.Eshelby.InhomogeneousFields"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.PlanarGaussian": [],
+    "LeanSolid.Elastostatics.Eshelby.PlateExpansion": [
+      "LeanSolid.Elastostatics.Eshelby.ThinPlate"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.PolarBeltBound": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinBallLimit"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.PolarDerivative": [
+      "LeanSolid.Elastostatics.Eshelby.DirectionIntegration"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.PolarParametric": [
+      "LeanSolid.Elastostatics.Eshelby.PolarDerivative"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.PolarTrace": [
+      "LeanSolid.Elastostatics.Eshelby.ExteriorGradient"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.PrincipalCoefficients": [
+      "LeanSolid.Elastostatics.Eshelby.AngularMoments"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.RadialInversion": [
+      "LeanSolid.Elastostatics.Eshelby.FourierSlice",
+      "LeanSolid.Elastostatics.Eshelby.GaussianRegularization",
+      "LeanSolid.Elastostatics.Eshelby.SphericalVolume"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.RealFourierGraph": [
+      "LeanSolid.Elastostatics.Eshelby.FourierGraph",
+      "LeanSolid.Elastostatics.Eshelby.FourierStress",
+      "LeanSolid.Elastostatics.Sobolev.EuclideanCoordinates",
+      "LeanSolid.Elastostatics.Sobolev.SchwartzGraph"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.ReciprocalFlux": [
+      "LeanSolid.Elastostatics.Eshelby.EnclosingFlux",
+      "LeanSolid.Elastostatics.Eshelby.RegionInteraction"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.RegionDilatation": [
+      "LeanSolid.Elastostatics.Eshelby.RegionEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.RegionEnergy": [
+      "LeanSolid.Elastostatics.Eshelby.InteriorStress"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.RegionFarField": [
+      "LeanSolid.Elastostatics.Eshelby.KelvinVolume"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.RegionInteraction": [
+      "LeanSolid.Elastostatics.Eshelby.RegionEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.RigidInclusion": [
+      "LeanSolid.Elastostatics.Eshelby.BackgroundWork",
+      "LeanSolid.Elastostatics.Eshelby.EquivalentInclusion"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.SectionFlux": [
+      "LeanSolid.Elastostatics.Eshelby.BackgroundWork"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.SectionFourier": [
+      "LeanSolid.Elastostatics.Eshelby.AngularDisplacement"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.SectionWork": [
+      "LeanSolid.ContinuumMechanics.Theorems",
+      "LeanSolid.Elastostatics.Eshelby.SectionFlux"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.SphericalVolume": [
+      "LeanSolid.ContinuumMechanics.Spherical.Frame",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.Spheroid": [
+      "LeanSolid.Elastostatics.Eshelby.AxisRecurrences"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.SpheroidLimits": [
+      "LeanSolid.Elastostatics.Eshelby.Spheroid"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.StoredEnergy": [
+      "LeanSolid.Elastostatics.Eshelby.RegionEnergy"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.ThinPlate": [
+      "LeanSolid.Elastostatics.Eshelby.Accommodation"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.TranslationForce": [
+      "LeanSolid.Elastostatics.Eshelby.SectionWork"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.TriaxialIntegrals": [
+      "LeanSolid.Elastostatics.Eshelby.Legendre"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.WeakInclusion": [
+      "LeanSolid.Elastostatics.Eshelby.AngularTensor",
+      "LeanSolid.Elastostatics.Sobolev.Existence",
+      "LeanSolid.Elastostatics.Sobolev.VariableLam\u00e9",
+      "LeanSolid.Elastostatics.Sobolev.WholeSpaceGradient",
+      "LeanSolid.LinearElasticity.SmallStrain"
+    ],
+    "LeanSolid.Elastostatics.Eshelby.WeakInterface": [
+      "LeanSolid.Elastostatics.Eshelby.InterfaceJump",
+      "LeanSolid.Elastostatics.Eshelby.KelvinIdentification",
+      "LeanSolid.Elastostatics.Eshelby.RegionInteraction"
     ],
     "LeanSolid.Elastostatics.FixedFace": [
       "LeanSolid.LinearElasticity.Cartesian"
@@ -541,6 +942,9 @@ globalThis.leanSolidModules = {
       "LeanSolid.Elastostatics.Sobolev.Existence",
       "LeanSolid.Elastostatics.Sobolev.RectangleTrace"
     ],
+    "LeanSolid.Elastostatics.Sobolev.SchwartzGraph": [
+      "LeanSolid.Elastostatics.Sobolev.H10"
+    ],
     "LeanSolid.Elastostatics.Sobolev.VariableLam\u00e9": [
       "LeanSolid.Elastostatics.BoundaryResponse",
       "LeanSolid.Elastostatics.Sobolev.Existence",
@@ -548,6 +952,10 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Elastostatics.Sobolev.Variational": [
       "LeanSolid.Elastostatics.Korn.Theorems"
+    ],
+    "LeanSolid.Elastostatics.Sobolev.WholeSpaceGradient": [
+      "LeanSolid.Elastostatics.Sobolev.EuclideanCoordinates",
+      "LeanSolid.Elastostatics.Sobolev.SchwartzGraph"
     ],
     "LeanSolid.Elastostatics.SphericalInclusion": [
       "LeanSolid.Elastostatics.Radial.Theorems"
@@ -570,6 +978,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.LinearElasticity.Cubic",
       "LeanSolid.LinearElasticity.Kinematics",
       "LeanSolid.LinearElasticity.Operator",
+      "LeanSolid.LinearElasticity.PressurizedCylinder",
       "LeanSolid.LinearElasticity.Rigid",
       "LeanSolid.LinearElasticity.RodImpact",
       "LeanSolid.LinearElasticity.Voigt.Theorems",
@@ -596,9 +1005,9 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.LinearElasticity.Definitions": [
       "LeanSolid.Constitutive.LinearElasticity.Lame.Definitions",
-      "LeanSolid.ContinuumMechanics.Definitions",
       "LeanSolid.ContinuumMechanics.SpatialStatics",
-      "LeanSolid.LinearElasticity.Plane.Definitions"
+      "LeanSolid.LinearElasticity.Plane.Definitions",
+      "LeanSolid.LinearElasticity.SmallStrain"
     ],
     "LeanSolid.LinearElasticity.Kinematics": [
       "LeanSolid.LinearElasticity.Theorems",
@@ -615,9 +1024,18 @@ globalThis.leanSolidModules = {
     "LeanSolid.LinearElasticity.Plane.Definitions": [
       "LeanSolid.Math.Definitions"
     ],
+    "LeanSolid.LinearElasticity.PressurizedCylinder": [
+      "LeanSolid.Constitutive.LinearElasticity.Lame",
+      "LeanSolid.ContinuumMechanics.CylindricalAxis",
+      "LeanSolid.LinearElasticity.Kinematics"
+    ],
     "LeanSolid.LinearElasticity.Rigid": [],
     "LeanSolid.LinearElasticity.RodImpact": [
       "LeanSolid.LinearElasticity.Waves"
+    ],
+    "LeanSolid.LinearElasticity.SmallStrain": [
+      "LeanSolid.ContinuumMechanics.Definitions",
+      "LeanSolid.Math.Theorems"
     ],
     "LeanSolid.LinearElasticity.Stiffness": [
       "LeanSolid.Constitutive.LinearElasticity.Stiffness",
@@ -642,11 +1060,16 @@ globalThis.leanSolidModules = {
       "LeanSolid.Math.BasedComponents",
       "LeanSolid.Math.BoundedMultiplier",
       "LeanSolid.Math.Calculus.FaceTraceL2",
+      "LeanSolid.Math.Calculus.FrameDivergence",
+      "LeanSolid.Math.Calculus.MovingFrameDivergence",
       "LeanSolid.Math.Calculus.PoincareStar",
       "LeanSolid.Math.Calculus.TensorPath",
       "LeanSolid.Math.Calculus.Theorems",
       "LeanSolid.Math.Calculus.Wirtinger",
       "LeanSolid.Math.CompactEstimate",
+      "LeanSolid.Math.FirstVariation",
+      "LeanSolid.Math.HigherVariation",
+      "LeanSolid.Math.ParametricField",
       "LeanSolid.Math.RadialIntegrability",
       "LeanSolid.Math.Theorems",
       "LeanSolid.Math.VectorL2"
@@ -663,7 +1086,14 @@ globalThis.leanSolidModules = {
     "LeanSolid.Math.Calculus.FaceTraceL2": [
       "LeanSolid.Math.Calculus.FaceTrace"
     ],
+    "LeanSolid.Math.Calculus.FrameDivergence": [
+      "LeanSolid.Math.Calculus.Definitions"
+    ],
     "LeanSolid.Math.Calculus.Mollifier": [],
+    "LeanSolid.Math.Calculus.MovingFrameDivergence": [
+      "LeanSolid.Math.Calculus.FrameDivergence",
+      "LeanSolid.Math.Calculus.TensorPath"
+    ],
     "LeanSolid.Math.Calculus.PoincareStar": [],
     "LeanSolid.Math.Calculus.TensorPath": [
       "LeanSolid.Math.Definitions"
@@ -674,11 +1104,40 @@ globalThis.leanSolidModules = {
     "LeanSolid.Math.Calculus.Wirtinger": [],
     "LeanSolid.Math.CompactEstimate": [],
     "LeanSolid.Math.Definitions": [],
+    "LeanSolid.Math.FieldCalculus": [
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Math.FirstVariation": [
+      "LeanSolid.Math.FieldCalculus"
+    ],
+    "LeanSolid.Math.HigherVariation": [
+      "LeanSolid.Math.FieldCalculus"
+    ],
+    "LeanSolid.Math.ParametricField": [
+      "LeanSolid.Math.FirstVariation",
+      "LeanSolid.Math.HigherVariation"
+    ],
     "LeanSolid.Math.RadialIntegrability": [],
     "LeanSolid.Math.Theorems": [
       "LeanSolid.Math.Definitions"
     ],
     "LeanSolid.Math.VectorL2": [],
+    "LeanSolid.Noether": [
+      "LeanSolid.Math.FirstVariation",
+      "LeanSolid.Math.HigherVariation",
+      "LeanSolid.Math.ParametricField",
+      "LeanSolid.Noether.ActionInvariance",
+      "LeanSolid.Noether.LocalGroup",
+      "LeanSolid.Noether.TransformedField"
+    ],
+    "LeanSolid.Noether.ActionInvariance": [
+      "LeanSolid.Math.FieldCalculus"
+    ],
+    "LeanSolid.Noether.LocalGroup": [],
+    "LeanSolid.Noether.TransformedField": [
+      "LeanSolid.Math.ParametricField",
+      "LeanSolid.Noether.ActionInvariance"
+    ],
     "LeanSolid.Plane": [
       "LeanSolid.Plane.Airy.Corollaries",
       "LeanSolid.Plane.Airy.Representation",
