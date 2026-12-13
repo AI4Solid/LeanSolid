@@ -1,3 +1,4 @@
 /.lake/
+/scripts/__pycache__/
 /course/
 /LandmarkResults/GeometryOfGrasping/*.pdf

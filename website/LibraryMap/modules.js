@@ -449,6 +449,8 @@ globalThis.leanSolidModules = {
       "LeanSolid.Constitutive.Viscoelastic"
     ],
     "LeanSolid.Elastostatics": [
+      "LeanSolid.Elastostatics.Betti",
+      "LeanSolid.Elastostatics.BettiRectangle",
       "LeanSolid.Elastostatics.BoundaryResponse",
       "LeanSolid.Elastostatics.ComplementaryEnergy",
       "LeanSolid.Elastostatics.Corollaries",
@@ -459,6 +461,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.Elastostatics.Galerkin",
       "LeanSolid.Elastostatics.Korn.RectangleExtension",
       "LeanSolid.Elastostatics.Korn.Reflection",
+      "LeanSolid.Elastostatics.Sobolev.BoundaryCoordinates",
       "LeanSolid.Elastostatics.Sobolev.Dirichlet.Theorems",
       "LeanSolid.Elastostatics.Sobolev.DomainElasticity",
       "LeanSolid.Elastostatics.Sobolev.DomainGraph",
@@ -466,9 +469,22 @@ globalThis.leanSolidModules = {
       "LeanSolid.Elastostatics.Sobolev.EuclideanEnergy",
       "LeanSolid.Elastostatics.Sobolev.Mixed",
       "LeanSolid.Elastostatics.Sobolev.Rectangle",
+      "LeanSolid.Elastostatics.Sobolev.RectangleStiffness",
+      "LeanSolid.Elastostatics.Sobolev.Stiffness",
       "LeanSolid.Elastostatics.Sobolev.VariableLam\u00e9",
       "LeanSolid.Elastostatics.SphericalInclusion",
+      "LeanSolid.Elastostatics.StrongEquilibrium",
+      "LeanSolid.Elastostatics.SupportKernel",
       "LeanSolid.Elastostatics.TraceTransport"
+    ],
+    "LeanSolid.Elastostatics.Betti": [
+      "LeanSolid.Elastostatics.Sobolev.DomainGraph",
+      "LeanSolid.Elastostatics.VirtualWork",
+      "LeanSolid.Math.BoundedMultiplier"
+    ],
+    "LeanSolid.Elastostatics.BettiRectangle": [
+      "LeanSolid.Elastostatics.Sobolev.RectangleAveraging",
+      "LeanSolid.Elastostatics.VirtualWork"
     ],
     "LeanSolid.Elastostatics.BoundaryResponse": [
       "LeanSolid.Elastostatics.Theorems"
@@ -863,9 +879,16 @@ globalThis.leanSolidModules = {
       "LeanSolid.Math.Calculus.Mollifier",
       "LeanSolid.Math.Calculus.Theorems"
     ],
+    "LeanSolid.Elastostatics.MixedEquilibrium": [
+      "LeanSolid.Elastostatics.StrongEquilibrium"
+    ],
     "LeanSolid.Elastostatics.Radial.Definitions": [],
     "LeanSolid.Elastostatics.Radial.Theorems": [
       "LeanSolid.Elastostatics.Radial.Definitions"
+    ],
+    "LeanSolid.Elastostatics.Sobolev.BoundaryCoordinates": [
+      "LeanSolid.Elastostatics.Sobolev.EuclideanCoordinates",
+      "LeanSolid.Math.GaussBoundary"
     ],
     "LeanSolid.Elastostatics.Sobolev.Dirichlet.Definitions": [
       "LeanSolid.Elastostatics.Sobolev.Existence"
@@ -924,8 +947,8 @@ globalThis.leanSolidModules = {
       "LeanSolid.Elastostatics.Sobolev.RectangleDensity"
     ],
     "LeanSolid.Elastostatics.Sobolev.RectangleDomainWeak": [
-      "LeanSolid.Elastostatics.Sobolev.RectangleAveraging",
-      "LeanSolid.Elastostatics.Sobolev.RectangleH1Trace"
+      "LeanSolid.Elastostatics.Sobolev.RectangleH1Trace",
+      "LeanSolid.Elastostatics.Sobolev.RectangleStiffness"
     ],
     "LeanSolid.Elastostatics.Sobolev.RectangleH1Trace": [
       "LeanSolid.Elastostatics.Sobolev.RectangleDomainTrace"
@@ -934,6 +957,10 @@ globalThis.leanSolidModules = {
       "LeanSolid.Elastostatics.Korn.RectangleExtension",
       "LeanSolid.Elastostatics.Sobolev.RectangleWeak",
       "LeanSolid.Math.CompactEstimate"
+    ],
+    "LeanSolid.Elastostatics.Sobolev.RectangleStiffness": [
+      "LeanSolid.Elastostatics.ElasticForm.Theorems",
+      "LeanSolid.Elastostatics.Sobolev.RectangleAveraging"
     ],
     "LeanSolid.Elastostatics.Sobolev.RectangleTrace": [
       "LeanSolid.Math.Calculus.FaceTraceL2"
@@ -944,6 +971,10 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Elastostatics.Sobolev.SchwartzGraph": [
       "LeanSolid.Elastostatics.Sobolev.H10"
+    ],
+    "LeanSolid.Elastostatics.Sobolev.Stiffness": [
+      "LeanSolid.Elastostatics.ElasticForm.Theorems",
+      "LeanSolid.Elastostatics.Sobolev.Existence"
     ],
     "LeanSolid.Elastostatics.Sobolev.VariableLam\u00e9": [
       "LeanSolid.Elastostatics.BoundaryResponse",
@@ -960,11 +991,24 @@ globalThis.leanSolidModules = {
     "LeanSolid.Elastostatics.SphericalInclusion": [
       "LeanSolid.Elastostatics.Radial.Theorems"
     ],
+    "LeanSolid.Elastostatics.StrongEquilibrium": [
+      "LeanSolid.Elastostatics.Betti",
+      "LeanSolid.Elastostatics.Sobolev.Variational",
+      "LeanSolid.Math.GaussBoundary"
+    ],
+    "LeanSolid.Elastostatics.SupportKernel": [
+      "LeanSolid.Elastostatics.MixedEquilibrium"
+    ],
     "LeanSolid.Elastostatics.Theorems": [
       "LeanSolid.Elastostatics.Definitions"
     ],
     "LeanSolid.Elastostatics.TraceTransport": [
       "LeanSolid.Elastostatics.BoundaryResponse"
+    ],
+    "LeanSolid.Elastostatics.VirtualWork": [
+      "LeanSolid.Elastostatics.Corollaries",
+      "LeanSolid.Elastostatics.ElasticForm.Theorems",
+      "LeanSolid.Elastostatics.Sobolev.Mixed"
     ],
     "LeanSolid.Examples.Uniaxial": [
       "LeanSolid.Constitutive.Uniaxial"
@@ -1057,7 +1101,9 @@ globalThis.leanSolidModules = {
       "LeanSolid.LinearElasticity.Definitions"
     ],
     "LeanSolid.Math": [
+      "LeanSolid.Math.AmplitudeCutoff",
       "LeanSolid.Math.BasedComponents",
+      "LeanSolid.Math.BoundedApproximation",
       "LeanSolid.Math.BoundedMultiplier",
       "LeanSolid.Math.Calculus.FaceTraceL2",
       "LeanSolid.Math.Calculus.FrameDivergence",
@@ -1067,14 +1113,23 @@ globalThis.leanSolidModules = {
       "LeanSolid.Math.Calculus.Theorems",
       "LeanSolid.Math.Calculus.Wirtinger",
       "LeanSolid.Math.CompactEstimate",
+      "LeanSolid.Math.DistanceCutoff",
       "LeanSolid.Math.FirstVariation",
+      "LeanSolid.Math.GaussBoundary",
       "LeanSolid.Math.HigherVariation",
+      "LeanSolid.Math.LipschitzGraph",
+      "LeanSolid.Math.LipschitzIntegral",
+      "LeanSolid.Math.LipschitzNormal",
+      "LeanSolid.Math.OrientedMeasure",
       "LeanSolid.Math.ParametricField",
       "LeanSolid.Math.RadialIntegrability",
+      "LeanSolid.Math.StripMass",
       "LeanSolid.Math.Theorems",
       "LeanSolid.Math.VectorL2"
     ],
+    "LeanSolid.Math.AmplitudeCutoff": [],
     "LeanSolid.Math.BasedComponents": [],
+    "LeanSolid.Math.BoundedApproximation": [],
     "LeanSolid.Math.BoundedMultiplier": [],
     "LeanSolid.Math.Calculus.Definitions": [
       "LeanSolid.Math.Definitions"
@@ -1104,20 +1159,33 @@ globalThis.leanSolidModules = {
     "LeanSolid.Math.Calculus.Wirtinger": [],
     "LeanSolid.Math.CompactEstimate": [],
     "LeanSolid.Math.Definitions": [],
+    "LeanSolid.Math.DistanceCutoff": [],
     "LeanSolid.Math.FieldCalculus": [
       "LeanSolid.Math.Calculus.Theorems"
     ],
     "LeanSolid.Math.FirstVariation": [
       "LeanSolid.Math.FieldCalculus"
     ],
+    "LeanSolid.Math.GaussBoundary": [
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
     "LeanSolid.Math.HigherVariation": [
       "LeanSolid.Math.FieldCalculus"
     ],
+    "LeanSolid.Math.LipschitzGraph": [],
+    "LeanSolid.Math.LipschitzIntegral": [],
+    "LeanSolid.Math.LipschitzNormal": [
+      "LeanSolid.Math.LipschitzGraph"
+    ],
+    "LeanSolid.Math.OrientedMeasure": [],
     "LeanSolid.Math.ParametricField": [
       "LeanSolid.Math.FirstVariation",
       "LeanSolid.Math.HigherVariation"
     ],
     "LeanSolid.Math.RadialIntegrability": [],
+    "LeanSolid.Math.StripMass": [
+      "LeanSolid.Math.Calculus.EndpointTrace"
+    ],
     "LeanSolid.Math.Theorems": [
       "LeanSolid.Math.Definitions"
     ],

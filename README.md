@@ -9,6 +9,8 @@
 
 ## A first example
 
+Use the [Theorem Explorer](website/TheoremExplorer/) to search names, types and proof references. See the [local preview and reuse guide](docs/TheoremExplorer.md) or download the [machine-readable catalog](website/TheoremExplorer/theorems.json).
+
 Betti's reciprocal theorem connects two load cases on the same elastic body. If the elastic form is symmetric and both displacements satisfy weak equilibrium on a common test space, each load does the same work on the other displacement. Inspect the [proof](LeanSolid/Elastostatics/Corollaries.lean#L29) or check its assumptions in Lean.
 
 ```lean
@@ -18,18 +20,22 @@ import LeanSolid.Elastostatics.Corollaries
 #print axioms LeanSolid.Elastostatics.betti
 ```
 
+For a proof starting with local stress balance and prescribed traction, see the [Betti landmark](LandmarkResults/BettiReciprocity/README.md). The [optional boundary adapter](docs/BoundaryIntegration.md) constructs the geometry and trace on bounded open C¹ and Lipschitz graph domains. It also proves density of smooth tests for a closed displacement part under an explicit quadratic bound on the volume near the interface. Run `python scripts/check_boundary_adapter.py` to build and check these modules separately. The default library metrics below count only the core imports.
+
 ## Project metrics
 
 | Metric | Current | How it is counted |
 | :--- | :--- | :--- |
-| **Lean Declarations** | **<!-- metric:declarations -->2,551<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
-| **Verified Theorems** | **<!-- metric:verified -->1,883 / 1,883<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
-| **Formalized Papers** | **<!-- metric:papers -->1 complete · 2 core complete · 4 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
+| **Lean Declarations** | **<!-- metric:declarations -->3,851<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
+| **Verified Theorems** | **<!-- metric:verified -->2,856 / 2,856<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
+| **Landmark coverage** | **<!-- metric:papers -->2 complete · 1 core complete · 4 partial<!-- /metric:papers -->** | Coverage of the stated mathematical results in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
 | **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
-| **Lines of Lean** | **<!-- metric:lines -->33,834<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->54,608<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
+
+See the [mathematical audit](AUDIT.md) for scope, assumptions, and the distinction between axiom checks and generality. Completion refers to the registered statement under its listed hypotheses. For example, the Liouville result takes a smooth local flow and injectivity on the measured region as inputs.
 
 ## Library overview
 
@@ -42,6 +48,10 @@ To refresh both tables, run `lake build` and then `python scripts/update_metrics
 - `LeanSolid.LinearElasticity` separates small-strain isotropic elasticity definitions, theorems and corollaries. Its teaching alignment draws on Brown University's **ENGN 2240 · Linear Elasticity** lecture notes.
 - Its fourth-order stiffness modules cover the minor and major symmetries, engineering Voigt reduction, orthotropic and cubic forms, and sharp cubic and Lamé energy-positivity conditions.
 - `LeanSolid.Elastostatics` proves weak existence and uniqueness under explicit coercivity and verifies that condition for a bounded clamped Sobolev model with μ > 0 and λ + μ ≥ 0.
+
+- For bounded bodies in any positive dimension, `Sobolev.existsUnique_stiffness_clamped` treats a bounded linear map on ambient L² strain fields with a uniform lower bound on symmetric fields. The proof uses the clamped test-graph closure. The coercivity estimate also holds for sets bounded in just one coordinate.
+- `Rectangle.existsUnique_bottomTraceZeroRectangle_positive_energy` covers the planar Lamé range μ > 0 and λ + μ > 0 on the bottom-trace kernel, including negative λ.
+- `Rectangle.existsUnique_rectangle_stiffness` uses the constructed top trace and bottom-fixed Korn estimate in two dimensions. Both operator results allow anisotropy. Checking a local coefficient tensor against the field bound is a separate step. For general mixed domains, `Sobolev.existsUnique_mixed_of_korn` still requires a continuous trace and Korn estimate.
 
 See the [handoff](HANDOFF.md) for scope and progress and the [changelog](CHANGELOG.md) for recent updates. [ResearchCompanions](ResearchCompanions/) collects standalone Lean applications accompanying research in theoretical solid mechanics. Each companion has its own verification instructions and is outside the default `import LeanSolid` entry point.
 

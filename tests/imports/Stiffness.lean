@@ -1,0 +1,12 @@
+module
+import LeanSolid.Elastostatics
+
+#check LeanSolid.Elastostatics.Sobolev.strainH_lower_slab
+#check LeanSolid.Elastostatics.Sobolev.elasticForm_coercive_slab
+#check LeanSolid.Elastostatics.Sobolev.existsUnique_stiffness_clamped
+#check LeanSolid.Elastostatics.Rectangle.bottomFixed_korn
+#check LeanSolid.Elastostatics.Rectangle.existsUnique_rectangle_stiffness
+#check LeanSolid.Elastostatics.Rectangle.rectangleDiv_sq_le
+#check LeanSolid.Elastostatics.Rectangle.existsUnique_rectangle_positive_energy
+#check LeanSolid.Elastostatics.Rectangle.existsUnique_embeddedRectangle_positive_energy
+#check LeanSolid.Elastostatics.Rectangle.existsUnique_bottomTraceZeroRectangle_positive_energy

@@ -408,8 +408,8 @@ theorem embeddedBottomFixedSpace_eq_ker_domainBottomTrace {a b L : ℝ}
 
 /-- The mixed Lamé problem has a unique weak solution on the full subspace of
 domain H¹ displacements with zero bottom trace. -/
-theorem existsUnique_bottomTraceZeroRectangleWeakSolution {a b L μ lam : ℝ}
-    (hab : a < b) (hL : 0 < L) (hμ : 0 < μ) (hlam : 0 ≤ lam)
+theorem existsUnique_bottomTraceZeroRectangle_positive_energy {a b L μ lam : ℝ}
+    (hab : a < b) (hL : 0 < L) (hμ : 0 < μ) (hbulk : 0 < lam + μ)
     (t : Vec (Edge a b)) (body : (domainBottomTrace hL).toLinearMap.ker →L[ℝ] ℝ) :
     ∃! U : (domainBottomTrace hL).toLinearMap.ker,
       ∀ V : (domainBottomTrace hL).toLinearMap.ker,
@@ -420,7 +420,17 @@ theorem existsUnique_bottomTraceZeroRectangleWeakSolution {a b L μ lam : ℝ}
       ∃! U : K, ∀ V : K, domainPlanarLamePairing μ lam U.val.val V.val.val =
         load V + domainTopTractionLoad hL t V.val := by
     subst K
-    exact existsUnique_embeddedRectangleWeakSolution hab hL hμ hlam t load
+    exact existsUnique_embeddedRectangle_positive_energy hab hL hμ hbulk t load
   exact transfer _ (embeddedBottomFixedSpace_eq_ker_domainBottomTrace hab hL) body
+
+/-- The original nonnegative first Lamé parameter case. -/
+theorem existsUnique_bottomTraceZeroRectangleWeakSolution {a b L μ lam : ℝ}
+    (hab : a < b) (hL : 0 < L) (hμ : 0 < μ) (hlam : 0 ≤ lam)
+    (t : Vec (Edge a b)) (body : (domainBottomTrace hL).toLinearMap.ker →L[ℝ] ℝ) :
+    ∃! U : (domainBottomTrace hL).toLinearMap.ker,
+      ∀ V : (domainBottomTrace hL).toLinearMap.ker,
+        domainPlanarLamePairing μ lam U.val.val V.val.val =
+          body V + domainTopTractionLoad hL t V.val :=
+  existsUnique_bottomTraceZeroRectangle_positive_energy hab hL hμ (add_pos_of_nonneg_of_pos hlam hμ) t body
 
 end LeanSolid.Elastostatics.Rectangle

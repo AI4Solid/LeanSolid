@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem Explorer | LeanSolid</title>
+<meta name="description" content="Search formal solid mechanics results by problem, Lean name and type. Inspect assumptions, proof dependencies and imports.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="explorer.css">
+<script defer src="explorer.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../">Lean<span>Solid</span></a>
+<nav class="nav"><a href="../LibraryMap/">Library Map</a><a href="../LandmarkResults/">Landmarks</a><a href="theorems.json" download>Download JSON ↓</a></nav></div></header>
+<main>
+<div class="mast"><div class="wrap">
+<div class="meta" id="stats">LEAN 4 · LOADING CATALOG</div>
+<h1>Theorem Explorer</h1>
+<label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" aria-label="Search declarations" placeholder="Search a problem, Lean name or type…" autocomplete="off"><kbd>/</kbd></label>
+<div id="topics"><span>Try</span> <button>Betti</button><button>Mixed boundary density</button><button>Noether</button><button>Korn</button><button>Eshelby</button></div>
+</div></div>
+<div class="wrap filters">
+<select id="area" aria-label="Module group"><option value="">All areas</option></select>
+<select id="kind" aria-label="Declaration kind"><option value="">All declarations</option><option value="theorem">Theorems</option><option value="definition">Definitions</option><option value="inductive">Inductive types</option><option value="opaque">Opaque</option></select>
+<select id="pkg" aria-label="Package"><option value="">Core + adapter</option><option value="core">Core only</option><option value="adapter">PDEAtlas adapter</option></select>
+<label><input type="checkbox" id="private"> Include private</label>
+<button id="clear">Reset</button>
+</div>
+<div class="wrap layout">
+<aside><div id="count" role="status">Loading…</div><div id="results"></div><button id="more" hidden>Show more</button></aside>
+<article id="detail" tabindex="-1" aria-label="Declaration details"></article>
+</div>
+</main>
+<footer class="wrap"><p id="version"></p><p>Search uses ranked words and topic aliases. Types are Lean pretty-prints and may elide proof terms. Check the exact declaration in Lean before reuse.</p></footer>
+</body></html>

@@ -67,18 +67,18 @@
         <tbody>
           <tr>
             <th scope="row">Lean Declarations</th>
-            <td><!-- metric:declarations -->2,551<!-- /metric:declarations --></td>
+            <td><!-- metric:declarations -->3,851<!-- /metric:declarations --></td>
             <td>Named declarations with source ranges from library modules loaded by <code>import LeanSolid</code>, including definitions, theorems, structures and classes.</td>
           </tr>
           <tr>
             <th scope="row">Verified Theorems</th>
-            <td><!-- metric:verified -->1,883 / 1,883<!-- /metric:verified --></td>
-            <td>Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</td>
+            <td><!-- metric:verified -->2,856 / 2,856<!-- /metric:verified --></td>
+            <td>Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</td>
           </tr>
           <tr>
-            <th scope="row">Formalized Papers</th>
-            <td><!-- metric:papers -->1 complete · 2 core complete · 4 partial<!-- /metric:papers --></td>
-            <td>Coverage of papers and memoirs recorded in Landmark Results. Standalone research companions have separate verification records.</td>
+            <th scope="row">Landmark coverage</th>
+            <td><!-- metric:papers -->2 complete · 1 core complete · 4 partial<!-- /metric:papers --></td>
+            <td>Coverage of the stated mathematical results in Landmark Results. <a href="https://github.com/AI4Solid/LeanSolid/blob/main/AUDIT.md">Audit scope and assumptions</a>. Standalone research companions have separate verification records.</td>
           </tr>
           <tr>
             <th scope="row">Landmark Results</th>
@@ -87,7 +87,7 @@
           </tr>
           <tr>
             <th scope="row">Lines of Lean</th>
-            <td><!-- metric:lines -->33,834<!-- /metric:lines --></td>
+            <td><!-- metric:lines -->54,608<!-- /metric:lines --></td>
             <td>Lines containing code in <code>LeanSolid.lean</code> and <code>LeanSolid/**/*.lean</code>.</td>
           </tr>
           <tr>
@@ -105,7 +105,7 @@
   </div>
 </section>
 <section id="documentation"><div class="wrap"><h2>Documentation and results</h2><div class="grid"><article class="card"><h3><a href="https://github.com/AI4Solid/LeanSolid#importing-the-library">Lean import guide</a></h3><p>Find focused imports for coordinate frames, traction, small strain, and material models.</p></article><article class="card"><h3><a href="LandmarkResults/">Landmark Results</a></h3><p>Follow classical results from their sources to their Lean proofs.</p></article><article class="card"><h3><a href="https://github.com/AI4Solid/LeanSolid/tree/main/ResearchCompanions">Research Companions</a></h3><p>Explore standalone research applications with their own verification instructions.</p></article></div></div></section>
-<section id="library-map"><div class="wrap"><h2><a href="LibraryMap/">Library Map</a></h2><p class="compact">Explore LeanSolid’s mechanics areas and trace the imports that connect them.</p></div></section>
+<section id="library-map"><div class="wrap grid"><div><h2><a href="TheoremExplorer/">Theorem Explorer</a></h2><p class="compact">Search mathematical statements, inspect proof dependencies and copy Lean imports.</p></div><div><h2><a href="LibraryMap/">Library Map</a></h2><p class="compact">Explore LeanSolid’s mechanics areas and trace the imports that connect them.</p></div></div></section>
 <section id="quickstart"><div class="wrap"><h2>Build the library</h2><p>Install <a href="https://github.com/leanprover/elan">Elan</a>, then run these commands. The repository pins its Lean and Mathlib versions.</p><pre><code>git clone https://github.com/AI4Solid/LeanSolid.git
 cd LeanSolid
 lake exe cache get

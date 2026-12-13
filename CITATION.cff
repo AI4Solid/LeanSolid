@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use LeanSolid in your research, please cite the version you used."
+type: software
+title: "LeanSolid"
+version: "1.0.0"
+authors:
+  - family-names: "Song"
+    given-names: "Siyuan"
+    affiliation: "School of Engineering, Brown University"
+    orcid: "https://orcid.org/0000-0002-4362-2657"
+repository-code: "https://github.com/AI4Solid/LeanSolid"
+url: "https://ai4solid.github.io/LeanSolid/"
+license: Apache-2.0
+abstract: "LeanSolid is a Lean 4 and Mathlib library for solid mechanics. It provides reusable definitions and machine-checked proofs for continuum mechanics, constitutive laws, linear elasticity and elastostatics."
+keywords:
+  - solid mechanics
+  - elasticity
+  - formal verification
+  - Lean 4
+  - Mathlib

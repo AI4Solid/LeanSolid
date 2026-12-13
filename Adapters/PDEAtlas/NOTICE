@@ -1,0 +1,17 @@
+PDEAtlas
+Copyright 2026 PDEAtlas Team
+
+LeanSolid uses selected Apache-2.0 sources from
+https://github.com/lean-dojo/PDEAtlas/tree/5667695a5658fd715b2b0066e961f33fe056b258
+The 42 modules excepted in the upstream NOTICE are excluded.
+The isolated build retains the upstream LICENSE and NOTICE in its work directory.
+
+Lipschitz.lean adapts the epigraph and half-space integration arguments to
+Lipschitz heights. AreaPieces.lean adapts the area formula and Mathlib's
+Jacobian proof to measurable pieces with rectangular derivatives.
+
+Mathlib
+Copyright (c) 2022 Sébastien Gouëzel. All rights reserved.
+https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Function/Jacobian.lean
+
+See the repository LICENSE for the Apache License, Version 2.0.

@@ -1,5 +1,7 @@
 # LeanSolid handoff
 
+For boundary analysis and Betti reciprocity, see the [scope and build instructions](docs/BoundaryIntegration.md). The default import exports the mechanical reduction and the core mathematical tools. The optional PDEAtlas adapter constructs the geometry, trace and supported test density with explicit interface conditions. Its separate import audit checks the modules together.
+
 The initial milestone covers small-strain isotropic elasticity. A lecture-driven extension adds tensor algebra and derivatives, constitutive energy and compliance, weak equilibrium and Galerkin estimates, planar reductions and selected analytic results.
 
 | Source | Implemented |
@@ -91,7 +93,9 @@ Import `LeanSolid.Elastostatics.Sobolev.Rectangle` for the bottom-fixed, top-tra
 | Top traction agrees with the original rectangle load | `Rectangle.domainTopTractionLoad_bottomFixedToH1` |
 | Unique weak solution on the bottom-trace kernel | `Rectangle.existsUnique_bottomTraceZeroRectangleWeakSolution` |
 
-The weak solution assumes constant Lamé coefficients with μ > 0 and λ ≥ 0, square-integrable top traction, and a continuous bulk load. The general-domain variational trace has a top-edge component given by `Rectangle.domainTopTraceOfTrace`.
+The original theorem assumes constant Lamé coefficients with μ > 0 and λ ≥ 0, square-integrable top traction, and a continuous bulk load. The stronger `Rectangle.existsUnique_bottomTraceZeroRectangle_positive_energy` permits μ > 0 and λ + μ > 0. The estimate `Rectangle.rectangleDiv_sq_le` controls the negative λ term. In this rectangle model the variational trace has a top-edge component given by `Rectangle.domainTopTraceOfTrace`.
+
+For bounded linear maps on strain fields, see `Rectangle.existsUnique_rectangle_stiffness` on the bottom-fixed graph and `Sobolev.existsUnique_stiffness_clamped` on the fully clamped graph. Both assume a material lower bound on symmetric fields. See [the scope audit](AUDIT.md).
 
 ## Local build
 

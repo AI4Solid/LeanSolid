@@ -1,0 +1,7 @@
+name = "explorerclient"
+version = "0.1.0"
+packagesDir = "../../.lake/packages"
+
+[[require]]
+name = "leansolid"
+path = "../.."

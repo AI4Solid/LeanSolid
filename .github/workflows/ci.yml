@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check Theorem Explorer source fingerprint and references
+        run: python3 scripts/generate_explorer.py --check
       - uses: leanprover/lean-action@v1
         with:
           auto-config: 'false'

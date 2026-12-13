@@ -1,7 +1,7 @@
 module
 
 public import LeanSolid.Elastostatics.Sobolev.RectangleH1Trace
-public import LeanSolid.Elastostatics.Sobolev.RectangleAveraging
+public import LeanSolid.Elastostatics.Sobolev.RectangleStiffness
 
 /-! # The rectangular mixed Lamé problem in domain coordinates -/
 
@@ -82,8 +82,8 @@ def domainPlanarLamePairing {Ω : Set (Fin 2 → ℝ)} (μ lam : ℝ) (U V : Dom
 set_option maxHeartbeats 1000000 in
 /-- The mixed rectangle problem in indexed domain coordinates has a unique
 weak solution in the embedded bottom-fixed space. -/
-theorem existsUnique_embeddedRectangleWeakSolution {a b L μ lam : ℝ}
-    (hab : a < b) (hL : 0 < L) (hμ : 0 < μ) (hlam : 0 ≤ lam)
+theorem existsUnique_embeddedRectangle_positive_energy {a b L μ lam : ℝ}
+    (hab : a < b) (hL : 0 < L) (hμ : 0 < μ) (hbulk : 0 < lam + μ)
     (t : Vec (Edge a b)) (body : embeddedBottomFixedSpace L hab →L[ℝ] ℝ) :
     ∃! U : embeddedBottomFixedSpace L hab, ∀ V : embeddedBottomFixedSpace L hab,
       domainPlanarLamePairing μ lam U.val.val V.val.val =
@@ -120,10 +120,19 @@ theorem existsUnique_embeddedRectangleWeakSolution {a b L μ lam : ℝ}
       rw [hpair u v, hload v]
       exact h v
   obtain ⟨u, hu, huniq⟩ :=
-    existsUnique_rectangle_weak_solution hab hL hμ hlam t oldBody
+    existsUnique_rectangle_positive_energy hab hL hμ hbulk t oldBody
   refine ⟨E u, (hiff u).2 hu, ?_⟩
   intro V hV
   obtain ⟨v, rfl⟩ := E.surjective V
   exact congrArg E (huniq v ((hiff v).1 hV))
+
+/-- The original nonnegative first Lamé parameter case. -/
+theorem existsUnique_embeddedRectangleWeakSolution {a b L μ lam : ℝ}
+    (hab : a < b) (hL : 0 < L) (hμ : 0 < μ) (hlam : 0 ≤ lam)
+    (t : Vec (Edge a b)) (body : embeddedBottomFixedSpace L hab →L[ℝ] ℝ) :
+    ∃! U : embeddedBottomFixedSpace L hab, ∀ V : embeddedBottomFixedSpace L hab,
+      domainPlanarLamePairing μ lam U.val.val V.val.val =
+        body V + domainTopTractionLoad hL t V.val :=
+  existsUnique_embeddedRectangle_positive_energy hab hL hμ (add_pos_of_nonneg_of_pos hlam hμ) t body
 
 end LeanSolid.Elastostatics.Rectangle

@@ -4,7 +4,7 @@
 
 **Field:** Hamiltonian mechanics
 
-**Brief description:** Smooth Hamiltonian flows preserve phase-space volume.
+**Brief description:** A supplied jointly C² local Hamiltonian flow preserves phase volume on measurable regions where its time map is injective.
 
 **Primary reference.** Joseph Liouville, *Note sur la Théorie de la Variation des constantes arbitraires*, Journal de Mathématiques Pures et Appliquées, série 1, tome 3 (1838), pp. 342–349. [Numdam facsimile](https://www.numdam.org/item/JMPA_1838_1_3__342_0/)
 

@@ -73,7 +73,7 @@ def collect_metrics() -> dict[str, str]:
     return {
         "declarations": f"{declarations:,}",
         "verified": f"{verified:,} / {total:,}",
-        "papers": f"{coverage.count('complete')} complete · {coverage.count('partial')} partial",
+        "papers": f"{coverage.count('complete')} complete · {coverage.count('core-complete')} core complete · {coverage.count('partial')} partial",
         "landmarks": f"{len(coverage):,}",
         "lines": f"{lines:,}",
     }
