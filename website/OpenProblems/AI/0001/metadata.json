@@ -1,0 +1,13 @@
+{
+  "id": "AI4Solid-0001",
+  "title": "Eshelby’s Ellipsoidal Inclusion Problem",
+  "version": "1.0.0",
+  "language": "en",
+  "tags": [
+    "linear elasticity",
+    "eigenstrain",
+    "inclusion"
+  ],
+  "problem": "problem.md",
+  "references": "references.md"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "AI4Solid-0001",
+    "title": "Eshelby’s Ellipsoidal Inclusion Problem",
+    "version": "1.0.0",
+    "language": "en",
+    "tags": [
+      "linear elasticity",
+      "eigenstrain",
+      "inclusion"
+    ],
+    "problem": "0001/problem.md",
+    "metadata": "0001/metadata.json",
+    "references": "0001/references.md"
+  },
+  {
+    "id": "AI4Solid-0002",
+    "title": "Ericksen’s Problem: Universal Deformations in Incompressible Elasticity",
+    "version": "1.0.0",
+    "language": "en",
+    "tags": [
+      "nonlinear elasticity",
+      "incompressibility",
+      "universal deformations"
+    ],
+    "problem": "0002/problem.md",
+    "metadata": "0002/metadata.json",
+    "references": "0002/references.md"
+  }
+]

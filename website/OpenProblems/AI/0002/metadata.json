@@ -1,0 +1,13 @@
+{
+  "id": "AI4Solid-0002",
+  "title": "Ericksen’s Problem: Universal Deformations in Incompressible Elasticity",
+  "version": "1.0.0",
+  "language": "en",
+  "tags": [
+    "nonlinear elasticity",
+    "incompressibility",
+    "universal deformations"
+  ],
+  "problem": "problem.md",
+  "references": "references.md"
+}
