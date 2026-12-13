@@ -5,7 +5,9 @@
   </tr>
 </table>
 
-[Website](https://ai4solid.github.io/LeanSolid/) · [Library map](https://ai4solid.github.io/LeanSolid/LibraryMap/) · [Landmark results](LandmarkResults/) · [AI-ready problems](https://ai4solid.github.io/LeanSolid/OpenProblems/AI/) · [Build](#build)
+[![LeanSolid project DOI 10.5281/zenodo.25169110](website/assets/leansolid-doi.svg)](https://doi.org/10.5281/zenodo.25169110)
+
+[Website](https://ai4solid.github.io/LeanSolid/) · [Cite LeanSolid](#cite-leansolid) · [Library map](https://ai4solid.github.io/LeanSolid/LibraryMap/) · [Landmark results](LandmarkResults/) · [AI-ready problems](https://ai4solid.github.io/LeanSolid/OpenProblems/AI/) · [Build](#build)
 
 ## A first example
 
@@ -114,6 +116,16 @@ lake build
 ```
 
 The Lean toolchain and Mathlib revision are pinned. The build treats project warnings as errors, including warnings for unfinished proofs.
+
+## Cite LeanSolid
+
+For LeanSolid as a project, use the permanent DOI for all versions, [10.5281/zenodo.25169110](https://doi.org/10.5281/zenodo.25169110).
+
+For reproducible research, cite the exact version you used. For **v1.0.0**, use the following citation.
+
+> Song, S. (2026). *LeanSolid* (Version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25169111](https://doi.org/10.5281/zenodo.25169111)
+
+[View BibTeX](website/assets/leansolid-1.0.0.bib) · [Citation metadata](CITATION.cff) · [Archived source](https://zenodo.org/records/25169111)
 
 ## Roadmap after 1.0
 
