@@ -1,0 +1,4 @@
+.ai-command pre {white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;line-height:1.5}
+.ai-command button {border:0;cursor:pointer;font:inherit;font-weight:650}
+.ai-command button:hover {background:#8cdec5}
+.ai-command {margin-top:1.5rem}

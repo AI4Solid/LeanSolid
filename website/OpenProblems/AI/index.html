@@ -7,6 +7,8 @@
   <meta name="description" content="Selected research questions in solid mechanics.">
   <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/OpenProblems/AI/">
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="commands.css">
+  <script defer src="commands.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -14,44 +16,44 @@
 <main id="content">
   <section class="hero"><div class="wrap">
     <h1>AI-Ready Problems</h1>
-    <p>Copy the full statement into your AI chat, then ask your own question. Agents with web access can read the Markdown link directly.</p>
-    <a href="index.json">Machine-readable index</a>
+    <p>Copy a command into an AI chat with web access. The AI will read the full problem from GitHub.</p>
+    <a class="secondary" href="index.json">Machine-readable index</a>
   </div></section>
   <section id="AI4Solid-0001"><div class="wrap">
     <small>AI4Solid-0001 · v1.0.0</small>
     <h2>Eshelby’s Ellipsoidal Inclusion Problem</h2>
     <p class="compact">Determine the fields inside and outside an ellipsoid with uniform eigenstrain.</p>
-    <p><button type="button" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.4em .8em;border-radius:.4em;cursor:pointer">Copy full problem</button>
-    &nbsp; <a href="0001/problem.md">Read Markdown</a> · <a href="0001/references.md">References</a></p>
-    <span role="status"></span>
+      <div class="ai-command">
+        <div class="actions">
+          <strong><a href="https://github.com/AI4Solid/LeanSolid/blob/main/website/OpenProblems/AI/0001/problem.md">#0001 · Eshelby’s Ellipsoidal Inclusion Problem</a></strong>
+          <button class="button" type="button" aria-label="Copy AI command for AI4Solid-0001">Copy AI command</button>
+          <span role="status"></span>
+        </div>
+        <pre>Import AI4Solid-0001 from:
+https://raw.githubusercontent.com/AI4Solid/LeanSolid/main/website/OpenProblems/AI/0001/problem.md
+
+Read the complete problem and begin your investigation.</pre>
+      </div>
+    <a href="0001/problem.md">Read Markdown</a> · <a href="0001/references.md">References</a>
   </div></section>
   <section id="AI4Solid-0002"><div class="wrap">
     <small>AI4Solid-0002 · v1.0.0</small>
     <h2>Ericksen’s Problem: Universal Deformations in Incompressible Elasticity</h2>
     <p class="compact">Do six classical families exhaust all local universal deformations?</p>
-    <p><button type="button" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.4em .8em;border-radius:.4em;cursor:pointer">Copy full problem</button>
-    &nbsp; <a href="0002/problem.md">Read Markdown</a> · <a href="0002/references.md">References</a></p>
-    <span role="status"></span>
+      <div class="ai-command">
+        <div class="actions">
+          <strong><a href="https://github.com/AI4Solid/LeanSolid/blob/main/website/OpenProblems/AI/0002/problem.md">#0002 · Ericksen’s Problem</a></strong>
+          <button class="button" type="button" aria-label="Copy AI command for AI4Solid-0002">Copy AI command</button>
+          <span role="status"></span>
+        </div>
+        <pre>Import AI4Solid-0002 from:
+https://raw.githubusercontent.com/AI4Solid/LeanSolid/main/website/OpenProblems/AI/0002/problem.md
+
+Read the complete problem and begin your investigation.</pre>
+      </div>
+    <a href="0002/problem.md">Read Markdown</a> · <a href="0002/references.md">References</a>
   </div></section>
 </main>
-<script>
-for (const button of document.querySelectorAll('main button')) {
-  button.onclick = async () => {
-    const section = button.closest('section');
-    const status = section.querySelector('[role="status"]');
-    try {
-      const response = await fetch(section.querySelector('a[href$="problem.md"]').href, {cache: 'no-cache'});
-      if (!response.ok) throw Error();
-      const body = await response.text();
-      const version = section.querySelector('small').textContent.split(' · v')[1];
-      if (!body.startsWith('# ' + section.id + ' ·') || !body.includes('\nVersion ' + version + ' ·')) throw Error();
-      await navigator.clipboard.writeText(body);
-      status.textContent = section.id + ' copied. Paste it into your AI chat.';
-    } catch {
-      status.textContent = 'Copy unavailable. Open Read Markdown and copy the text manually.';
-    }
-  };
-}
-</script>
+
 </body>
 </html>
