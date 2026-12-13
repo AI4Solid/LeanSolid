@@ -11,7 +11,7 @@
 | :--- | :--- | :--- |
 | **Lean Declarations** | **<!-- metric:declarations -->2,551<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
 | **Verified Theorems** | **<!-- metric:verified -->1,883 / 1,883<!-- /metric:verified -->** | Verified / total named library theorems and lemmas. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
-| **Formalized Papers** | **<!-- metric:papers -->1 complete · 6 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
+| **Formalized Papers** | **<!-- metric:papers -->1 complete · 2 core complete · 4 partial<!-- /metric:papers -->** | Coverage of papers and memoirs recorded in [Landmark Results](LandmarkResults/). Standalone [research companions](ResearchCompanions/) have separate verification records. |
 | **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
 | **Lines of Lean** | **<!-- metric:lines -->33,834<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
