@@ -1,9 +1,22 @@
 <table>
   <tr>
     <td valign="top"><img src="assets/leansolid-gomboc.png" alt="LeanSolid" width="144"></td>
-    <td valign="top">LeanSolid is a pre-alpha project for formalizing solid mechanics in Lean 4 with Mathlib. It aims to make modeling assumptions explicit, express constitutive laws as reusable definitions, verify derivations, and support AI-assisted reasoning with Lean as the proof checker.</td>
+    <td valign="top"><strong>LeanSolid 1.0</strong> is an open-source library for solid mechanics built with Lean 4 and Mathlib. It connects constitutive laws and balance equations to machine-checked proofs. Each theorem states its mathematical assumptions so researchers can see when a result applies and reuse it in new derivations.</td>
   </tr>
 </table>
+
+[Website](https://ai4solid.github.io/LeanSolid/) · [Library map](https://ai4solid.github.io/LeanSolid/LibraryMap/) · [Landmark results](LandmarkResults/) · [AI-ready problems](https://ai4solid.github.io/LeanSolid/OpenProblems/AI/) · [Build](#build)
+
+## A first example
+
+Betti's reciprocal theorem connects two load cases on the same elastic body. If the elastic form is symmetric and both displacements satisfy weak equilibrium on a common test space, each load does the same work on the other displacement. Inspect the [proof](LeanSolid/Elastostatics/Corollaries.lean#L29) or check its assumptions in Lean.
+
+```lean
+import LeanSolid.Elastostatics.Corollaries
+
+#check LeanSolid.Elastostatics.betti
+#print axioms LeanSolid.Elastostatics.betti
+```
 
 ## Project metrics
 
@@ -18,7 +31,7 @@
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
 
-## Implemented
+## Library overview
 
 - `LeanSolid.Constitutive.Uniaxial` defines scalar Hooke's law and quadratic elastic strain energy density. It proves the half-stress-times-strain identity and energy nonnegativity under a nonnegative Young's modulus.
 - `LeanSolid.Examples.Uniaxial` proves that stress determines strain uniquely when Young's modulus is strictly positive.
@@ -92,9 +105,9 @@ lake build
 
 The Lean toolchain and Mathlib revision are pinned. The build treats project warnings as errors, including warnings for unfinished proofs.
 
-## Roadmap
+## Roadmap after 1.0
 
-The v0.1 target is December 9, 2026. The initial milestone is a reproducible build and a small set of documented, checked linear-elastic examples. The broader roadmap covers the following areas.
+Future work will extend the range of boundary conditions and material models covered by checked derivations.
 
 - **Linear elasticity.** Extend the clamped model to mixed and pure-traction Sobolev boundary-value problems and add checked applications.
 - **Fracture.** Formalize energy release and selected Griffith-type derivations.
