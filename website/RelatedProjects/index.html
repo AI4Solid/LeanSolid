@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Related Projects | LeanSolid</title>
+  <meta name="description" content="Explore Lean Mechanics, fracture_lean, Physlib and Formal Conjectures through their research papers, project websites and Lean source code.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/RelatedProjects/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .projects {grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr))}
+    .projects article {display:flex;flex-direction:column;padding:clamp(1rem,3vw,1.7rem)}
+    .projects .actions {margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line);font-weight:600}
+    .projects small {color:var(--muted);margin-bottom:.6rem}
+    .projects h2 {font-size:1.6rem;margin-bottom:.5rem}
+    .hero .kicker a {color:inherit}
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/LeanSolid/" aria-current="location">LeanSolid</a><a href="/HarnessSolid/">HarnessSolid</a><a href="/LeanSolid/OpenProblems/">OpenProblems</a><a href="/contact/">Contact &amp; Collaboration</a><a href="https://github.com/AI4Solid">GitHub</a></nav></div></header>
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker"><a href="../">LeanSolid</a> / Research</p>
+      <h1>Related Projects</h1>
+      <p>Explore how other researchers use Lean to verify mechanics, build physics libraries and state open problems precisely.</p>
+    </div>
+  </section>
+  <section aria-label="Selected projects">
+    <div class="wrap grid projects">
+      <article class="card" id="lean-mechanics">
+        <small>Continuum and structural mechanics · Raphos</small>
+        <h2>Lean Mechanics</h2>
+        <p>Lean Mechanics develops continuum mechanics, beam theory and plate theory in Lean 4. Its work on reciprocal frames follows a published homogenization study from the geometry of a repeating structure to bounds on bending moments.</p>
+        <div class="actions">
+          <a href="https://raphos.com/work/research/lean-mechanics/">Research overview</a>
+          <a href="https://github.com/raphos-com/lean-mechanics">GitHub repository</a>
+        </div>
+      </article>
+      <article class="card" id="fracture-lean">
+        <small>Fracture mechanics · Yan Chen et al.</small>
+        <h2>fracture_lean</h2>
+        <p>The authors describe a Lean 4 library for reusing results across fracture models. Six studies examine how assumptions affect the transfer of results between models and distinguish formal deductions from physical validation.</p>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.13267">Read the preprint on arXiv</a>
+        </div>
+      </article>
+      <article class="card" id="physlib">
+        <small>Physics · Lean community</small>
+        <h2>Physlib</h2>
+        <p>Physlib brings definitions, calculations and proofs from multiple branches of physics into a shared Lean 4 library. Its scope extends from classical mechanics to quantum information. The project website also lists open tasks for contributors.</p>
+        <div class="actions">
+          <a href="https://physlib.io/">Project website</a>
+          <a href="https://github.com/leanprover-community/physlib">GitHub repository</a>
+        </div>
+      </article>
+      <article class="card" id="formal-conjectures">
+        <small>Mathematical problems · Google DeepMind</small>
+        <h2>Formal Conjectures</h2>
+        <p>This collection translates mathematical conjectures into precise Lean statements. Researchers can inspect the hypotheses and the exact conclusion of an open problem before a proof is available.</p>
+        <div class="actions">
+          <a href="https://github.com/google-deepmind/formal-conjectures">GitHub repository</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid">Website source</a></div></footer>
+</body>
+</html>
