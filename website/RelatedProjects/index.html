@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Related Projects | LeanSolid</title>
-  <meta name="description" content="Explore Lean Mechanics, fracture_lean, Physlib and Formal Conjectures through their research papers, project websites and Lean source code.">
+  <meta name="description" content="Explore Lean Mechanics, fracture_lean, Physlib, Formal Conjectures and FormalGen through research papers, project websites and source code.">
   <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/RelatedProjects/">
   <link rel="stylesheet" href="../assets/site.css">
   <style>
     .projects {grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr))}
     .projects article {display:flex;flex-direction:column;padding:clamp(1rem,3vw,1.7rem)}
+    .projects article:last-child:nth-child(odd) {grid-column:1/-1}
     .projects .actions {margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line);font-weight:600}
     .projects small {color:var(--muted);margin-bottom:.6rem}
     .projects h2 {font-size:1.6rem;margin-bottom:.5rem}
@@ -24,7 +25,7 @@
     <div class="wrap">
       <p class="kicker"><a href="../">LeanSolid</a> / Research</p>
       <h1>Related Projects</h1>
-      <p>Explore how other researchers use Lean to verify mechanics, build physics libraries and state open problems precisely.</p>
+      <p>Explore how researchers use Lean to study mechanics, design materials, build physics libraries and state open problems precisely.</p>
     </div>
   </section>
   <section aria-label="Selected projects">
@@ -61,6 +62,15 @@
         <p>This collection translates mathematical conjectures into precise Lean statements. Researchers can inspect the hypotheses and the exact conclusion of an open problem before a proof is available.</p>
         <div class="actions">
           <a href="https://github.com/google-deepmind/formal-conjectures">GitHub repository</a>
+        </div>
+      </article>
+      <article class="card" id="formalgen">
+        <small>Mechanics and materials design · Lee Marom and Markus J. Buehler</small>
+        <h2>FormalGen</h2>
+        <p>FormalGen uses AI agents to turn physical mechanisms from published studies into mathematical models and combine them into new designs. One example pairs a sunflower’s response to light with the graded structure of a bamboo stem wall. The researchers use Lean to check what follows from the model assumptions, then test the design in finite element simulations.</p>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2611.41809">Read the preprint on arXiv</a>
+          <a href="https://github.com/lamm-mit/FormalGen">GitHub repository</a>
         </div>
       </article>
     </div>
