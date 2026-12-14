@@ -1,9 +1,9 @@
 # Research Companions
 
-This directory follows developments in theoretical solid mechanics through Lean companions to selected research papers. New entries are added as papers are selected. Each entry collects the paper or its source link, the claims and assumptions being formalized, the Lean integration code, and instructions for reproducing the checks. Record the upstream revision when reusing an existing formalization, along with the verification results and any open steps.
+Research integrations now live in [LeanSolid-ResearchCompanions](https://github.com/AI4Solid/LeanSolid-ResearchCompanions). They depend on LeanSolid and run separately from the main library build.
 
-Companions are standalone examples and applications. They can import LeanSolid. The default `import LeanSolid` and library build are independent of the companions.
+## [OpenAI #372 · Inverse elasticity](https://github.com/AI4Solid/LeanSolid-ResearchCompanions/tree/main/OpenAI-372)
 
-## Current companions
+[OpenAI’s proof](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/372.md) establishes global uniqueness under the paper’s assumptions. The companion connects the upstream theorem to LeanSolid’s [variational boundary map](../LeanSolid/Elastostatics/BoundaryResponse.lean). Its verification instructions, version pins and source checks are maintained in the companion repository.
 
-- **OpenAI #372** covers the inverse boundary problem for three-dimensional isotropic elasticity. The companion connects the official uniqueness proof to LeanSolid's Dirichlet-to-Neumann map and records the completed verification. [OpenAI #372](OpenAI-372/README.md)
+For the original bundled files and verification record, see the [v1.0.0 snapshot](https://github.com/AI4Solid/LeanSolid/tree/v1.0.0/ResearchCompanions/OpenAI-372).

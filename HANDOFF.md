@@ -105,4 +105,4 @@ With Lean 4.36.0, run `lake exe cache get` and `lake build` from the repository.
 
 Local verification on 2026-11-25: `lake build` passed with warnings treated as errors.
 
-- [ResearchCompanions](ResearchCompanions/) contains standalone research applications outside the default library import. The [OpenAI elasticity inverse problem companion](ResearchCompanions/OpenAI-372/README.md) records the source, pinned formalization, DN bridge, and successful end-to-end verification.
+- [ResearchCompanions](https://github.com/AI4Solid/LeanSolid-ResearchCompanions) contains standalone research applications outside the default library import. The [OpenAI elasticity inverse problem companion](https://github.com/AI4Solid/LeanSolid-ResearchCompanions/tree/main/OpenAI-372) records the source, pinned formalization, DN bridge, and successful end-to-end verification.
