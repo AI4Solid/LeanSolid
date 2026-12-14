@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Initiative – LeanSolid | LeanSolid Blog</title>
+  <meta name="description" content="Siyuan Song on the origins of LeanSolid and the challenge of representing physical concepts in Lean.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/Blog/initiative-leansolid/">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/LeanSolid/">LeanSolid</a><a href="/HarnessSolid/">HarnessSolid</a><a href="/LeanSolid/OpenProblems/">OpenProblems</a><a href="/LeanSolid/Blog/" aria-current="page">Blog</a><a href="/contact/">Contact &amp; Collaboration</a><a href="https://github.com/AI4Solid">GitHub</a></nav></div></header>
+<main id="content">
+  <article class="wrap essay">
+    <a class="back" href="../">← LeanSolid Blog</a>
+    <h1>Initiative – LeanSolid</h1>
+    <p class="byline"><span>Siyuan Song</span> · <time datetime="2026-12-14">December 14, 2026</time></p>
+    <div class="prose">
+      <p>In 2019, I asked a friend, X, at the Rhode Island School of Design (RISD) how she understood Marcel Duchamp's <em>Fountain</em>. To be frank, from the perspective of someone outside the art world, discussions of <em>Fountain</em> often take on a somewhat ironic tone, as the urinal itself appears to mock the very notion of an art exhibition. X, however, offered a rather thoughtful response. She explained that, in contemporary art, the artwork and the discourse surrounding it are often inseparable. A urinal presented on its own would naturally invite criticism. When accompanied by Duchamp's artistic ideas, however, the object becomes a vehicle through which those ideas are expressed.</p>
+      <p>This conversation partly explains why I have decided to write this series of articles. LeanSolid is an attempt to formalize solid mechanics in Lean, and my understanding of this undertaking is inseparable from the undertaking itself.</p>
+      <p>Related efforts have already been made within projects such as Physlib, including its work on classical mechanics. However, initiatives specifically devoted to solid mechanics remain relatively limited. To my knowledge, recent examples include Lean-Mechanics, initiated in October 2026, and Lean-Fracture, which emerged in December. The collection of more than 700 mathematical research problems released by OpenAI in October also included a problem in solid mechanics, for which several mechanical concepts were independently defined to support its mathematical formulation and proof.</p>
+      <p>As of December 2026, therefore, solid mechanics as a systematic body of knowledge remains largely underformalized in Lean.</p>
+      <p>Around November 2026, there was also a growing enthusiasm across online communities for solving open mathematical problems with artificial intelligence. People without extensive mathematical training began allocating substantial computational resources to problems such as those collected by Erdős, sometimes approaching mathematical discovery with something akin to a lottery mentality.</p>
+      <p>Open problems in mechanics, however, have received comparatively little attention amid this enthusiasm. I suspect that this is partly attributable to the physical nature of mechanics and the context-dependent meanings of its concepts, which create additional barriers for researchers outside the discipline.</p>
+      <p>In October 2026, Bo Ni launched <em>Open Problems in Mechanics</em>, an initiative to identify and organize unresolved problems in the field. Yet the translation of physically motivated questions into precise and reusable formal mathematical statements remains an open challenge. Although individual researchers have begun exploring AI-assisted mathematical reasoning in solid mechanics, a shared formal infrastructure for mechanical knowledge has yet to mature.</p>
+      <p>It was against this background that I began developing LeanSolid in late November 2026. Its initial objective was straightforward: to formalize solid mechanics in Lean. The development process has, however, been accompanied by considerable learning and experimentation.</p>
+      <p>Consider, for example, the concept of a tensor. While tensors in mechanics are mathematical objects, their mechanical interpretation often involves additional physical structures, including reference and current configurations, coordinate transformations, and the distinction between material and spatial quantities. These structures determine which operations are physically meaningful. Such distinctions are not automatically captured by the general mathematical definitions of tensors available in Mathlib.</p>
+      <p>Similar issues arise throughout the formalization of solid mechanics, and understanding them has gradually become the focus of my work.</p>
+      <p>Initially, I envisioned LeanSolid as a broadly encompassing library covering elasticity, plasticity, fracture mechanics, and interface mechanics. As the project progressed, however, I began to realize that establishing appropriate definitions might be more important than rapidly expanding the coverage of mechanical theories. Consequently, LeanSolid is increasingly becoming an experimental platform through which I can investigate, compare, and evaluate different formal representations of mechanical knowledge.</p>
+      <p>In early December, I became aware of two further developments: FormalGen, introduced by Lee Marom and Markus J. Buehler at MIT, and Lean-Fracture, developed by researchers at Xi'an Jiaotong University. These independent efforts further encouraged me to articulate my own thoughts on the formalization of solid mechanics.</p>
+      <p>Before publishing a more systematic academic paper, I intend to document the development of LeanSolid through a series of articles on this website. These articles will record my evolving understanding, mathematical considerations, design decisions, unsuccessful attempts, and unresolved questions. They are not intended to present a finished theory or to advocate a predetermined formalization framework. Rather, they represent an experiment in conducting research openly, allowing the process of developing scientific knowledge to become part of the publicly accessible research record.</p>
+      <p>Finally, I hope that the formalization of solid mechanics in Lean will bring new knowledge, perspectives, and ways of reasoning to this longstanding and important discipline.</p>
+    </div>
+    <aside aria-labelledby="cite">
+      <h2 id="cite">Cite LeanSolid</h2>
+      <p>To cite the LeanSolid software project across all versions, use its permanent DOI.</p>
+      <p>Siyuan Song. <cite>LeanSolid</cite> [Computer software]. Zenodo.<br>
+      <a href="https://doi.org/10.5281/zenodo.25169110">https://doi.org/10.5281/zenodo.25169110</a></p>
+      <a href="../../#cite-leansolid">Version-specific citation and BibTeX</a>
+    </aside>
+    <a class="back" href="../">← All articles</a>
+  </article>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid/tree/website-blog">Blog source</a></div></footer>
+</body>
+</html>
