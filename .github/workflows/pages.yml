@@ -27,6 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Keep personal essays out of the Lean package and release archives.
+      # Re-run this workflow on main after publishing to website-blog.
+      - uses: actions/checkout@v4
+        with:
+          ref: website-blog
+          path: website/Blog
+          persist-credentials: false
       - run: python3 scripts/generate_library_map.py
       - run: python3 scripts/generate_landmark_page.py
       - uses: actions/configure-pages@v5
