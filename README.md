@@ -28,11 +28,11 @@ For a proof starting with local stress balance and prescribed traction, see the 
 
 | Metric | Current | How it is counted |
 | :--- | :--- | :--- |
-| **Lean Declarations** | **<!-- metric:declarations -->3,851<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
-| **Verified Theorems** | **<!-- metric:verified -->2,856 / 2,856<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
-| **Landmark coverage** | **<!-- metric:papers -->2 complete · 1 core complete · 4 partial<!-- /metric:papers -->** | Coverage of the stated mathematical results in [Landmark Results](LandmarkResults/). Standalone [research companions](https://github.com/AI4Solid/LeanSolid-ResearchCompanions) have separate verification records. |
+| **Lean Declarations** | **<!-- metric:declarations -->4,015<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
+| **Verified Theorems** | **<!-- metric:verified -->2,979 / 2,979<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
+| **Landmark coverage** | **<!-- metric:papers -->3 complete · 1 core complete · 3 partial<!-- /metric:papers -->** | Coverage of the stated mathematical results in [Landmark Results](LandmarkResults/). Standalone [research companions](https://github.com/AI4Solid/LeanSolid-ResearchCompanions) have separate verification records. |
 | **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
-| **Lines of Lean** | **<!-- metric:lines -->54,608<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->56,402<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
