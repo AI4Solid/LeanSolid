@@ -10,6 +10,11 @@ public import LeanSolid.ContinuumMechanics.Hyperelasticity.Tangent
 public import LeanSolid.ContinuumMechanics.Hyperelasticity.Theorems
 public import LeanSolid.ContinuumMechanics.Hyperelasticity.VolumetricIsochoric
 public import LeanSolid.ContinuumMechanics.Hyperelasticity.BiotFourier
+public import LeanSolid.ContinuumMechanics.Hyperelasticity.BiotArea
+public import LeanSolid.ContinuumMechanics.Hyperelasticity.BiotPaths
+public import LeanSolid.ContinuumMechanics.Hyperelasticity.BiotPrincipal
+public import LeanSolid.ContinuumMechanics.Hyperelasticity.BiotSpectrum
+public import LeanSolid.ContinuumMechanics.Hyperelasticity.BiotTable
 
 /-! # Hyperelasticity
 

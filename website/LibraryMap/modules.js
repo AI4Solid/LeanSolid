@@ -97,7 +97,24 @@ globalThis.leanSolidModules = {
       "LeanSolid.Constitutive.Hyperelasticity.BasedNeoHookean",
       "LeanSolid.Constitutive.Hyperelasticity.Models",
       "LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinAxes",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinBalance",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinCuboid",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinCylinder",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinEquations",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinGeneral",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinIdentification",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinLaw",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinLoads",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinMotion",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinPrincipal",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinSeth",
       "LeanSolid.Constitutive.Hyperelasticity.RivlinShear",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinStress",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinTorsion",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinTwist",
       "LeanSolid.Constitutive.Hyperelasticity.Tangent",
       "LeanSolid.Constitutive.Hyperelasticity.VolumetricIsochoric"
     ],
@@ -128,8 +145,70 @@ globalThis.leanSolidModules = {
     "LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches": [
       "LeanSolid.Constitutive.Hyperelasticity.Incompressible"
     ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinAxes": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinBalance": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinStress"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinCuboid": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinMotion"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinCylinder": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinBalance"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinEquations": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinMotion",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinGeneral": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinShear"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinIdentification": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinStress"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinStrain",
+      "LeanSolid.ContinuumMechanics.Area",
+      "LeanSolid.ContinuumMechanics.Polar"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinLaw": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinStress"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinLoads": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinCuboid"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinMotion": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinLaw",
+      "LeanSolid.ContinuumMechanics.Momentum"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinPrincipal": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinMotion"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinSeth": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinPrincipal",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
     "LeanSolid.Constitutive.Hyperelasticity.RivlinShear": [
       "LeanSolid.Constitutive.Hyperelasticity.Incompressible"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinStrain": [
+      "LeanSolid.ContinuumMechanics.Invariants",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinStress": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinTwist",
+      "LeanSolid.ContinuumMechanics.SpatialStatics"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinTorsion": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinCylinder",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinMotion",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.RivlinTwist": [
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinGeneral",
+      "LeanSolid.ContinuumMechanics.Cylindrical.Frame"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Tangent": [
       "LeanSolid.Constitutive.Hyperelasticity.Incompressible",
@@ -297,7 +376,12 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.ContinuumMechanics.Hyperelasticity": [
       "LeanSolid.Constitutive.Hyperelasticity",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotArea",
       "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotFourier",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotPaths",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotPrincipal",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotSpectrum",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotTable",
       "LeanSolid.ContinuumMechanics.Hyperelasticity.Definitions",
       "LeanSolid.ContinuumMechanics.Hyperelasticity.Incompressible",
       "LeanSolid.ContinuumMechanics.Hyperelasticity.Models",
@@ -313,8 +397,49 @@ globalThis.leanSolidModules = {
     "LeanSolid.ContinuumMechanics.Hyperelasticity.Biot": [
       "LeanSolid.ContinuumMechanics.Hyperelasticity.Applications"
     ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotArea": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotResponse",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotTransport"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotConverse": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.Biot"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotCritical": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.Biot"
+    ],
     "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotFourier": [
       "LeanSolid.ContinuumMechanics.Hyperelasticity.Biot"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotIncrement": [
+      "LeanSolid.Constitutive.Hyperelasticity.Incompressible",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.Biot",
+      "LeanSolid.ContinuumMechanics.Rates"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotPaths": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotConverse",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotRigidity",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotTransport"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotPrincipal": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotTransport"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotResponse": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotRigidity"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotRigidity": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotCritical"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotSpectrum": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotFourier",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotResponse"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotTable": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotRigidity"
+    ],
+    "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotTransport": [
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotCritical",
+      "LeanSolid.ContinuumMechanics.Hyperelasticity.BiotIncrement",
+      "LeanSolid.Math.Calculus.Theorems"
     ],
     "LeanSolid.ContinuumMechanics.Hyperelasticity.Definitions": [
       "LeanSolid.Constitutive.Hyperelasticity.Definitions"

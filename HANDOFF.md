@@ -31,11 +31,13 @@ Public topic imports are `LeanSolid.ContinuumMechanics.Fluids` for fluid mechani
 
 [Spatial statics](LeanSolid/ContinuumMechanics/SpatialStatics.lean) provides Cauchy traction per unit current area and strong spatial force balance for a supplied stress field. The existing linear elasticity definitions delegate to these definitions.
 
-## Biot surface bifurcation — paused
+## Biot surface bifurcation — paper complete
+
+- [Source coverage](LandmarkResults/BiotSurfaceInstability/README.md) maps Biot (1963), §§2–4, to the incremental constitutive law and its plane-strain converse, the two compression thresholds and the normal surface response. The real-line load theorem assumes integrability of the natural deflection spectrum.
 
 - [Biot.lean](LeanSolid/ContinuumMechanics/Hyperelasticity/Biot.lean) verifies the depth equation and free-surface traction conditions for each positive horizontal wavenumber, and proves the critical quartic criterion for nonzero decaying profiles.
 - [BiotFourier.lean](LeanSolid/ContinuumMechanics/Hyperelasticity/BiotFourier.lean) proves continuous Fourier decomposition and pointwise reconstruction for sufficiently smooth, horizontally integrable perturbations of the two-dimensional half-space with depth decay. See `BiotFourierProblem.decompose` and `BiotFourierProblem.critical_of_nonzero`.
-- When resumed, derive the depth equation and both free-surface conditions for each coefficient of a horizontal Fourier series. Treat the zero coefficient separately, reuse the positive-wavenumber criterion for nonzero indices, and prove reconstruction in a stated convergence mode. Import the periodic result through the continuum module and check it with `lake build`.
+- Optional extension beyond the paper. Derive the depth equation and both free-surface conditions for each coefficient of a horizontal Fourier series. Connect the mean to `biot_zeroWavenumber_trivial`, reuse the positive-wavenumber criterion for nonzero indices and prove reconstruction in a stated convergence mode.
 
 ## Rate kinematics
 
