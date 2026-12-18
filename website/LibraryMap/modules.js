@@ -1487,6 +1487,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.RigidBody.GraspingBoundary",
       "LeanSolid.RigidBody.GraspingContactCharts",
       "LeanSolid.RigidBody.GraspingContactNormals",
+      "LeanSolid.RigidBody.GraspingCore",
       "LeanSolid.RigidBody.GraspingFaces",
       "LeanSolid.RigidBody.GraspingFriction",
       "LeanSolid.RigidBody.GraspingFrictionLowerBound",
@@ -1519,6 +1520,11 @@ globalThis.leanSolidModules = {
       "LeanSolid.RigidBody.GraspingFriction",
       "LeanSolid.RigidBody.GraspingSelection"
     ],
+    "LeanSolid.RigidBody.GraspingAtlas": [
+      "LeanSolid.RigidBody.GraspingContactRule",
+      "LeanSolid.RigidBody.GraspingOutline",
+      "LeanSolid.RigidBody.GraspingSimplexBodies"
+    ],
     "LeanSolid.RigidBody.GraspingAxisymmetric": [
       "LeanSolid.RigidBody.GraspingAntipodalFriction",
       "LeanSolid.RigidBody.GraspingContactNormals",
@@ -1527,18 +1533,36 @@ globalThis.leanSolidModules = {
     "LeanSolid.RigidBody.GraspingBoundary": [
       "LeanSolid.RigidBody.GraspingMotion"
     ],
+    "LeanSolid.RigidBody.GraspingConePlane": [
+      "LeanSolid.RigidBody.GraspingGeneric"
+    ],
     "LeanSolid.RigidBody.GraspingContactCharts": [
       "LeanSolid.RigidBody.GraspingSeven"
     ],
     "LeanSolid.RigidBody.GraspingContactNormals": [],
+    "LeanSolid.RigidBody.GraspingContactRule": [
+      "LeanSolid.RigidBody.GraspingSpatialPieces"
+    ],
+    "LeanSolid.RigidBody.GraspingCore": [
+      "LeanSolid.RigidBody.GraspingAtlas"
+    ],
+    "LeanSolid.RigidBody.GraspingDisk": [
+      "LeanSolid.RigidBody.GraspingInscribedBall"
+    ],
     "LeanSolid.RigidBody.GraspingFaces": [
       "LeanSolid.RigidBody.GraspingBoundary"
+    ],
+    "LeanSolid.RigidBody.GraspingFour": [
+      "LeanSolid.RigidBody.GraspingConePlane"
     ],
     "LeanSolid.RigidBody.GraspingFriction": [
       "LeanSolid.RigidBody.Grasping"
     ],
     "LeanSolid.RigidBody.GraspingFrictionLowerBound": [
       "LeanSolid.RigidBody.GraspingFriction"
+    ],
+    "LeanSolid.RigidBody.GraspingGeneric": [
+      "LeanSolid.RigidBody.GraspingSeven"
     ],
     "LeanSolid.RigidBody.GraspingInscribedBall": [
       "LeanSolid.RigidBody.GraspingAxisymmetric",
@@ -1553,6 +1577,14 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.RigidBody.GraspingMotion": [
       "LeanSolid.RigidBody.GraspingSeparation"
+    ],
+    "LeanSolid.RigidBody.GraspingOutline": [
+      "LeanSolid.RigidBody.GraspingPieces",
+      "LeanSolid.RigidBody.GraspingTrace"
+    ],
+    "LeanSolid.RigidBody.GraspingPieces": [
+      "LeanSolid.RigidBody.GraspingInscribedBall",
+      "LeanSolid.RigidBody.GraspingInvariance"
     ],
     "LeanSolid.RigidBody.GraspingPlanar": [
       "LeanSolid.RigidBody.GraspingInscribedBall",
@@ -1575,10 +1607,23 @@ globalThis.leanSolidModules = {
     "LeanSolid.RigidBody.GraspingSeven": [
       "LeanSolid.RigidBody.GraspingSeparation"
     ],
+    "LeanSolid.RigidBody.GraspingSimplexBodies": [
+      "LeanSolid.RigidBody.GraspingFrictionLowerBound",
+      "LeanSolid.RigidBody.GraspingSpatialPieces"
+    ],
+    "LeanSolid.RigidBody.GraspingSpatialPieces": [
+      "LeanSolid.RigidBody.GraspingAxisymmetric",
+      "LeanSolid.RigidBody.GraspingPieces"
+    ],
     "LeanSolid.RigidBody.GraspingSupportWidth": [
       "LeanSolid.RigidBody.GraspingAxisymmetric"
     ],
     "LeanSolid.RigidBody.GraspingTangentCone": [],
+    "LeanSolid.RigidBody.GraspingTrace": [
+      "LeanSolid.RigidBody.GraspingDisk",
+      "LeanSolid.RigidBody.GraspingFour",
+      "LeanSolid.RigidBody.GraspingPlanar"
+    ],
     "LeanSolid.RigidBody.RotatingFrame": [
       "LeanSolid.Math.Calculus.TensorPath",
       "LeanSolid.RigidBody.Definitions"

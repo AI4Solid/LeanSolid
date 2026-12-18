@@ -8,6 +8,7 @@ public import LeanSolid.RigidBody.GraspingAxisymmetric
 public import LeanSolid.RigidBody.GraspingBoundary
 public import LeanSolid.RigidBody.GraspingContactCharts
 public import LeanSolid.RigidBody.GraspingContactNormals
+public import LeanSolid.RigidBody.GraspingCore
 public import LeanSolid.RigidBody.GraspingFaces
 public import LeanSolid.RigidBody.GraspingFriction
 public import LeanSolid.RigidBody.GraspingFrictionLowerBound
