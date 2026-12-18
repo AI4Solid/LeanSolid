@@ -12,6 +12,7 @@ globalThis.leanSolidModules = {
     "LeanSolid.Math",
     "LeanSolid.Noether.Converse",
     "LeanSolid.Noether.Forward",
+    "LeanSolid.Noether.Generated",
     "LeanSolid.Noether.Inverse",
     "LeanSolid.Plane",
     "LeanSolid.RigidBody"
@@ -1346,6 +1347,12 @@ globalThis.leanSolidModules = {
     "LeanSolid.Noether.Converse": [
       "LeanSolid.Noether.Forward"
     ],
+    "LeanSolid.Noether.Covariance": [
+      "LeanSolid.Noether.Relative"
+    ],
+    "LeanSolid.Noether.CurrentLift": [
+      "LeanSolid.Noether.Hilbert"
+    ],
     "LeanSolid.Noether.Curve": [
       "LeanSolid.Noether.Generators"
     ],
@@ -1359,8 +1366,19 @@ globalThis.leanSolidModules = {
     "LeanSolid.Noether.GaugeConverse": [
       "LeanSolid.Noether.Converse"
     ],
+    "LeanSolid.Noether.Generated": [
+      "LeanSolid.Noether.HilbertExamples"
+    ],
     "LeanSolid.Noether.Generators": [
       "LeanSolid.Noether.Second"
+    ],
+    "LeanSolid.Noether.Hilbert": [
+      "LeanSolid.Elastostatics.Sobolev.Variational",
+      "LeanSolid.Noether.Relative"
+    ],
+    "LeanSolid.Noether.HilbertExamples": [
+      "LeanSolid.Noether.CurrentLift",
+      "LeanSolid.Noether.Logarithmic"
     ],
     "LeanSolid.Noether.Independence": [
       "LeanSolid.Noether"
@@ -1394,6 +1412,9 @@ globalThis.leanSolidModules = {
     "LeanSolid.Noether.JetCount": [],
     "LeanSolid.Noether.Jets": [],
     "LeanSolid.Noether.LocalGroup": [],
+    "LeanSolid.Noether.Logarithmic": [
+      "LeanSolid.Noether.Covariance"
+    ],
     "LeanSolid.Noether.Mixed": [
       "LeanSolid.Noether.GaugeConverse",
       "LeanSolid.Noether.Transport"
@@ -1408,6 +1429,10 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Noether.Regular": [
       "LeanSolid.Noether.PointFlow"
+    ],
+    "LeanSolid.Noether.Relative": [
+      "LeanSolid.Elastostatics.Sobolev.Variational",
+      "LeanSolid.Noether.Inverse"
     ],
     "LeanSolid.Noether.Second": [
       "LeanSolid.Elastostatics.Sobolev.Variational",

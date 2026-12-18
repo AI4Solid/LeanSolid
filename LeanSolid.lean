@@ -14,3 +14,4 @@ public import LeanSolid.Math
 public import LeanSolid.Noether.Forward
 public import LeanSolid.Noether.Converse
 public import LeanSolid.Noether.Inverse
+public import LeanSolid.Noether.Generated

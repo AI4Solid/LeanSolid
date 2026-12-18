@@ -1,12 +1,14 @@
 # Noether's First and Second Theorems
 
-<!-- metrics-paper: core-complete -->
+<!-- metrics-paper: complete -->
 
 **Field:** Analytical mechanics
 
-**Brief description:** Derives conservation laws and Euler–Lagrange identities, and proves local converses for moving coordinates and arbitrary functions under explicit regularity conditions.
+**Brief description:** Proves both Noether theorems, regular converses, relative invariance and the Hilbert criterion for improper energy laws.
 
 **Primary reference.** Emmy Noether, *Invariante Variationsprobleme*, Nachrichten von der Königlichen Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-physikalische Klasse (1918), pp. 235–257. [German facsimile and transcription](https://de.wikisource.org/wiki/Index:InvarianteVariationsprobleme.djvu) · [English translation by M. A. Tavel](https://arxiv.org/abs/physics/0503066)
+
+**Formalization status.** Complete for the mathematical results of §§1–6 under the smoothness, regularity, boundary and integration hypotheses specified below. The scope is smooth Cartesian variational problems of arbitrary finite jet order. The historical discussion and open classification questions are distinguished from the proved statements.
 
 ## From the classical statement to Lean
 
@@ -99,7 +101,37 @@ Import [LeanSolid.Noether.Inverse](../../LeanSolid/Noether/Inverse.lean) for bot
 | Counts and mixed groups | [JetCount](../../LeanSolid/Noether/JetCount.lean) compares dimensions of formal jet truncations in positive base dimension under two-sided finite-order linearized changes. Counting the extra constants requires preservation of the pure function subgroup. [Combination](../../LeanSolid/Noether/Combination.lean) proves the equivalence of the combined current law and the two separate relations, with transported action invariance under flux balance. |
 | Boundary terms | [Boundary](../../LeanSolid/Noether/Boundary.lean) proves equality of Euler expressions for densities differing by the divergence of a germ-local flux, allowing different derivative orders. |
 
-The paper retains **core-complete** status. Relative invariance (§5) and the Hilbert argument (§6) await separate verification.
+## §5 · Relative invariance
+
+[Relative](../../LeanSolid/Noether/Relative.lean) handles smooth projectable point transformations. The base map $A$ is a smooth Cartesian equivalence with smooth inverse. The fibre map $B(x,u)$ may be nonlinear but uses no derivatives. The volume weight is $J(x)=|\det DA(x)|$. For the transformed graph $v(Ax)=B(x,u(x))$, `relative_euler` proves
+
+$$
+E(u)(x) \cdot z = J(x) E(v)(Ax) \cdot D_u B(x,u(x))z .
+$$
+
+The proof differentiates the action on each compact region and its image along the corresponding nonlinear paths. It transfers compact support, changes variables in the first variation and localizes scalar tests. The final vector $z$ is unrestricted. A field-dependent base or a derivative-dependent fibre would introduce additional variation terms.
+
+| Source step | Verified result |
+| --- | --- |
+| (20) | [conjugate_characteristic](../../LeanSolid/Noether/Covariance.lean) differentiates the transformed path at the image point. Subtracting the tangent to the image graph leaves the vertical derivative acting on the original characteristic. |
+| (12)–(16) under conjugation | `relative_divergences` transports the divergences of the two currents and proves their difference has zero divergence. [relative_gauge and relative_adjoint_iff](../../LeanSolid/Noether/HilbertExamples.lean) allow different parameter tuples related through their characteristics and separate the weighted adjoint term from the boundary divergence. |
+| First integrals | `relative_first_integrals` transfers constancy to the connected open image interval given a nonzero coordinate derivative and an invertible linear parameter change. The constants can change. `intercept_example` checks footnote 24 for the free-particle equation and its intercept integral. |
+
+## §6 · Hilbert's assertion
+
+A finite characteristic is **improper** relative to a differential family if its pairing with arbitrary smooth formal Euler inputs is the weighted sum of the adjoint rows plus a divergence of a smooth support-preserving current. Testing before substituting the actual Euler expressions prevents accidental equalities on solutions from determining a subgroup. The same parameter must work across configurations.
+
+| Source step | Verified result |
+| --- | --- |
+| Specialization and null currents | [improper_iff_specialization](../../LeanSolid/Noether/Hilbert.lean) proves this operator criterion in both directions by integration by parts and localization. `improper_current` substitutes the actual Euler expressions satisfying (16). The current then differs from an explicit linear differential expression in them by a current with identically zero divergence. |
+| Construct the arbitrary-function direction | [lift_improper_current](../../LeanSolid/Noether/CurrentLift.lean) starts with a current linear in derivatives of the Euler field, modulo a divergence-free remainder. Localizing a constant parameter and transferring derivatives gives a new characteristic and its divergence law. `currentLift_const` recovers the finite direction. |
+| Generate a containing group | [complete_steps, generate_symmetries and containing_group](../../LeanSolid/Noether/Generated.lean) use uniqueness of individual complete trajectories to prove the group law and inversion. A vanishing action derivative along these directions yields invariance of the generated group, including products and inverses. An injective characteristic readout identifies the specified finite steps with the specialized flows. Global existence for each vector field and the first-variation condition are hypotheses. A divergence law requires suitable boundary or transport conditions to give that condition. |
+| Both implications | `hilbert_subgroup` handles a given effective arbitrary-function symmetry with realizable directions and an exhaustive tangent description at the identity. Differentiating curves in the subgroup recovers the specializing functions. The finite group is generated by its small flow steps. Disconnected extensions and singular groups without this tangent property are outside the statement. [hilbert_translations](../../LeanSolid/Noether/HilbertExamples.lean) proves the additive case directly on field space without a Banach chart. |
+| Displacements | `hilbert_energy` derives the negative spatial partial derivative by differentiating the translated field at fixed coordinates. The subgroup criterion then applies to all energy components. Reversing the sign convention also reverses the current. |
+| Logarithmic example | [Logarithmic](../../LeanSolid/Noether/Logarithmic.lean) verifies the logarithmic cocycle, infinitesimal generator, transformed slopes and finite action by change of variables with positive Jacobian. The classification normalizes the first and second coordinate jets for two fields of unequal slopes. The quotient example includes all four density derivatives and the improper energy identity up to an arbitrary additive constant. The paper leaves classification of all groups containing translations open. |
+
+Import [LeanSolid.Noether.Generated](../../LeanSolid/Noether/Generated.lean) for the full chain. The [public import test](../../tests/imports/NoetherHilbert.lean) checks the results of both sections. Source crosswalk follows [Noether 1918, §§5–6, Tavel translation](https://arxiv.org/pdf/physics/0503066#page=10).
+
 
 ## Moving-domain action
 
