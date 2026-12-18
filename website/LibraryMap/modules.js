@@ -10,7 +10,9 @@ globalThis.leanSolidModules = {
     "LeanSolid.Examples.Uniaxial",
     "LeanSolid.LinearElasticity",
     "LeanSolid.Math",
+    "LeanSolid.Noether.Converse",
     "LeanSolid.Noether.Forward",
+    "LeanSolid.Noether.Inverse",
     "LeanSolid.Plane",
     "LeanSolid.RigidBody"
   ],
@@ -1327,6 +1329,23 @@ globalThis.leanSolidModules = {
     "LeanSolid.Noether.ActionInvariance": [
       "LeanSolid.Math.FieldCalculus"
     ],
+    "LeanSolid.Noether.AffineChart": [
+      "LeanSolid.Noether.Regular"
+    ],
+    "LeanSolid.Noether.Boundary": [
+      "LeanSolid.Elastostatics.Sobolev.Variational",
+      "LeanSolid.Noether.Mixed"
+    ],
+    "LeanSolid.Noether.Combination": [
+      "LeanSolid.Noether.Mixed",
+      "LeanSolid.Noether.Regular"
+    ],
+    "LeanSolid.Noether.Control": [
+      "LeanSolid.Noether.PointFlow"
+    ],
+    "LeanSolid.Noether.Converse": [
+      "LeanSolid.Noether.Forward"
+    ],
     "LeanSolid.Noether.Curve": [
       "LeanSolid.Noether.Generators"
     ],
@@ -1334,20 +1353,79 @@ globalThis.leanSolidModules = {
       "LeanSolid.Noether.Curve",
       "LeanSolid.Noether.Independence"
     ],
+    "LeanSolid.Noether.GaugeAction": [
+      "LeanSolid.Noether.Mixed"
+    ],
+    "LeanSolid.Noether.GaugeConverse": [
+      "LeanSolid.Noether.Converse"
+    ],
     "LeanSolid.Noether.Generators": [
       "LeanSolid.Noether.Second"
     ],
     "LeanSolid.Noether.Independence": [
       "LeanSolid.Noether"
     ],
+    "LeanSolid.Noether.Induced": [
+      "LeanSolid.Noether.Control",
+      "LeanSolid.Noether.TransformedField"
+    ],
+    "LeanSolid.Noether.InducedFlow": [
+      "LeanSolid.Noether.Induced",
+      "LeanSolid.Noether.SmoothFlow"
+    ],
+    "LeanSolid.Noether.InducedGroup": [
+      "LeanSolid.Noether.Induced",
+      "LeanSolid.Noether.Subgroups"
+    ],
+    "LeanSolid.Noether.InducedODE": [
+      "LeanSolid.Math.ParametricField",
+      "LeanSolid.Noether.InducedFlow"
+    ],
+    "LeanSolid.Noether.Inverse": [
+      "LeanSolid.Noether.AffineChart",
+      "LeanSolid.Noether.Boundary",
+      "LeanSolid.Noether.GaugeAction",
+      "LeanSolid.Noether.InducedGroup",
+      "LeanSolid.Noether.InducedODE",
+      "LeanSolid.Noether.JetCount",
+      "LeanSolid.Noether.Jets",
+      "LeanSolid.Noether.Reconstruction"
+    ],
+    "LeanSolid.Noether.JetCount": [],
+    "LeanSolid.Noether.Jets": [],
     "LeanSolid.Noether.LocalGroup": [],
+    "LeanSolid.Noether.Mixed": [
+      "LeanSolid.Noether.GaugeConverse",
+      "LeanSolid.Noether.Transport"
+    ],
+    "LeanSolid.Noether.PathSpace": [],
+    "LeanSolid.Noether.PointFlow": [
+      "LeanSolid.Noether.LocalGroup"
+    ],
+    "LeanSolid.Noether.Reconstruction": [
+      "LeanSolid.Noether.Combination",
+      "LeanSolid.Noether.Subgroups"
+    ],
+    "LeanSolid.Noether.Regular": [
+      "LeanSolid.Noether.PointFlow"
+    ],
     "LeanSolid.Noether.Second": [
       "LeanSolid.Elastostatics.Sobolev.Variational",
       "LeanSolid.Noether"
     ],
+    "LeanSolid.Noether.SmoothFlow": [
+      "LeanSolid.Noether.PathSpace",
+      "LeanSolid.Noether.PointFlow"
+    ],
+    "LeanSolid.Noether.Subgroups": [
+      "LeanSolid.Noether.Regular"
+    ],
     "LeanSolid.Noether.TransformedField": [
       "LeanSolid.Math.ParametricField",
       "LeanSolid.Noether.ActionInvariance"
+    ],
+    "LeanSolid.Noether.Transport": [
+      "LeanSolid.Noether.Converse"
     ],
     "LeanSolid.Plane": [
       "LeanSolid.Plane.Airy.Corollaries",

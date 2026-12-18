@@ -12,3 +12,5 @@ public import LeanSolid.AntiPlane
 public import LeanSolid.Anisotropic
 public import LeanSolid.Math
 public import LeanSolid.Noether.Forward
+public import LeanSolid.Noether.Converse
+public import LeanSolid.Noether.Inverse
