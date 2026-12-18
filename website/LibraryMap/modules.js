@@ -10,6 +10,7 @@ globalThis.leanSolidModules = {
     "LeanSolid.Examples.Uniaxial",
     "LeanSolid.LinearElasticity",
     "LeanSolid.Math",
+    "LeanSolid.Noether.Forward",
     "LeanSolid.Plane",
     "LeanSolid.RigidBody"
   ],
@@ -1326,7 +1327,24 @@ globalThis.leanSolidModules = {
     "LeanSolid.Noether.ActionInvariance": [
       "LeanSolid.Math.FieldCalculus"
     ],
+    "LeanSolid.Noether.Curve": [
+      "LeanSolid.Noether.Generators"
+    ],
+    "LeanSolid.Noether.Forward": [
+      "LeanSolid.Noether.Curve",
+      "LeanSolid.Noether.Independence"
+    ],
+    "LeanSolid.Noether.Generators": [
+      "LeanSolid.Noether.Second"
+    ],
+    "LeanSolid.Noether.Independence": [
+      "LeanSolid.Noether"
+    ],
     "LeanSolid.Noether.LocalGroup": [],
+    "LeanSolid.Noether.Second": [
+      "LeanSolid.Elastostatics.Sobolev.Variational",
+      "LeanSolid.Noether"
+    ],
     "LeanSolid.Noether.TransformedField": [
       "LeanSolid.Math.ParametricField",
       "LeanSolid.Noether.ActionInvariance"

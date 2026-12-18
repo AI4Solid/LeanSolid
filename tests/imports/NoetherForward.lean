@@ -1,0 +1,13 @@
+module
+
+import LeanSolid.Noether.Forward
+
+open LeanSolid.Noether
+
+#check exists_family_noether_currents_of_graph_orbits
+#check independent_noether_rows
+#check point_generator_detected
+#check second_noether_of_graph_action
+#check second_noether_with_independent_rows
+#check gaugeAdjoint_no_differential_relation
+#check weierstrass_noether_identity

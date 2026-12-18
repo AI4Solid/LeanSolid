@@ -1,10 +1,10 @@
-# Noether's First Theorem
+# Noether's First and Second Theorems
 
-<!-- metrics-paper: partial -->
+<!-- metrics-paper: core-complete -->
 
 **Field:** Analytical mechanics
 
-**Brief description:** Connects invariance of a Lagrangian action to a conserved quantity.
+**Brief description:** Derives conservation laws and identities among Euler–Lagrange expressions from action symmetries.
 
 **Primary reference.** Emmy Noether, *Invariante Variationsprobleme*, Nachrichten von der Königlichen Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-physikalische Klasse (1918), pp. 235–257. [German facsimile and transcription](https://de.wikisource.org/wiki/Index:InvarianteVariationsprobleme.djvu) · [English translation by M. A. Tavel](https://arxiv.org/abs/physics/0503066)
 
@@ -35,10 +35,34 @@ The conservation proof works for finite-dimensional autonomous mechanics. The ti
 
 [The multidimensional first-order identity](../../LeanSolid/Noether.lean) is available with `import LeanSolid.Noether`. It allows the coordinate dimension and field dimension to differ and uses a density depending on position, field value, and gradient. The [first-variation module](../../LeanSolid/Math/FirstVariation.lean) computes the density variation by the chain rule. If the local invariance equation holds, the divergence of the current equals the pairing of the Euler–Lagrange expression with the negative fixed-coordinate field variation. The equation holds before imposing the equations of motion and yields a conserved current on solutions. The [continuum compatibility module](../../LeanSolid/ContinuumMechanics/Noether.lean) specializes the same proof to fields with matching coordinate and field dimensions. In this multidimensional first-order result, local invariance is a hypothesis.
 
-## Pending
+## Forward theorems and scope
 
-- [ ] Formalize the converse of Noether's first theorem. Specify the class of symmetries and conserved quantities before stating the correspondence.
-- [ ] Formalize Noether's second theorem. Specify the arbitrary-function symmetries, their derivative orders, and the resulting identities among Euler–Lagrange expressions.
+Import `LeanSolid.Noether.Forward` for both theorems. Core coverage refers to the forward implications of §§1–2 in smooth Cartesian spaces. Exact invariance on every moving closed ball is a hypothesis. The identities hold before imposing the Euler–Lagrange equations.
+
+| Paper | Verified statement |
+| --- | --- |
+| §1 and (1)–(6) | Finite arrays encode derivatives of any finite order. Repeated integration by parts gives the Euler term and an explicit boundary current. |
+| §2, (7)–(12) | The graph construction yields the transformed field near the identity, the fixed-coordinate rate and the local current identity from moving-domain action invariance. |
+| (13), first theorem | `exists_family_noether_currents_of_graph_orbits` supplies currents for a basis modulo directions preserving every graph in the chosen family. [Independence](../../LeanSolid/Noether/Independence.lean) proves linear independence of the resulting rows against formal Euler inputs. A zero characteristic leaves only a divergence-free transport contribution. Point generators can be detected on all smooth graphs when the field has a component. This count concerns multipliers. It does not imply functional independence of evaluated charges. |
+| (14)–(16), second theorem | [Generators](../../LeanSolid/Noether/Generators.lean) allows smooth coordinate and field paths nonlinear in the path parameter. Their rates are supplied as linear differential operators on finitely many arbitrary smooth compactly supported functions. The fixed-coordinate operator is the value rate minus the field derivative applied to the coordinate rate. [Second](../../LeanSolid/Noether/Second.lean) integrates the compact current, transfers derivatives to the coefficients and localizes each test independently. Each adjoint row annihilates the Euler expressions pointwise. |
+
+The identities require no independence assumption. For the count, `EffectiveGauge` requires a trivial kernel on compact test tuples. Under this sufficient condition, smooth linear relations between the rows on **all** smooth virtual Euler inputs have zero coefficients. Any differential relation in the tested adjoint class is itself the zero operator. These statements concern operators before substituting the actual Euler expressions.
+
+[Curve](../../LeanSolid/Noether/Curve.lean) checks the reparametrization example by change of variables and positive homogeneity. The Euler vector pairs to zero with the tangent for every smooth curve. Global smoothness at zero velocity restricts this example and excludes the usual singular length density.
+
+```lean
+import LeanSolid.Noether.Forward
+
+#check LeanSolid.Noether.independent_noether_rows
+#check LeanSolid.Noether.second_noether_of_graph_action
+#check LeanSolid.Noether.second_noether_with_independent_rows
+#check LeanSolid.Noether.gaugeAdjoint_no_differential_relation
+#check LeanSolid.Noether.weierstrass_noether_identity
+```
+
+## Beyond Phase 1
+
+The converses in §§3–4, reconstruction of groups from infinitesimal data, derivation of the finite differential form of the generators, the relative invariance results in §5 and the Hilbert discussion in §6 are outside this coverage. The local algebraic converse below covers only one step. No general classification of mixed or infinite groups is claimed.
 
 ## Moving-domain action
 
@@ -54,9 +78,9 @@ The conservation proof works for finite-dimensional autonomous mechanics. The ti
 
 [TransformedField.lean](../../LeanSolid/Noether/TransformedField.lean) uses the Mathlib smooth inverse function theorem to construct the transformed field locally from the finite coordinate map and derive equation (9). For smooth coordinate families based at the identity, it proves uniform injectivity and positive Jacobian near parameter zero on each fixed compact set. It also derives the general Jacobian rate and obtains equation (11) from exact moving-ball action invariance for a jointly C¹ density. The action theorem takes that density as input. A single transformed field now agrees with the local inverse construction near every point of the zero-parameter slice. For any prescribed finite derivative order and fixed compact set, one parameter neighborhood works at all transformed points. The higher-order action theorem builds the density by evaluating a jointly C¹ Lagrangian on finitely many ordered spatial derivative slots of this field. Exact invariance on moving closed balls then implies equation (11). The integration proof only uses joint C¹ regularity near the zero-parameter slice.
 
-[LeanSolid.Noether](../../LeanSolid/Noether.lean) exports `exists_transformedField_higherOrder_conservation`. It combines the finite transformation construction, moving-ball localization and the local commutation of parameter and spatial derivatives. For a smooth Lagrangian with finitely many ordered spatial derivative slots, the theorem groups the formal adjoints by field component to give the Euler–Lagrange expressions. The off-shell pairing with the fixed-coordinate field rate equals minus the divergence of the current, and that divergence vanishes where the Euler–Lagrange expressions vanish. This is the forward current identity for one smooth transformation family on Cartesian space under exact action invariance on moving closed balls. The full historical paper remains partial, including the converse and the general arbitrary-function symmetry development.
+[LeanSolid.Noether](../../LeanSolid/Noether.lean) exports `exists_transformedField_higherOrder_conservation`. It combines the finite transformation construction, moving-ball localization and the local commutation of parameter and spatial derivatives. For a smooth Lagrangian with finitely many ordered spatial derivative slots, the theorem groups the formal adjoints by field component to give the Euler–Lagrange expressions. The off-shell pairing with the fixed-coordinate field rate equals minus the divergence of the current, and that divergence vanishes where the Euler–Lagrange expressions vanish. This is the forward current identity for one smooth transformation family on Cartesian space under exact action invariance on moving closed balls.
 
-The parameter-direction theorem uses one finite-dimensional parameter family and one Euler–Lagrange expression for all directions. Its basis directions give the indexed divergence identities in equation (13). The field-rate independence theorem uses the explicit hypothesis that only the zero direction gives zero fixed-coordinate field variation everywhere. The combined theorem `higherOrder_conservation_with_independent_multipliers` proves both the basis-direction identities and linear independence of their field-variation multipliers. For additive group actions on field values at fixed coordinates, a directional rate vanishes exactly when the whole parameter line fixes the chosen field. Thus the absence of a nonzero line in the chosen field's stabilizer implies multiplier independence. The general Lie group action and the exclusions in Noether's footnote 13 remain open. The finite coordinate transformation determines the local field germ uniquely. Representatives with the same germs have identical moving actions for small parameters on each compact domain, and have the same base field and rate used to define the current.
+The parameter-direction theorem uses one finite-dimensional parameter family and one Euler–Lagrange expression for all directions. Its basis directions give the indexed divergence identities in equation (13). The field-rate independence theorem uses the explicit hypothesis that only the zero direction gives zero fixed-coordinate field variation everywhere. The combined theorem `higherOrder_conservation_with_independent_multipliers` proves both the basis-direction identities and linear independence of their field-variation multipliers. For additive group actions on field values at fixed coordinates, a directional rate vanishes exactly when the whole parameter line fixes the chosen field. Thus the absence of a nonzero line in the chosen field's stabilizer implies multiplier independence. The finite coordinate transformation determines the local field germ uniquely. Representatives with the same germs have identical moving actions for small parameters on each compact domain, and have the same base field and rate used to define the current.
 
 For additive actions on coordinate–field pairs with a globally differentiable field representation and surjective coordinate slices, the zero fixed-coordinate rate at the identity forces the whole parameter line to preserve the chosen field graph. Finite graph preservation also implies zero rate locally. Thus the absence of a nonzero graph-preserving parameter line gives independent multipliers for this moving-coordinate model. Under exact moving-action invariance, a zero field rate forces zero transport divergence, giving both vanishing terms of footnote 13. A general local Lie group action remains open. For the globally represented additive action, the field-rate map has kernel exactly the graph-preserving parameter directions. The quotient by this kernel is linearly equivalent to the multiplier space, with dimension equal to the parameter dimension minus the kernel dimension. A basis of this size lifts to actual parameter directions, each carrying a Noether current.
 
@@ -89,7 +113,7 @@ The same file follows the full chain for a two-field model with density $L=(q'-v
 
 [HigherOrder.lean](HigherOrder.lean) verifies the corresponding localization step for a finite sum of terms of arbitrary finite derivative order, with smooth coefficients on the ambient space. Lean proves repeated integration by parts by induction on the list of coordinate derivatives. The fundamental lemma then yields the pointwise sum of adjoint terms on $U$.
 
-The same file proves `higher_order_noether_of_action_invariance` for a smooth Lagrangian depending on finitely many field derivatives of arbitrary finite order. The independent coordinates are fixed, and the fields vary along the affine family $u+\varepsilon h_f$, where $h_f$ is a finite linear differential expression in a scalar test parameter $f$. The theorem assumes exact action invariance for small $\varepsilon$ on the compact support of each test parameter. It differentiates under the integral, computes the Euler–Lagrange contributions by integration by parts, and proves the pointwise Noether identity. Non-affine symmetry families, transformations of the independent coordinates, and the converse remain open in this higher-order model.
+The same file proves `higher_order_noether_of_action_invariance` for a smooth Lagrangian depending on finitely many field derivatives of arbitrary finite order. The independent coordinates are fixed, and the fields vary along the affine family $u+\varepsilon h_f$, where $h_f$ is a finite linear differential expression in a scalar test parameter $f$. The theorem assumes exact action invariance for small $\varepsilon$ on the compact support of each test parameter. It differentiates under the integral, computes the Euler–Lagrange contributions by integration by parts, and proves the pointwise Noether identity. The main library extends this prototype to moving coordinates and non-affine paths.
 
 From the repository root, check the standalone file with:
 
