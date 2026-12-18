@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources &amp; Integrations | LeanSolid</title>
+  <meta name="description" content="Original proofs, adaptations and verification links for LeanSolid’s work with Mathlib, Formalpedia, Lean Mechanics, PDEAtlas and OpenAI Math.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/SourcesIntegrations/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .hero .kicker a {color:inherit}
+    .hero h1 {max-width:none}
+    .jump,.revision {display:flex;gap:.6rem 1.5rem;flex-wrap:wrap;font-weight:600}
+    .jump {padding:1.5rem 0}
+    .pair {display:grid;grid-template-columns: 4fr 5fr;gap:2.5rem;align-items:start;overflow-wrap:anywhere}
+    .pair small {display:block;color:var(--accent);font-weight:650;margin-bottom:.5rem}
+    .pair h2 {font-size:clamp(1.7rem,3vw,2.3rem)}
+    .pair .card {font-size:.96rem}
+    .revision {justify-content:space-between;margin-bottom:1rem}
+    .row {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+    .headings {color:var(--muted);font-size:.87rem}
+    .pair ul {padding:0;margin:0 0 1rem;list-style:none}
+    .pair li a:last-child {position:relative}
+    .pair li a:last-child:before {content:"→";position:absolute;left:-1.28rem;color:var(--muted)}
+    @media(max-width:54rem){.pair {grid-template-columns:minmax(0,1fr);gap:.5rem}.hero h1 {font-size:clamp(2rem,8vw,3rem)}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/LeanSolid/" aria-current="location">LeanSolid</a><a href="/HarnessSolid/">HarnessSolid</a><a href="/LeanSolid/OpenProblems/">OpenProblems</a><a href="/contact/">Contact &amp; Collaboration</a><a href="https://github.com/AI4Solid">GitHub</a></nav></div></header>
+<main id="content">
+  <section class="hero"><div class="wrap">
+    <p class="kicker"><a href="../">LeanSolid</a> / Research</p>
+    <h1>Sources &amp; Integrations</h1>
+    <p>Trace a mechanics result from its original proof to the definitions and theorems that use it in LeanSolid.</p>
+  </div></section>
+  <div class="wrap">
+    <nav class="jump" aria-label="Sources"><a href="#mathlib">Mathlib</a> <a href="#formalpedia">Prove2Me / Formalpedia</a> <a href="#lean-mechanics">Lean Mechanics</a> <a href="#pdeatlas">PDEAtlas</a> <a href="#openai-372">OpenAI Math · #372</a></nav>
+    <p class="compact">Mathlib is the only direct package dependency. The examples below also cover adapted proofs, an optional PDEAtlas build and a separate research companion. Links point to specific revisions where available.</p>
+  </div>
+  <section id="mathlib" aria-labelledby="mathlib-title"><div class="wrap pair">
+    <div>
+      <small>Direct dependency</small>
+      <h2 id="mathlib-title">Mathlib</h2>
+      <h3>Counting independent field variations</h3>
+      <p>Different parameters can induce the same variation of a field. LeanSolid represents the field rate by a linear map T and identifies parameter directions with zero effect as its kernel. Mathlib identifies the quotient by that kernel with the range. Rank–nullity then gives the number of independent field rates.</p>
+      <p>For ρ parameters the count is ρ − dim ker T. Counting independent conservation laws requires further hypotheses.</p>
+    </div>
+    <div class="card">
+      <div class="revision"><a href="https://github.com/leanprover-community/mathlib4">leanprover-community/mathlib4</a> <a href="https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842"><code>fc4f59e5</code></a></div>
+      <div class="row headings"><strong>Original source</strong><strong>LeanSolid</strong></div>
+      <ul>
+        <li class="row"><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Isomorphisms.lean#L38">Quotient by the kernel</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Noether.lean#L519-L525">parameterFieldRateQuotientEquiv</a></li>
+        <li class="row"><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean#L173">Rank–nullity</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Noether.lean#L527-L536">finrank_parameterFieldRate_range</a></li>
+      </ul>
+      <p>See the <a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/lake-manifest.json">Mathlib version in the Lake manifest</a>.</p>
+    </div>
+  </div></section>
+  <section id="formalpedia" aria-labelledby="formalpedia-title"><div class="wrap pair">
+    <div>
+      <small>Adapted proof</small>
+      <h2 id="formalpedia-title">Prove2Me / Formalpedia</h2>
+      <h3>From invariant action to a pointwise identity</h3>
+      <p>For continuous G, if the integral of G over every closed ball vanishes, G vanishes everywhere. A positive value would give a positive lower bound on a small ball of positive measure. Applying the same argument to −G rules out negative values.</p>
+      <p>LeanSolid adapts the argument and Lean proof structure of @LG’s Apache-2.0 submission. The change of variables on moving domains and differentiation of the action use Mathlib separately. Invariance over a single fixed domain would not suffice.</p>
+    </div>
+    <div class="card">
+      <div class="revision"><a href="https://github.com/prove2me/formalpedia">prove2me/formalpedia</a> <a href="https://github.com/prove2me/formalpedia/tree/9486ba4ce0ddd840ee9b40d13080bb2d2ff1913e"><code>9486ba4c</code></a></div>
+      <div class="row headings"><strong>Original source</strong><strong>LeanSolid</strong></div>
+      <ul>
+        <li class="row"><a href="https://github.com/prove2me/formalpedia/blob/9486ba4ce0ddd840ee9b40d13080bb2d2ff1913e/envs/0df444a/Solutions/hex_3a/hex_b1/Sol_NoetherIVP_invariance_pointwise.lean">LG’s Lean proof</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Noether/ActionInvariance.lean#L86-L118">Closed-ball localization</a></li>
+        <li class="row"><a href="https://prove2.me/submissions/089f1ba8-ecee-4fb3-86bf-962657c65222">Prove2Me submission by @LG</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Noether/ActionInvariance.lean#L193-L223">Moving-action invariance</a></li>
+        <li class="row"><a href="https://arxiv.org/abs/physics/0503066">Noether’s 1918 paper in translation</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Noether/ActionInvariance.lean#L318">Local density identity</a></li>
+      </ul>
+      <p>The linked repository snapshot contains the submission identified in the <a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Noether/ActionInvariance.lean#L18-L23">source attribution</a>.</p>
+    </div>
+  </div></section>
+  <section id="lean-mechanics" aria-labelledby="lean-mechanics-title"><div class="wrap pair">
+    <div>
+      <small>Adapted source</small>
+      <h2 id="lean-mechanics-title">Lean Mechanics</h2>
+      <h3>Variational calculus and linear elasticity</h3>
+      <p>LeanSolid adapts selected Apache-2.0 developments from Raphos. For example, the compact-support integration-by-parts lemma transfers a derivative from a test function to its coefficient. The higher-order Noether example repeats that step for successive derivatives.</p>
+      <p>The finite-dimensional Noether development served as a comparison. The moving-domain argument uses the localization proof described above. The links below illustrate selected adaptations.</p>
+    </div>
+    <div class="card">
+      <div class="revision"><a href="https://github.com/raphos-com/lean-mechanics">raphos-com/lean-mechanics</a> <a href="https://github.com/raphos-com/lean-mechanics/tree/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2"><code>7e41dfe3</code></a></div>
+      <div class="row headings"><strong>Original source</strong><strong>LeanSolid</strong></div>
+      <ul>
+        <li class="row"><a href="https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ContinuumMechanics/Elastostatics/Variational.lean">Variational calculus</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Elastostatics/Sobolev/Variational.lean">Compact-support integration by parts</a></li>
+        <li class="row"><a href="https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ContinuumMechanics/Elastostatics/Korn.lean">Korn identities</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Elastostatics/Korn/Theorems.lean">Korn bounds for compactly supported fields</a></li>
+        <li class="row"><a href="https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ContinuumMechanics/Elastostatics/LameCylinder.lean">Lamé cylinder</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Elastostatics/Radial/Theorems.lean">Radial equilibrium and its differential equation</a></li>
+        <li class="row"><a href="https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ClassicalMechanics/Noether.lean">Finite-dimensional Noether theorem</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LandmarkResults/NoetherInvariantVariation/README.md#formalization-sources">Comparison and attribution notes</a></li>
+      </ul>
+      <p>Follow the adapted lemma into the <a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LandmarkResults/NoetherInvariantVariation/HigherOrder.lean#L44">higher-order variation proof</a>.</p>
+    </div>
+  </div></section>
+  <section id="pdeatlas" aria-labelledby="pdeatlas-title"><div class="wrap pair">
+    <div>
+      <small>Optional adapter</small>
+      <h2 id="pdeatlas-title">PDEAtlas</h2>
+      <h3>Boundary integrals and Betti reciprocity</h3>
+      <p>The PDEAtlas team supplies weak-derivative spaces, a trace operator and Gauss–Green results. LeanSolid maps each displacement component and its first derivatives into the upstream Sobolev graph. The adapter then transfers boundary values, normals and surface integrals back to the coordinates used in the elastic work identity.</p>
+      <p>The C¹ route uses upstream operators directly. The Lipschitz route adapts integration by parts for graph domains. For mixed boundary conditions the density argument requires a closed displacement portion and a quadratic bound on the volume near its interface.</p>
+    </div>
+    <div class="card">
+      <div class="revision"><a href="https://github.com/lean-dojo/PDEAtlas">lean-dojo/PDEAtlas</a> <a href="https://github.com/lean-dojo/PDEAtlas/tree/5667695a5658fd715b2b0066e961f33fe056b258"><code>5667695a</code></a></div>
+      <div class="row headings"><strong>Original source</strong><strong>LeanSolid</strong></div>
+      <ul>
+        <li class="row"><a href="https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/PDE/Spaces/Sobolev/GraphSpace/Topology/Completeness.lean">Weak derivative graph</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/Adapters/PDEAtlas/Graph.lean">Displacement component map</a></li>
+        <li class="row"><a href="https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/PDE/Spaces/Sobolev/Boundary/Trace/C1/Operator.lean">C¹ trace operator</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/Adapters/PDEAtlas/Trace.lean">Vector boundary trace</a></li>
+        <li class="row"><a href="https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/PDE/Spaces/Sobolev/Boundary/Flux/GaussGreen/Scalar.lean">Scalar Gauss–Green theorem</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/Adapters/PDEAtlas/Geometry.lean">Boundary geometry and flux</a></li>
+        <li class="row"><a href="https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/PDE/Analysis/Calculus/IntegrationByParts/Epigraph.lean">Integration by parts on an epigraph</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/Adapters/PDEAtlas/Lipschitz.lean">Lipschitz adaptation</a></li>
+      </ul>
+      <p>The <a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/Adapters/PDEAtlas/MixedBetti.lean">mixed reciprocity proof</a> uses the trace and density results to invoke <a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Elastostatics/StrongEquilibrium.lean">Betti reciprocity from Cauchy equilibrium</a>. <a href="https://github.com/lean-dojo/SymLean/tree/27d1ee4cf3ecfca6255ab19679a7850be10caa10">SymLean</a> supplies symbolic computation through PDEAtlas. See the <a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/docs/BoundaryIntegration.md">verification notes</a> and <a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/scripts/check_boundary_adapter.py">pinned build script</a>.</p>
+    </div>
+  </div></section>
+  <section id="openai-372" aria-labelledby="openai-372-title"><div class="wrap pair">
+    <div>
+      <small>Independent companion</small>
+      <h2 id="openai-372-title">OpenAI Math · #372</h2>
+      <h3>Transferring uniqueness for inverse elasticity</h3>
+      <p>OpenAI proved that the full static displacement-to-traction map determines both Lamé coefficients under the paper’s smoothness, domain and positivity assumptions. The companion identifies the boundary data and proves that the two formulations give the same response. It then applies OpenAI’s global_uniqueness theorem to the LeanSolid formulation.</p>
+      <p>The conclusion concerns identifiability. It provides no reconstruction algorithm. The companion fetches pinned sources and checks them separately from the main LeanSolid build.</p>
+    </div>
+    <div class="card">
+      <div class="revision"><a href="https://github.com/openai/math">openai/math</a> <a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6"><code>3344da59</code></a></div>
+      <div class="row headings"><strong>Original source</strong><strong>LeanSolid and companion</strong></div>
+      <ul>
+        <li class="row"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/372.md">Problem and assumptions</a><a href="https://github.com/AI4Solid/LeanSolid/blob/6d6c88b490550169a621f52cb4a4dc832986600d/LeanSolid/Elastostatics/BoundaryResponse.lean">LeanSolid boundary response</a></li>
+        <li class="row"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/MathematicalPhysics/Elasticity/Variational.lean">Variational formulation</a><a href="https://github.com/AI4Solid/LeanSolid-ResearchCompanions/blob/b5f6ba6e23dbbc858641db3dc2140b709d754665/OpenAI-372/LeanSolidBridge.lean">Equivalence of solution operators</a></li>
+        <li class="row"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/MathematicalPhysics/Elasticity/Uniqueness.lean">Original uniqueness proof</a><a href="https://github.com/AI4Solid/LeanSolid-ResearchCompanions/blob/b5f6ba6e23dbbc858641db3dc2140b709d754665/OpenAI-372/LeanSolidUniqueness.lean">Transport of the final theorem</a></li>
+      </ul>
+      <p>See the <a href="https://github.com/AI4Solid/LeanSolid-ResearchCompanions/blob/b5f6ba6e23dbbc858641db3dc2140b709d754665/OpenAI-372/README.md">companion verification guide</a> for source hashes, toolchains and reproduction instructions.</p>
+    </div>
+  </div></section>
+  <div class="wrap jump"><a href="#content">Back to top</a><a href="../RelatedProjects/">Related Projects</a><a href="../LandmarkResults/">Landmark Results</a></div>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid">Website source</a></div></footer>
+</body>
+</html>
