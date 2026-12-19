@@ -1,6 +1,9 @@
 """Render the Landmark Results page and homepage counts from the Markdown index."""
 
+import csv
+from datetime import date
 from html import escape
+from urllib.parse import quote
 from pathlib import Path, PurePosixPath
 import re
 
@@ -37,6 +40,52 @@ def read_landmarks():
     return entries
 
 
+def read_works():
+    """One row per work. Submission dates refer to the LeanSolid register."""
+    with (ROOT / "docs/AssistedWorks.csv").open(encoding="utf-8", newline="") as source:
+        works = list(csv.DictReader(source))
+    seen = set()
+    for work in works:
+        pdf = PurePosixPath(work["pdf"])
+        if (pdf in seen or pdf.suffix != ".pdf" or pdf.is_absolute() or ".." in pdf.parts
+                or not (ROOT / pdf).is_file() or not all(work.values())):
+            raise ValueError(f"Invalid or duplicate work: {pdf}")
+        if date.fromisoformat(work["updated"]) < date.fromisoformat(work["submitted"]):
+            raise ValueError(f"Update predates submission: {pdf}")
+        seen.add(pdf)
+    return sorted(works, key=lambda work: work["updated"], reverse=True)
+
+
+def research_metrics(entries, works):
+    coverage = [entry[3] for entry in entries]
+    return {
+        "landmarks": str(len(entries)),
+        "papers": f"{coverage.count('complete')} complete · {coverage.count('core-complete')} core complete · {coverage.count('partial')} partial",
+        "works": str(len(works)),
+    }
+
+
+def render_works(works):
+    rows = []
+    for work in works:
+        pdf = PurePosixPath(work["pdf"])
+        folder = REPOSITORY.replace("/blob/", "/tree/") + quote(str(pdf.parent))
+        url = REPOSITORY + quote(str(pdf))
+        item = {key: escape(value) for key, value in work.items()}
+        rows.append(
+            f'            <tr>\n'
+            f'              <th scope="row"><a href="{folder}">{item["title"]}</a>'
+            f'<small>{item["contribution"]}</small>'
+            f'<a href="{url}">Read PDF</a> · <a href="{folder}">GitHub folder</a></th>\n'
+            f'              <td>{item["field"]}</td><td>{item["format"]}</td>\n'
+            f'              <td><time datetime="{item["updated"]}">{item["updated"]}</time></td>\n'
+            f'              <td><time datetime="{item["submitted"]}">{item["submitted"]}</time></td>\n'
+            f'              <td>{item["submitter"]}</td>\n'
+            f'            </tr>'
+        )
+    return "\n".join(rows)
+
+
 def render_rows(entries):
     rows = []
     for title, path, reference, coverage, field, description in entries:
@@ -71,11 +120,10 @@ def main():
     counts["landmarks"] = str(len(entries))
     update_blocks(ROOT / "website/LandmarkResults/index.html",
                   {**counts, "landmark-rows": f"\n{render_rows(entries)}\n          "})
-    update_blocks(ROOT / "website/index.html", {
-        "landmarks": counts["landmarks"],
-        "papers": f'{counts["complete"]} complete · {counts["core-complete"]} core complete · '
-                  f'{counts["partial"]} partial',
-    })
+    works = read_works()
+    update_blocks(ROOT / "website/AssistedWorks/index.html",
+                  {"work-rows": f"\n{render_works(works)}\n          "})
+    update_blocks(ROOT / "website/index.html", research_metrics(entries, works))
 
 
 if __name__ == "__main__":

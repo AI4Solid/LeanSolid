@@ -2,3 +2,4 @@
 /scripts/__pycache__/
 /course/
 /LandmarkResults/GeometryOfGrasping/*.pdf
+!/LandmarkResults/GeometryOfGrasping/CommentOnTheGeometryOfGrasping.pdf

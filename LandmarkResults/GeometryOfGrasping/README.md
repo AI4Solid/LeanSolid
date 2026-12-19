@@ -4,6 +4,8 @@
 
 **Field:** Rigid-body mechanics
 
+[comment on the geometry of grasping](CommentOnTheGeometryOfGrasping.pdf) (PDF, 19 pages) introduces the original paper and contact model, then gives mathematical proofs of Theorems 1 and 3, including the coplanar case.
+
 [Case study with a Lean replay](SevenFingers.md) · Four coplanar ball contacts and a seven-finger grasp.
 
 **Brief description:** Proves the planar four-finger and spatial twelve-finger bounds without friction, seven fingers under the four-contact condition of Theorem 3 and independently for polyhedra, and the sharp worst-case three- and four-finger bounds with friction. Theorem 3 uses regular surface and edge charts and includes coplanar ball contacts. The Lean proof of Theorem 1 uses separation, a quadratic potential and a selection argument in place of the paper's case analysis of maximal inscribed disks.

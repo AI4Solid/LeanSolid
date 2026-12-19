@@ -30,8 +30,8 @@ For a proof starting with local stress balance and prescribed traction, see the 
 | :--- | :--- | :--- |
 | **Lean Declarations** | **<!-- metric:declarations -->5,298<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
 | **Verified Theorems** | **<!-- metric:verified -->3,699 / 3,699<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
-| **Landmark coverage** | **<!-- metric:papers -->6 complete · 1 core complete · 0 partial<!-- /metric:papers -->** | Coverage of the stated mathematical results in [Landmark Results](LandmarkResults/). Standalone [research companions](https://github.com/AI4Solid/LeanSolid-ResearchCompanions) have separate verification records. |
-| **Landmark Results** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical results registered with a Lean proof in the [Landmark Results index](LandmarkResults/). |
+| **[Classical Formalizations](LandmarkResults/)** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical works with results formalized in Lean. <!-- metric:papers -->6 complete · 1 core complete · 0 partial<!-- /metric:papers -->. [Audit scope](AUDIT.md). |
+| **[LeanSolid-Assisted Works](https://ai4solid.github.io/LeanSolid/AssistedWorks/)** | **<!-- metric:works -->1<!-- /metric:works -->** | Notes and papers presenting a distinct proof, example or result developed with LeanSolid. Each [registered work](docs/AssistedWorks.csv) counts once. |
 | **Lines of Lean** | **<!-- metric:lines -->71,213<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 

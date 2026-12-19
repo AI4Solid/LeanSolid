@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from generate_landmark_page import read_landmarks
+from generate_landmark_page import read_landmarks, read_works, research_metrics
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,12 +69,10 @@ def collect_metrics() -> dict[str, str]:
     library_files = [ROOT / "LeanSolid.lean", *(ROOT / "LeanSolid").rglob("*.lean")]
     lines = sum(count_lean_lines(file.read_text(encoding="utf-8-sig")) for file in library_files)
 
-    coverage = [entry[3] for entry in read_landmarks()]
     return {
         "declarations": f"{declarations:,}",
         "verified": f"{verified:,} / {total:,}",
-        "papers": f"{coverage.count('complete')} complete · {coverage.count('core-complete')} core complete · {coverage.count('partial')} partial",
-        "landmarks": f"{len(coverage):,}",
+        **research_metrics(read_landmarks(), read_works()),
         "lines": f"{lines:,}",
     }
 

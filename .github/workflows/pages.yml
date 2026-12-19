@@ -8,6 +8,7 @@ on:
       - 'LeanSolid.lean'
       - 'LeanSolid/**'
       - 'LandmarkResults/**'
+      - 'docs/AssistedWorks.csv'
       - 'scripts/generate_library_map.py'
       - 'scripts/generate_landmark_page.py'
       - '.github/workflows/pages.yml'
