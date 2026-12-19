@@ -1,16 +1,18 @@
 # The Geometry of Grasping
 
-<!-- metrics-paper: core-complete -->
+<!-- metrics-paper: complete -->
 
 **Field:** Rigid-body mechanics
 
-**Brief description:** Proves the planar four-finger and spatial twelve-finger bounds without friction and the sharp worst-case three- and four-finger bounds with friction. The Lean proof of Theorem 1 uses separation, a quadratic potential and a selection argument in place of the paper's case analysis of maximal inscribed disks.
+[Case study with a Lean replay](SevenFingers.md) · Four coplanar ball contacts and a seven-finger grasp.
+
+**Brief description:** Proves the planar four-finger and spatial twelve-finger bounds without friction, seven fingers under the four-contact condition of Theorem 3 and independently for polyhedra, and the sharp worst-case three- and four-finger bounds with friction. Theorem 3 uses regular surface and edge charts and includes coplanar ball contacts. The Lean proof of Theorem 1 uses separation, a quadratic potential and a selection argument in place of the paper's case analysis of maximal inscribed disks.
 
 Xanthippi Markenscoff, Luqun Ni, and Christos H. Papadimitriou, *The Geometry of Grasping*, The International Journal of Robotics Research 9(1), 61–74 (1990). [Publisher abstract and DOI](https://doi.org/10.1177/027836499000900102)
 
 A local copy supplied for this project was consulted. The PDF is kept outside the repository.
 
-## Core complete
+## Complete
 
 [GraspingCore](../../LeanSolid/RigidBody/GraspingCore.lean) proves Theorems 1, 2, 4 and 5 and Corollary 1. The frictionless minimum is exactly four in the plane for a non-disk. In space the frictionless bounds are seven necessary and twelve sufficient in the absence of an axis of continuous rotational symmetry. With positive friction, three in the plane and four in space suffice, including for symmetric bodies. These last two bounds are sharp in the worst case for small positive friction.
 
@@ -39,7 +41,92 @@ The planar frictionless proof uses a closed, oriented parametrization covering t
 * **Twelve without friction.** A separator generates a rigid motion preserving the body in forward time. Compactness excludes translation and axial drift. Periodicity supplies both directions of rotation. Conversely [tangency along boundary orbits](../../LeanSolid/RigidBody/GraspingContactRule.lean) obstructs closure for every legal contact, including at joints. A discrete symmetry alone does not obstruct closure.
 * **Positive friction.** The [local pieces](../../LeanSolid/RigidBody/GraspingPieces.lean) supply legal contacts at maximal-ball tangencies. [Positive rescaling](../../LeanSolid/RigidBody/GraspingSpatialPieces.lean) transfers closure to the actual combinations allowed at reentrant edges. The [triangle and tetrahedron](../../LeanSolid/RigidBody/GraspingSimplexBodies.lean) are compact bodies with connected frontiers and all incident face choices included. Their minimum counts are three for `0 < μ ≤ 1/√3` and four for `0 < μ ≤ 1/√8`, respectively.
 
-**Goal B remains open.** The conditional seven-finger sufficiency claim (Theorem 3), the gaps in Lemmas 7–8 and the polyhedral Corollary 2 require separate work. The seven-finger lower bound is already proved. The earlier special constructions below are retained as supplementary results.
+### Seven fingers in space
+
+The following results are available from [GraspingSevenResults](../../LeanSolid/RigidBody/GraspingSevenResults.lean).
+
+```lean
+import LeanSolid.RigidBody.GraspingSevenResults
+
+open LeanSolid.RigidBody.Grasping
+
+#check nonconcentric_positive
+#check IsolatedTouch.moment
+#check ContactTangent.moment
+#check polyhedron_seven
+#check isolated_sphere_seven
+#check mixed_sphere_seven
+#check analytic_surface_seven
+#check seven_without_four_flat
+#check seven_off_double
+#check RegularContacts.seven
+#check LocalSpans.fixed_cover
+#check LocalSpans.opposites_four
+#check LocalSpans.one_confined
+#check LocalSpans.both_confined
+#check LocalSpans.prescribed_twice
+#check jointMaximum_rank_bound
+#check SymmetricRay.projected_plane
+#check equal_ratio_of_opposite
+#check unique_first_pivot
+#check positive_after_pivot
+#check LocalSpans.diameter_dichotomy
+#check seven_of_isolated_diameter
+#check seven_of_four_weak
+#check atlas_rays_span
+#check seven_of_four_symmetric_rates
+#check seven_of_four_dense_rates
+#check concave_edge_ray
+#check seven_of_four_charts
+#check seven_of_two_diameters
+#check common_balance_diameter
+#check LocalSpans.triangle_four
+#check seven_of_isolated_triangle
+#check seven_of_balances_avoiding_diameters
+#check at_most_two_radial_germs
+#check seven_of_isolated_off_two_planes
+#check seven_of_incident_charts
+#check box_not_spanning
+#check box_seven
+```
+
+**Theorem 3 under symmetric normal rates.** [The combined theorem](../../LeanSolid/RigidBody/GraspingAtlasSpan.lean) starts with a compact body, a local contact atlas, no axis of rotational symmetry, and four distinct isolated touches of the same ball. It uses the paper's strict open-hemisphere test. Maximality of the ball is unnecessary for this result. The atlas supplies inner face inequalities at smooth points, convex edges, concave edges and finite corners. Rigid-motion invariance then gives positive spanning of all legal loads. The [balance reduction](../../LeanSolid/RigidBody/GraspingWeak.lean) separates full-dimensional support, a balanced triangle and an opposite pair. A pair can carry the whole balance because at least one of four distinct points on a sphere lies off any given diameter.
+
+**Theorem 3 with a dense family of regular contacts.** The [chart theorem](../../LeanSolid/RigidBody/GraspingSheet.lean) allows arbitrary additional legal loads in the closure of a regular family. Only the four prescribed ball rays must themselves belong to that family. Its members can come from twice continuously differentiable surface patches with differentiable normal fields or strictly positive mixtures of the two independent normals along a regular concave edge. On surfaces, differentiating normality and interchanging the two position derivatives gives symmetry. On an [edge](../../LeanSolid/RigidBody/GraspingEdgeSheet.lean), changing the representative point along the line of action leaves the wrench unchanged and recovers the missing velocity direction. [Density](../../LeanSolid/RigidBody/GraspingDense.lean) preserves local spans even at a point with no differentiable chart of its own.
+
+**Theorem 3 with geometric charts.** [seven_of_piecewise_smooth](../../LeanSolid/RigidBody/GraspingBoundaryCharts.lean) removes the requirement that all four ball contacts lie in the regular family. Here piecewise smooth means regular C² surface charts with differentiable normals, regular concave dihedrals with independent normals and the full closed interval of mixtures, and convex junctions with two distinct local supporting normals and incident face limits. These are explicit geometric hypotheses in addition to the pointwise atlas. The paper gives no general contact rule for higher singularities. No extension to arbitrary nonconvex vertices or singular seams is asserted.
+
+[Approximation and motion](../../LeanSolid/RigidBody/GraspingRegularLoads.lean) follow from these hypotheses. A convex junction cannot touch the interior ball. At a concave endpoint the finger can move along the edge. The [moment argument](../../LeanSolid/RigidBody/GraspingMomentPath.lean) recovers projected velocities without differentiating the contact selection. See the [case study](SevenFingers.md).
+
+**Corollary 2.** [Polyhedron seven-finger theorem](../../LeanSolid/RigidBody/GraspingPolySeven.lean) proves closure using only open faces. The [surface model](../../LeanSolid/RigidBody/GraspingPolySurface.lean) allows nonconvex solids. Outside finitely many edge lines each point of the frontier is locally a halfspace with one of finitely many unit normals. The compact nonempty body is the closure of its interior. Lines avoiding the edges give an inward tangent condition by passage to the limit. The resulting rigid motion argument gives positive spanning on the open faces alone.
+
+For a face normal n the available wrenches locally span a [three-dimensional subspace](../../LeanSolid/RigidBody/GraspingFacePencil.lean) consisting of forces parallel to n and moments perpendicular to n. Two distinct such spaces span five dimensions. The [selection proof](../../LeanSolid/RigidBody/GraspingPencil.lean) chooses a positive dependence of maximum rank after stabilizing independent subsets. If its span is proper, [lifting a dependence from the quotient](../../LeanSolid/RigidBody/GraspingLift.lean) gives a second dependence whose intersection with the first is spanned by shared fingers. The dimension restrictions rule out every proper maximum. This proof uses no insphere classification.
+
+**Theorem 3.** The [isolated-contact result](../../LeanSolid/RigidBody/GraspingSphereSeven.lean) applies to any positively spanning set of isolated radial force directions. The [mixed construction](../../LeanSolid/RigidBody/GraspingPick.lean) requires only three independent isolated directions if all sphere contacts together positively span. Four moving contacts generate the moments. Three stationary contacts carry the residual force. This also handles a triangular prism with a nonisolated fifth point. A separate [analytic theorem](../../LeanSolid/RigidBody/GraspingWalls.lean) dispenses with sphere hypotheses for a connected boundary with a single legal normal at each point and continuous wrenches analytic in local charts. In fact any exception with positive spanning must have all wrenches in a union of at most 4,096 proper linear subspaces. These are the proper spans of subsets of a fixed twelve-finger family.
+
+For positively spanning families satisfying the [local span conditions](../../LeanSolid/RigidBody/GraspingRankGap.lean), failure requires both a four-dimensional local span and a [cover by two hyperplanes](../../LeanSolid/RigidBody/GraspingDouble.lean). Each local span must contain the contact and have dimension at least three. Every subspace containing all nearby contacts must contain that span. Distinct local spans must together span at least five dimensions, and two distinct three-dimensional ones must span exactly five. The [regular contact theorem](../../LeanSolid/RigidBody/GraspingPatch.lean) proves these local conditions whenever each wrench has a contact representative admitting motion in every tangent direction with continuous normal. It uses the [smallest local span](../../LeanSolid/RigidBody/GraspingGerm.lean) and a [classification of three-dimensional spans](../../LeanSolid/RigidBody/GraspingKlein.lean) by parallel or concurrent normal lines. Thus a positively spanning family of these regular contacts admits seven fingers if no two linear hyperplanes cover it. For a compact nonempty body without a rotation axis, [incident face charts](../../LeanSolid/RigidBody/GraspingLimitFaces.lean) suffice to deduce positive spanning. The precise hypotheses require legal regular contact pairs with full tangent charts and continuous normals, and inner defining faces whose point-normal pairs are limits of those regular contacts up to positive normal scaling. Only a separating inequality passes to the limits. The seven selected contacts belong to the original regular family. The [fixed cover theorem](../../LeanSolid/RigidBody/GraspingAnchor.lean) requires the intersection to be spanned by contacts with that very four-space as their local span. For contact germs this family is relatively open. A [residual inequality](../../LeanSolid/RigidBody/GraspingResidual.lean) also confines all moving opposite pairs to a common four-space of this kind. Here a wrench must have its negative available and admit a two-sided differentiable path with derivative outside its own line. The [neighborhood result](../../LeanSolid/RigidBody/GraspingConfined.lean) shows that for each such nonzero pair at least one endpoint has its entire contact germ in a common four-space. Separately, [isolated contacts on a common ball](../../LeanSolid/RigidBody/GraspingRadialFlat.lean) whose nearby legal rays all lie in one four-space are confined to an antipodal pair. This restricts neighborhoods of rays, not individual radial vectors.
+
+**Two diameters.** Combining the two restrictions proves [seven fingers for two distinct diameters](../../LeanSolid/RigidBody/GraspingTwoDiameters.lean) with isolated endpoints. Assume the local contact models, a closed body and a regular, positively spanning set of legal contact rays. At least one endpoint per diameter must admit a differentiable wrench path with derivative outside its own line. A differentiable contact curve with differentiable normal and nonzero transverse velocity suffices. Failure would confine one endpoint from each diameter to the same four-space, forcing the diameters to coincide. This covers a coplanar configuration where the four radial forces cannot span space.
+
+**A common diameter.** The [balance theorem](../../LeanSolid/RigidBody/GraspingHalf.lean) treats arbitrary finite nonnegative balances of isolated contacts on the same ball under the regularity and spanning hypotheses above. Each balance must have at least one positive-weight contact admitting a transverse wrench motion. If seven contacts fail, a single diameter must contain a positive-weight contact of every such balance. Thus seven suffice if every candidate diameter can be avoided by some balance. One antipodal pair or a single balanced triangle need not meet this criterion.
+
+**Balanced triples.** Under the local span and positive spanning hypotheses, [a further restriction](../../LeanSolid/RigidBody/GraspingTriangle.lean) applies to nonzero loads x, y, z summing to zero with zero moments about a fixed center. If seven contacts fail, every such x admitting a two-sided differentiable load path with nonzero moment derivative belongs to a common four-space. The proof [exchanges a shared contact](../../LeanSolid/RigidBody/GraspingExchange.lean) and [subtracts its contribution](../../LeanSolid/RigidBody/GraspingFacet.lean) before differentiating the supporting inequalities. This places individual loads in the four-space. It does not confine all their neighborhoods or handle vanishing moment derivatives.
+
+**Both ends of a diameter.** The [two-sided confinement theorem](../../LeanSolid/RigidBody/GraspingBoth.lean) assumes a positively spanning set of loads in dimension six and the local dimension and motion conditions of `LocalSpans`. If seven contacts fail, there is a single four-dimensional subspace equal to the local span at **both** ends of every nonzero opposite pair admitting transverse differentiable motion at each end. The proof perturbs four shared loads while preserving the two supporting hyperplanes. If the other end could leave either hyperplane locally, two independent [test directions](../../LeanSolid/RigidBody/GraspingEdgeLimit.lean) would force the [same load to be replaced](../../LeanSolid/RigidBody/GraspingPivot.lean) throughout a neighborhood. The resulting coordinate bounds rule out transverse velocity. This step alone allows both ends to move inside the same four-space.
+
+**Two successive replacements.** Given a stable balanced circuit with four shared loads whose local spans equal the common four-space, the [exchange lemma](../../LeanSolid/RigidBody/GraspingReanchor.lean) preserves four such loads and the original five-dimensional span. The [closedness argument](../../LeanSolid/RigidBody/GraspingReplay.lean) allows two prescribed loads with the same local span, even when adding them destroys stability. The first test functional must be positive on the original four loads and the first entering load. The second replacement test applies whenever a functional is positive on the updated four and the second entering load. Separately, the [velocity bound](../../LeanSolid/RigidBody/GraspingTie.lean) shows that two complementary systems of distinct weights admitting a common maximizing index constrain the normalized velocities to at most one dimension.
+
+**A forced equality of ratios.** For a contact with symmetric normal rate, a [projection killing only its radial direction within the local span](../../LeanSolid/RigidBody/GraspingVelocity.lean) produces a two-dimensional plane of velocities. Symmetry suffices for linearity after projection even when the chosen normal rates have arbitrary radial components. In a frame containing the opposite load, normalize the other coordinates by the sums of the corresponding coordinates of two test loads. If these sums are positive and the second replacement tests hold locally, the [ratio theorem](../../LeanSolid/RigidBody/GraspingRatio.lean) forces two of the remaining ratios to agree. In the initial frame, distinct ratios imply uniqueness of the first replacement and strict positivity of the updated coordinate sums. The next step handles the case in which this equality cannot be avoided.
+
+**One diameter and one off-axis contact.** [Seven fingers from a single diameter](../../LeanSolid/RigidBody/GraspingCollapse.lean) assumes a closed body with local contact models, positive spanning of all contact rays and symmetric normal rates for those rays. One isolated endpoint, an admissible opposite load and another isolated contact off the diameter suffice. In particular, no positive coefficient is required for the off-axis contact.
+
+The [coordinate change](../../LeanSolid/RigidBody/GraspingOblique.lean) and [two replacements](../../LeanSolid/RigidBody/GraspingTransfer.lean) exclude any frame that stays in general position modulo the test plane. The [frame selection argument](../../LeanSolid/RigidBody/GraspingChoose.lean) constructs one whenever the diameter load lies outside that plane. Hence every independent pair of test loads spans a plane containing the diameter load. This forces a dichotomy for any other load. It either lies in the four-dimensional local span at the diameter or has a three-dimensional local span containing the diameter load. At another isolated ball contact, [rotational invariance](../../LeanSolid/RigidBody/GraspingSpin.lean) rules out both possibilities unless the radii are collinear.
+
+**Isolated triangle.** The [triangle theorem](../../LeanSolid/RigidBody/GraspingTriad.lean) proves seven legal contacts for three noncollinear isolated radii in strictly positive balance. It assumes a closed body with the local contact models, positive spanning of all legal rays and a representative for each ray admitting differentiable tangential motions with symmetric normal rate. Measuring moments [at the initial contact point](../../LeanSolid/RigidBody/GraspingTransverse.lean) removes the need for a nonzero moment derivative about the ball center. Failure forces all three rays into one four-space and confines a neighborhood of at least one ray there. [Infinitesimal rotation invariance](../../LeanSolid/RigidBody/GraspingSpin.lean) then forces the three radii to be parallel. The diameter argument above handles the remaining two-point balance under the same rate assumptions.
+
+**Two planes.** If two proper linear subspaces cover all legal rays, [the isolated directions lie in two planes](../../LeanSolid/RigidBody/GraspingRadialCover.lean) through the ball center. This gives seven legal contacts when the directions escape every such pair and a positively spanning regular family of legal rays is dense in all legal rays. Four directions alone always fit in two planes by pairing them. The four-contact argument below handles the double-hyperplane case under the symmetric-rate assumption.
+
+**Gap in the case split on p. 70.** The preceding page defines M using a strict inequality. Empty intersection excludes a common open hemisphere. It permits the origin on the boundary of the convex hull. The [long box](../../LeanSolid/RigidBody/GraspingBox.lean) has half-widths 1, 1 and 2. Its central unit ball is maximal, and its only contacts are the four isolated points ±e₁ and ±e₂. Their open halfspaces have empty intersection, yet their radial forces miss the third coordinate. The box has no continuous axis of symmetry and admits seven fingers. This refutes the exhaustiveness of the stated insphere cases for the chosen ball. It does not refute the seven-finger conclusion. The chart proof above includes this weak balance case.
 
 ## Mechanical model
 
@@ -89,10 +176,10 @@ The scope includes the paper's lemmas, theorems and corollaries. Illustrations a
 | Lemma 1 (p. 63) | The positive-spanning lower bound is verified in any positive finite dimension. |
 | Lemmas 2–3 (p. 64) | The general positive-preload criterion and the maximal-circle contact-balance argument are verified. The closed-half-plane characterization of positive spanning is verified for arbitrary planar families, and for closure of a finite family of pure forces. |
 | Theorem 1 (pp. 64–67) | Verified by separation and selection of four distinct admissible fingers on regular arcs of any non-disk with the stated outline. |
-| Lemma 4 (p. 68) | The planar-section reduction is bypassed and has no separate proof here. |
+| Lemma 4 (p. 68) | [Verified for families of nonconcentric closed boundary components](../../LeanSolid/RigidBody/GraspingSections.lean). A common separator determines a common center. |
 | Theorem 2, Lemma 5 and Corollary 1 (pp. 68–69) | Verified. Positive spanning and existence of a closing family of at most twelve are each equivalent to absence of continuous axial symmetry. |
-| Theorem 3 and Corollary 2 (p. 70) | The seven-contact lower bound and the corrected nondegenerate tetrahedral case are verified in the local chart model. The general geometric selection of starting contacts, degenerate sphere contacts, the other cases of the proof sketch, and the polyhedral seven-contact corollary remain open. |
-| Lemmas 6–8 (pp. 69–70) | The maximal-sphere contact-balance argument is verified. The first-order calculation and a corrected range condition for Lemma 7 are verified. Lemma 8's curve-contact realization remains open. |
+| Theorem 3 and Corollary 2 (p. 70) | Verified for the geometric charts described above. Corollary 2 is proved independently on open faces. |
+| Lemmas 6–8 (pp. 69–70) | Maximal-sphere balance and transverse moment perturbations are verified. At curve contacts the entire local contact locus must have the stated tangent. |
 | Lemma 9 and Theorems 4–5 (pp. 71–73) | Verified, including both sharp small-friction examples. |
 
 The strictly convex normal-angle chart theorem combines the varying-width and constant-width proofs. Strict convexity implies strict inequalities between a supporting point and any distinct point: a second point on the same supporting line would place their midpoint in the interior, contradicting the supporting inequality. This supplies the unique-position condition for the varying-width branch. The differentiable support-map version derives the tangential velocity from the supporting inequality along the curve. It uses the explicit angle normal and derives periodicity of the contact positions from uniqueness. A supporting-point map is now constructed for any nonempty compact strictly convex body and any continuous nonzero normal family. Its graph is the closed intersection of the supporting inequalities, and its range lies in the compact body, so it is continuous. The angle-normal specialization yields existence and continuity directly. The four-finger theorem still assumes differentiability and a noncircular trace. The support-value increment estimate bounds its remainder by the product of the normal and point displacements. This proves the support-value derivative with only a continuous support map: the derivative is the inner product of the angular derivative of the normal and the current supporting point. Applying it to both opposite normals supplies the width derivative and removes differentiability of the support points from the varying-width four-finger theorem.
@@ -101,7 +188,7 @@ The continuous constant-width chart theorem uses the derivative of the centered 
 
 With three fixed basis wrenches, a fourth closes precisely when all three of its basis coordinates are strictly negative. If two incident face wrenches already have negative coordinates in the same two slots, closure of a convex combination ensures that one endpoint works. Without this sign condition, even two forces applied at the same point can give a closing midpoint while neither endpoint closes with the three fixed wrenches. This is a counterexample to unrestricted single-finger replacement, rather than to the geometric four-finger theorem.
 
-Two transfer results give bounds for a specified set of admissible contacts. If each selected wrench can be approximated by admissible wrenches, openness of form closure preserves the four-finger bound even when all four contacts move. When each unit supporting normal instead splits as a nonnegative combination of two admissible normals at the same point, linearity of the wrench in the normal transfers positive spanning to the admissible set. Lemma 5 then gives six admissible fingers for a compact strictly convex nondisk. The six-finger result assumes the normal decomposition and leaves the four-finger bound at convex corners open.
+Two transfer results give bounds for a specified set of admissible contacts. If each selected wrench can be approximated by admissible wrenches, openness of form closure preserves the four-finger bound even when all four contacts move. When each unit supporting normal instead splits as a nonnegative combination of two admissible normals at the same point, linearity of the wrench in the normal transfers positive spanning to the admissible set. Lemma 5 then gives six admissible fingers for a compact strictly convex nondisk. The six-finger result assumes the normal decomposition and is superseded for oriented outlines by the four-finger proof above.
 
 In a closing four-finger family, a positive zero-wrench preload eliminates a chosen coefficient from every signed representation. The other three wrenches therefore form a basis. In particular, the two exact radial wrenches from an antipodal maximal-disk pair cannot both appear in a closing four-finger family. At least one of those two contacts must be changed in that branch.
 
@@ -201,7 +288,9 @@ An incident affine face supplies a limiting normal of the union if the seam is a
 
 ### A nondegeneracy issue in the proof of Lemma 7
 
-The paper's linearization argument infers nonsingularity of the moment derivative from isolated sphere contact. Isolated contact by itself does not give this second-order condition. Near the north pole of the unit sphere, consider an upper boundary graph obtained by adding `(x² + y²)²` to the upper sphere graph. The sphere and graph meet only at the pole in that neighborhood, but their first and second derivatives at the pole agree. The derivative of the moment about the sphere center therefore still vanishes there, just as for the sphere itself. This example blocks the stated first-order argument. It leaves open whether a higher-order perturbation establishes the desired contact construction under the paper's hypotheses.
+The inference from isolated contact to an invertible moment derivative fails even for a smooth ellipsoid patch. For a unit vector b, use the [cut ellipsoid](../../LeanSolid/RigidBody/GraspingDegenerate.lean) defined by ⟨b,x⟩ ≥ −1 and 2 − 2‖x‖² + (⟨b,x⟩ − 1)² ≥ 0. The unit ball is maximal, b is an isolated contact and the derivative of the unit-normal moment vanishes there. This disproves the linearization step.
+
+The [center perturbation](../../LeanSolid/RigidBody/GraspingTilt.lean) instead minimizes distance to a displaced center on a compact portion of the closed exterior. All minimizing choices tend to the isolated contact. The [moment identity](../../LeanSolid/RigidBody/GraspingMomentTilt.lean) is exact at each chosen point. At a [curve contact](../../LeanSolid/RigidBody/GraspingCurveTilt.lean) a radial correction keeps the minimizer inside the cap while changing the normalized moment by arbitrarily little. The perturbation results use representatives of positive force rays. The [seven-contact realization](../../LeanSolid/RigidBody/GraspingSevenTilt.lean) absorbs each positive scale into its contact strength and returns legal normals.
 
 The Lean version of the local perturbation starts with an explicit derivative of the moment map. Any desired direction in the range of that derivative is realized by the first derivative of a contact curve along a chart line. The seven-contact theorem then uses three pairs whose limiting forces agree within each pair and whose first-order moments are opposite, plus one contact with zero first-order moment. Four limiting force directions must positively span force space. The three moment directions must linearly span moment space. For a nonzero perturbation parameter, multiplying every moment by its reciprocal gives a continuous family at the limiting configuration. Form closure is open because the unit sphere of separating functionals is compact. These results verify the first-order argument once the geometric hypotheses have been established.
 

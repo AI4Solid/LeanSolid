@@ -53,10 +53,10 @@ private theorem potential_critical {a b c : ℝ} {x : E₂}
 
 /-- A nonconstant separating potential can be constant on the entire
 frontier of a compact body with interior only for a disk. -/
-theorem disk_of_constant_potential (hc : IsCompact K) (hi : (interior K).Nonempty)
+theorem disk_and_center_of_constant_potential (hc : IsCompact K) (hi : (interior K).Nonempty)
     {a b c k : ℝ} (hn : ¬ (a = 0 ∧ b = 0 ∧ c = 0))
     (h : ∀ x ∈ frontier K, graspPotential a b c (e₂ x) = k) :
-    ∃ o r, 0 < r ∧ K = closedBall o r := by
+    ∃ o r, 0 < r ∧ c ≠ 0 ∧ b + c * e₂ o 0 = 0 ∧ -a + c * e₂ o 1 = 0 ∧ K = closedBall o r := by
   let F := fun y => graspPotential a b c (e₂ y)
   have hxy (i : Fin 2) : Continuous (fun y => e₂ y i) :=
     (continuous_apply i).comp (e₂).continuous
@@ -103,7 +103,7 @@ theorem disk_of_constant_potential (hc : IsCompact K) (hi : (interior K).Nonempt
     have hh' := heq x
     rw [hh,heq p] at hh'
     exact le_of_sq_le_sq (mul_left_cancel₀ (div_ne_zero hne two_ne_zero) hh'.symm).le hr.le
-  refine ⟨o,dist o p,hr,Subset.antisymm ?_ ?_⟩
+  refine ⟨o,dist o p,hr,hne,hb,ha,Subset.antisymm ?_ ?_⟩
   · intro x hx
     rw [mem_closedBall,dist_comm]
     have hl' := hext l hl (Or.inl hmin)
@@ -127,5 +127,12 @@ theorem disk_of_constant_potential (hc : IsCompact K) (hi : (interior K).Nonempt
     have hh' := heq x
     rw [hh,heq p] at hh'
     exact le_of_sq_le_sq (mul_left_cancel₀ (div_ne_zero hne two_ne_zero) hh').le dist_nonneg
+
+theorem disk_of_constant_potential (hc : IsCompact K) (hi : (interior K).Nonempty)
+    {a b c k : ℝ} (hn : ¬ (a = 0 ∧ b = 0 ∧ c = 0))
+    (h : ∀ x ∈ frontier K, graspPotential a b c (e₂ x) = k) :
+    ∃ o r, 0 < r ∧ K = closedBall o r := by
+  obtain ⟨o,r,hr,_,_,_,he⟩ := disk_and_center_of_constant_potential hc hi hn h
+  exact ⟨o,r,hr,he⟩
 
 end LeanSolid.RigidBody.Grasping

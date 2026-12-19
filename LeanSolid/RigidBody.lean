@@ -21,6 +21,7 @@ public import LeanSolid.RigidBody.GraspingRotation
 public import LeanSolid.RigidBody.GraspingSelection
 public import LeanSolid.RigidBody.GraspingSeparation
 public import LeanSolid.RigidBody.GraspingSeven
+public import LeanSolid.RigidBody.GraspingSevenResults
 public import LeanSolid.RigidBody.GraspingTangentCone
 public import LeanSolid.RigidBody.Rotation
 public import LeanSolid.RigidBody.RotatingFrame

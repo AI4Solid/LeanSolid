@@ -334,13 +334,13 @@ theorem exists_four_contact_coulombClosure_of_inner_faces_not_axisymmetric {ι :
   exact ⟨contact, rfl, rfl, spatialCoulombClosure_of_antipodal_pair_and_opposite_axial_moments
     origin _ _ r hr hn hOpp hp hq hpos hneg hμ⟩
 
-/-- Forward invariance for a rigid velocity satisfying all inward contact
-signs, using only the local inner-face conditions at the frontier. -/
-theorem rigidTrajectory_mem_of_inner_contact_sign {ι : Type*}
+/-- Rigid trajectory invariance with a geometric tangent condition. -/
+theorem rigidTrajectory_mem_of_tangency
     (body : Set (EuclideanSpace ℝ (Fin 3))) (hclosed : IsClosed body)
-    (point inward : ι → Vector 3) (origin linear angular : Vector 3)
-    (hfaces : HasInnerContactFaces body point inward)
-    (hsign : ∀ i, 0 ≤ inward i ⬝ᵥ rigidVelocity origin linear angular (point i))
+    (origin linear angular : Vector 3)
+    (ht : let e := EuclideanSpace.equiv (Fin 3) ℝ
+          ∀ p ∈ frontier body, e.symm (rigidVelocity origin linear angular (e p)) ∈
+            tangentConeAt ℝ≥0 body p)
     (path : ℝ → Vector 3) (hpath : IsRigidVelocityTrajectory origin linear angular path)
     (hzero : (EuclideanSpace.equiv (Fin 3) ℝ).symm (path 0) ∈ body) :
     ∀ t ≥ 0, (EuclideanSpace.equiv (Fin 3) ℝ).symm (path t) ∈ body := by
@@ -370,8 +370,22 @@ theorem rigidTrajectory_mem_of_inner_contact_sign {ι : Type*}
     rw [e.apply_symm_apply]
     exact hd
   exact trajectory_mem_of_frontier_posTangentConeAt body hclosed field ‖A‖₊ hLip
-    (frontier_posTangentConeAt_of_inner_contact_sign body point inward _ hfaces hsign)
+    ht
     (fun s => e.symm (path s)) hderiv hzero
+
+/-- Forward invariance for a rigid velocity satisfying all inward contact
+signs, using only the local inner-face conditions at the frontier. -/
+theorem rigidTrajectory_mem_of_inner_contact_sign {ι : Type*}
+    (body : Set (EuclideanSpace ℝ (Fin 3))) (hclosed : IsClosed body)
+    (point inward : ι → Vector 3) (origin linear angular : Vector 3)
+    (hfaces : HasInnerContactFaces body point inward)
+    (hsign : ∀ i, 0 ≤ inward i ⬝ᵥ rigidVelocity origin linear angular (point i))
+    (path : ℝ → Vector 3) (hpath : IsRigidVelocityTrajectory origin linear angular path)
+    (hzero : (EuclideanSpace.equiv (Fin 3) ℝ).symm (path 0) ∈ body) :
+    ∀ t ≥ 0, (EuclideanSpace.equiv (Fin 3) ℝ).symm (path t) ∈ body := by
+  exact rigidTrajectory_mem_of_tangency body hclosed origin linear angular
+    (frontier_posTangentConeAt_of_inner_contact_sign body point inward _ hfaces hsign)
+    path hpath hzero
 
 /-- Failure of frictionless positive spanning forces rotational symmetry
 for a compact nonempty body with local inner contact faces. -/

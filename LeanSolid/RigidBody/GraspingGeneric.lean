@@ -25,11 +25,12 @@ def StableSpans (S : Set W) (w : ι → W) : Prop :=
     w i ∈ Submodule.span ℝ (w '' s) →
     ∀ᶠ v in 𝓝 (w i), v ∈ S → v ∈ Submodule.span ℝ (w '' s)
 
-theorem exists_stable_grasp {S : Set W} {v : ι → W} (hv : ∀ i, v i ∈ S)
-    (hc : IsFormClosure v) :
-    ∃ w : ι → W, (∀ i, w i ∈ S) ∧ IsFormClosure w ∧ StableSpans S w := by
+omit [FiniteDimensional ℝ W] in
+theorem exists_stable_in_open {S : Set W} {v : ι → W} (hv : ∀ i, v i ∈ S)
+    {O : Set (ι → W)} (ho : IsOpen O) (hc : v ∈ O) :
+    ∃ w : ι → W, (∀ i, w i ∈ S) ∧ w ∈ O ∧ StableSpans S w := by
   classical
-  let good := {u : ι → W | (∀ i, u i ∈ S) ∧ IsFormClosure u}
+  let good := {u : ι → W | (∀ i, u i ∈ S) ∧ u ∈ O}
   let bases := fun u : ι → W => {s : Set ι | LinearIndepOn ℝ u s}
   have hfin : (bases '' good).Finite := Set.toFinite _
   obtain ⟨w,⟨hw,hclose⟩,hmax⟩ := hfin.exists_maximalFor' bases good ⟨v,hv,hc⟩
@@ -53,7 +54,7 @@ theorem exists_stable_grasp {S : Set W} {v : ι → W} (hv : ∀ i, v i ∈ S)
     · subst j; simp [U]; exact continuous_id
     · simp [U,Function.update_of_ne hj]; exact continuous_const
   have ht : Tendsto U (𝓝 (w i)) (𝓝 w) := by simpa [U] using hu.tendsto (w i)
-  filter_upwards [ht.eventually he,ht.eventually (isOpen_setOf_formClosure.mem_nhds hclose)]
+  filter_upwards [ht.eventually he,ht.eventually (ho.mem_nhds hclose)]
     with x hx hg
   intro ha
   have hgood : U x ∈ good := by
@@ -70,6 +71,11 @@ theorem exists_stable_grasp {S : Set W} {v : ι → W} (hv : ∀ i, v i ∈ S)
     rw [eq]
     simpa [U] using hn
   exact ((linearIndepOn_insert hi).mp (hmax hgood hx hli)).2 hm
+
+theorem exists_stable_grasp {S : Set W} {v : ι → W} (hv : ∀ i, v i ∈ S)
+    (hc : IsFormClosure v) :
+    ∃ w : ι → W, (∀ i, w i ∈ S) ∧ IsFormClosure w ∧ StableSpans S w := by
+  exact exists_stable_in_open hv isOpen_setOf_formClosure hc
 
 open Module Submodule
 
@@ -118,5 +124,6 @@ theorem MovingRays.unique_plane {S : Set W} (h : MovingRays S) {x : W} (hx : x �
     h.rank hx ((he.and hf).mono fun _ ha hy => ⟨ha.1 hy,ha.2 hy⟩)
   exact (Submodule.eq_of_le_of_finrank_le inf_le_left (hp.trans hr)).symm.trans
     (Submodule.eq_of_le_of_finrank_le inf_le_right (hq.trans hr))
+
 
 end LeanSolid.RigidBody.Grasping
