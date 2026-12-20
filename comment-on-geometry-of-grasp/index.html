@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment on Geometry of Grasp | LeanSolid Blog</title>
+  <meta name="description" content="Siyuan Song reflects on the supplementary proofs developed during the audit of Geometry of Grasp and outlines plans for LeanSolid v1.1.0 and v1.2.0.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/Blog/comment-on-geometry-of-grasp/">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/LeanSolid/">LeanSolid</a><a href="/HarnessSolid/">HarnessSolid</a><a href="/LeanSolid/OpenProblems/">OpenProblems</a><a href="/LeanSolid/Blog/" aria-current="page">Blog</a><a href="/contact/">Contact &amp; Collaboration</a><a href="https://github.com/AI4Solid">GitHub</a></nav></div></header>
+<main id="content">
+  <article class="wrap essay">
+    <a class="back" href="../">← LeanSolid Blog</a>
+    <h1>Comment on Geometry of Grasp</h1>
+    <p class="byline"><span>Siyuan Song</span> · <time datetime="2026-12-19">December 19, 2026</time></p>
+    <div class="prose">
+      <h2>1. The Development of LeanSolid</h2>
+      <p>LeanSolid is an experimental project that explores the representation, auditing, and generation of solid mechanics knowledge within the Lean framework. Since its inception, the project has developed along several major directions:</p>
+      <ol><li>The construction of foundational theoretical modules, including linear elasticity, continuum mechanics, and analytical mechanics.</li>
+<li>The formalization of classical mechanical theorems and theoretical frameworks, including the J-integral, reciprocal theorems, and Hamiltonian mechanics.</li>
+<li>The formal reconstruction of classical literature in mechanics and its theoretical derivations, including Noether's theorem and Eshelby's inclusion problem.</li>
+<li>The exploration of unresolved problems in mechanics, such as the Eshelby conjecture and the Ericksen conjecture.</li>
+<li>The development and maintenance of a collaborative environment, including the organization of declarations and proofs, package structures, and mechanisms for knowledge integration.</li>
+<li>The public dissemination of knowledge and tools through package development, software releases, and the publication of commentary and perspective articles.</li>
+</ol>
+      <p>Throughout this open development process, both LeanSolid and I, as its initiator, are undergoing a process of long-term evolution. The project's technical architecture, development objectives, and maintenance philosophy will continue to evolve as practical experience accumulates.</p>
+      <p>On December 18, I received several media interview invitations, which provided an opportunity to engage in discussions concerning some of the practical challenges currently facing the Lean community. Some of these challenges have already emerged during the development of LeanSolid, while others may arise as LeanSolid begins to integrate external AI harnesses and knowledge frameworks. These discussions will inform the future architectural design and community maintenance of the project.</p>
+      <h2>2. A Milestone Worth Recording</h2>
+      <p>The current official release of LeanSolid is v1.0.0, published on December 13. In fact, the foundational version of the project was largely completed shortly after Thanksgiving. The release of v1.0.0 was primarily motivated by the need to establish a publicly accessible version and create a traceable and citable academic record through platforms such as Zenodo.</p>
+      <p>This version established the basic framework of a usable formalized mechanics knowledge base, incorporating foundational theoretical modules, classical theorems, and the formalization of several existing publications in mechanics.</p>
+      <p>During the week from December 13 to December 19, we continued to conduct more detailed formal audits of these publications.</p>
+      <p>December 19 marks a milestone worth recording. During the audit of <em>Geometry of Grasp</em>, we identified several gaps in the theoretical derivations presented in the original paper. By combining the existing knowledge framework of LeanSolid with Codex-assisted theorem proving, we developed supplementary proofs to address these gaps.</p>
+      <p>Although these supplementary proofs have yet to undergo rigorous and comprehensive human review, the process itself is meaningful. LeanSolid is no longer being used solely to represent, reconstruct, and audit existing mechanics knowledge. It has also begun to explore the generation of theoretical results that were not explicitly established in the original literature through the auditing process itself.</p>
+      <p>Regardless of the eventual academic significance of these supplementary results, this practical transition from knowledge representation and auditing to knowledge generation can be regarded as a milestone in the development of LeanSolid.</p>
+      <h2>3. Plans for Upcoming Releases</h2>
+      <p>Following December 19, the next stage of LeanSolid's development will primarily focus on two upcoming releases: v1.1.0 and v1.2.0.</p>
+      <h3>v1.1.0: Knowledge Architecture and Declaration Auditing</h3>
+      <p>This release will focus on restructuring the overall knowledge architecture of LeanSolid, establishing a clearer separation between foundational theories (Core), classical theorems, newly generated proofs, and the formal reconstruction of existing publications.</p>
+      <p>The proposed architecture originates from my own experience and reflections during the development of LeanSolid. It will also draw upon and partially align with the organizational approaches of existing formalized physics libraries, such as PhysLean, and will be progressively refined throughout the development process.</p>
+      <p>The objective is to establish a cleaner and more maintainable development environment that facilitates compatibility with external packages and the integration of knowledge across different formalization frameworks.</p>
+      <p>In addition, v1.1.0 is expected to introduce the first implementation of a <strong>Declaration Passport</strong> mechanism. This mechanism is intended to establish traceable auditing records for physical declarations, documenting their physical meanings, underlying assumptions, definitional foundations, and review histories. Its purpose is to support the accuracy and consistency of physical definitions within the formal framework.</p>
+      <h3>v1.2.0: Infrastructure and Community Collaboration</h3>
+      <p>Building upon these developments, v1.2.0 is expected to further improve the infrastructure for downloading and using the knowledge base, introduce mechanisms for incorporating new research problems, and establish more specific guidelines for community contributions.</p>
+      <p>Through the development of this infrastructure, we hope to gradually lower the barriers to participation in LeanSolid, enabling researchers from different backgrounds to contribute, examine, and reuse mechanics knowledge within a transparent and auditable environment.</p>
+      <h2>4. Looking Ahead</h2>
+      <p>Of course, these are only plans at the present stage. As the project progresses, many of these ideas may be revised, replaced, or even abandoned. Such flexibility is, after all, part of the nature of an experimental project.</p>
+      <p>I hope the next stage of development goes smoothly.</p>
+      <p>I also hope—and for now, it is simply a hope—that more collaborators will join this exploration, and that the project may eventually receive interest and support from startups, open-source communities, and major technology companies.</p>
+      <p>Finally, Merry Christmas, everyone!</p>
+    </div>
+    <aside aria-labelledby="cite">
+      <h2 id="cite">Cite LeanSolid</h2>
+      <p>To cite the LeanSolid software project across all versions, use its permanent DOI.</p>
+      <p>Siyuan Song. <cite>LeanSolid</cite> [Computer software]. Zenodo.<br>
+      <a href="https://doi.org/10.5281/zenodo.25169110">https://doi.org/10.5281/zenodo.25169110</a></p>
+      <a href="../../#cite-leansolid">Version-specific citation and BibTeX</a>
+    </aside>
+    <a class="back" href="../">← All articles</a>
+  </article>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid/tree/website-blog">Blog source</a></div></footer>
+</body>
+</html>
