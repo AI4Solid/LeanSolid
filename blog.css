@@ -13,3 +13,6 @@
 @media(max-width:44rem){.entry{grid-template-columns:1fr;gap:.6rem}}
 @media print {body>header,body>footer,.back,.skip{display:none}.essay aside{break-inside:avoid}}
 .entry div {min-width:0;overflow-wrap:anywhere}
+.essay h1,.prose h3{overflow-wrap:anywhere}
+.prose h2,.prose h3{margin-top:1.5em}
+.prose li{margin-bottom:.5em}

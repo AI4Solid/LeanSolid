@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Development Log — LeanSolid / LeanSolidLab / LeanSolidAudit | LeanSolid Blog</title>
+  <meta name="description" content="How much physical knowledge should we formalize? Siyuan Song traces the first month of LeanSolid and explains the experimental roles of LeanSolidLab and LeanSolidAudit.">
+  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/Blog/development-log-2026-12-20/">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/LeanSolid/">LeanSolid</a><a href="/HarnessSolid/">HarnessSolid</a><a href="/LeanSolid/OpenProblems/">OpenProblems</a><a href="/LeanSolid/Blog/" aria-current="page">Blog</a><a href="/contact/">Contact &amp; Collaboration</a><a href="https://github.com/AI4Solid">GitHub</a></nav></div></header>
+<main id="content">
+  <article class="wrap essay">
+    <a class="back" href="../">← LeanSolid Blog</a>
+    <h1><span class="log-label">Development Log</span> LeanSolid / LeanSolidLab / LeanSolidAudit</h1>
+    <p class="byline"><span>Siyuan Song</span> · <time datetime="2026-12-20">December 20, 2026</time></p>
+    <div class="prose">
+      <h2>1. Development Stages of LeanSolid</h2>
+      <p>To date, the development of LeanSolid has roughly progressed through three stages.</p>
+      <h3>Stage I: Knowledge Generation (November 20–30)</h3>
+      <p>The primary objective of this stage was to construct the first set of foundational libraries within LeanSolid.</p>
+      <p>During this process, I was responsible for determining the research direction, designing the overall framework, and providing the relevant knowledge of solid mechanics and reference materials. Codex was primarily responsible for writing Lean code, organizing the libraries, performing build tests, and uploading the code.</p>
+      <p>The objective of this stage was to explore the feasibility of large-scale AI-assisted formalization of solid mechanics and to establish an initial knowledge base capable of continuous expansion.</p>
+      <h3>Stage II: Knowledge Reconstruction and Theorem Proving (December 1–19)</h3>
+      <p>The primary focus of this stage was the formal proof of classical mechanics theorems and the reconstruction of established results from the mechanics literature.</p>
+      <p>Notably, these tasks required considerably more time than initially anticipated. For example:</p>
+      <ul>
+      <li>The formalization of Eshelby's inclusion problem involved approximately 10 hours of sustained work by Codex 6.2.</li>
+      <li>The work on Betti's reciprocal theorem involved both Codex 6.2 and 6.3, with a combined execution time of approximately 3–5 hours.</li>
+      <li>Progress on Noether's theorems was relatively slow with Codex 6.2, which repeatedly identified the task as particularly challenging. Following the transition to Codex 6.3, however, the work on Noether's second theorem, which had remained unresolved for an extended period, progressed relatively quickly.</li>
+      <li>The formalization of <em>Geometry of Grasp</em> followed a similar trajectory. During the Codex 6.2 stage, the proof of a central theorem from the original work remained a persistent obstacle. Codex 6.3 subsequently overcame this obstacle after approximately three hours of sustained work.</li>
+      </ul>
+      <p>These experiences provided me with a direct impression of the improvements in Codex 6.3 over Codex 6.2, particularly in organizing physical knowledge, decomposing complex problems, and sustaining problem-solving efforts.</p>
+      <p>These observations, of course, arise from individual development experiences rather than controlled benchmarks conducted under identical conditions. Nevertheless, as a researcher who regularly uses AI for the formalization of mechanics, I found these improvements noticeable in my daily research practice.</p>
+      <h3>Stage III: Architectural Testing and Foundational Reassessment (December 19–Present)</h3>
+      <p>On December 19, I began to reconsider three issues:</p>
+      <ol>
+      <li>LeanSolid had grown to nearly 70,000 lines of code. Was its existing architecture still suitable for long-term maintenance and expansion?</li>
+      <li>LeanSolid's foundational theories, classical theorems, formal reconstructions of existing publications, and newly generated proofs remained closely intertwined. Should these different categories of knowledge be organized within more clearly defined boundaries?</li>
+      <li>How, fundamentally, is a physical quantity or concept represented within LeanSolid?</li>
+      </ol>
+      <p>The first two questions motivated a comprehensive restructuring of LeanSolid. The third introduced a more foundational research direction: <strong>the philosophy underlying the formal representation of physical knowledge.</strong></p>
+      <h2>2. To What Extent Should Physical Knowledge Be Formalized?</h2>
+      <p>The formalization of physical knowledge involves considerably more than translating existing physical equations into mathematical declarations.</p>
+      <p>It involves the selection of underlying mathematical propositions and structures, the representation of physical dimensions, the context-dependent meanings of physical concepts, and compatibility with both upstream and downstream libraries.</p>
+      <p>More fundamentally, we must decide at what level of abstraction a physical concept should be represented.</p>
+      <p>This reminds me of a somewhat amusing question: how much does a chef need to know about an egg before using it?</p>
+      <p>An ordinary chef may only need to know whether the egg is fresh. A more experienced chef may care about the breed of the chicken, as well as the size and quality of the egg. A scientist studying the properties of eggs may additionally be interested in the chicken's living environment, diet, nutritional intake, and even genetic characteristics.</p>
+      <p>They are dealing with the same egg, but their different objectives require different levels of knowledge representation.</p>
+      <p>The formalization of physical knowledge faces a similar challenge.</p>
+      <p>For certain applications, representing stress as a matrix with prescribed mathematical properties may be sufficient. For a researcher in continuum mechanics, however, the associated configuration, tensor type, physical dimensions, and transformation laws may constitute indispensable parts of its definition.</p>
+      <p>For more foundational theoretical investigations, these structures themselves may become objects of further examination and definition.</p>
+      <p>There may therefore be no universally optimal level of abstraction for the formal representation of physical knowledge. A more rigorous representation may introduce greater mathematical complexity, a steeper learning curve, and higher maintenance costs. A more lightweight representation may offer greater practical accessibility while failing to accommodate certain specialized or limiting cases.</p>
+      <p>This leads to another fundamental question: <strong>How should we audit a physical formalization framework?</strong></p>
+      <p>Lean can verify whether a theorem follows logically from a given set of definitions and assumptions. However, this does not automatically establish that those definitions faithfully represent the intended physical concepts.</p>
+      <p>If different researchers or libraries adopt different definitions of physical quantities, what criteria should we use to evaluate those definitions? How can we identify their respective domains of applicability and limitations? How should we assess compatibility between different physical formalization frameworks?</p>
+      <p>In other words, beyond auditing the proofs of physical theorems, we may also need to audit the representation of physical knowledge itself.</p>
+      <h2>3. Ongoing Work</h2>
+      <p>These questions have directly motivated three interconnected directions of development and research.</p>
+      <h3>LeanSolidLab: An Internal Experimental Environment</h3>
+      <p>LeanSolidLab is an experimental package that is currently intended for internal use rather than public release.</p>
+      <p>Its primary purpose is to provide an independent environment for large-scale reconstruction of physical definitions, modification of underlying mathematical structures, and testing of library architectures.</p>
+      <p>Within this environment, alternative physical representations, levels of abstraction, and organizational strategies can be repeatedly tested, compared, and even abandoned without directly disrupting publicly released versions of LeanSolid.</p>
+      <p>The establishment of LeanSolidLab is intended to create a clearer boundary between a relatively stable public knowledge base and an environment dedicated to rapid experimental development.</p>
+      <h3>A Review of Physical Formalization and Auditing</h3>
+      <p>In parallel, I am conducting a review of existing research and practices concerning the formal representation and auditing of physical knowledge.</p>
+      <p>The scope of this review includes:</p>
+      <ul>
+      <li>Academic literature on the mathematical representation and formalization of physical knowledge.</li>
+      <li>Existing projects and technical practices related to physics formalization within the Lean community.</li>
+      <li>Architectural designs, technical discussions, and maintenance histories of relevant GitHub repositories.</li>
+      <li>Experiences from different physical knowledge libraries regarding the selection of definitions, mathematical abstraction, interface compatibility, and knowledge auditing.</li>
+      </ul>
+      <p>The objective is not to develop an entirely independent theory of physical formalization from scratch. Rather, it is to understand the knowledge, design principles, and limitations that have emerged from existing research and community practices, and to use these insights as a foundation for reconstructing LeanSolid's physical representation framework.</p>
+      <h3>LeanSolidAudit: Auditing Standards and Testing Frameworks for Physical Formalization</h3>
+      <p>LeanSolidAudit is an experimental framework currently under development for auditing formalized physical knowledge.</p>
+      <p>I do not believe that there necessarily exists a perfect physical formalization framework. Different research objectives, application scenarios, and levels of abstraction may justify different representations. A more rigorous framework is not necessarily more accessible, and a more lightweight framework is not necessarily of lesser scientific value.</p>
+      <p>The objective of LeanSolidAudit is therefore not to prescribe a single correct representation of physical knowledge, but to investigate how different physical formalization frameworks can be systematically evaluated.</p>
+      <p>The ongoing development includes a multilayer auditing protocol, a collection of benchmarks, and an executable testing framework. These are intended to assess several aspects of physical formalization, including:</p>
+      <ul>
+      <li>The fidelity of formal definitions to their intended physical meanings.</li>
+      <li>Internal consistency.</li>
+      <li>Domains of applicability and limitations.</li>
+      <li>The completeness of relevant mathematical and physical structures.</li>
+      <li>Compatibility between different knowledge frameworks.</li>
+      </ul>
+      <p>These auditing standards will initially be applied to the testing and reconstruction of LeanSolid itself. From a design perspective, however, they should not be entirely dependent on the particular physical definitions adopted by LeanSolid.</p>
+      <p><strong>A framework designed to audit physical formalization should, at the very least, allow the physical knowledge library on which it is based to become an object of its own audit.</strong></p>
+      <h2>4. Next Steps</h2>
+      <p>At this stage, the development of LeanSolid is gradually evolving into three interconnected components with distinct responsibilities:</p>
+      <ul>
+      <li><strong>LeanSolid:</strong> A publicly available formalized knowledge base for solid mechanics, intended for knowledge accumulation, integration, and reuse.</li>
+      <li><strong>LeanSolidLab:</strong> An internal experimental environment for investigating physical definitions, mathematical structures, and knowledge architectures.</li>
+      <li><strong>LeanSolidAudit:</strong> A collection of auditing standards, benchmarks, and testing frameworks for evaluating the representation and formalization of physical knowledge.</li>
+      </ul>
+      <p>All three components remain experimental. Their respective boundaries, technical implementations, and long-term maintenance strategies may continue to evolve as the research progresses.</p>
+      <p>I hope to complete a substantial architectural update and establish an initial physical formalization auditing framework within the coming week.</p>
+      <p>Of course, this remains a plan.</p>
+      <p>Hopefully, things will go well.</p>
+    </div>
+    <aside aria-labelledby="cite">
+      <h2 id="cite">Cite LeanSolid</h2>
+      <p>To cite the LeanSolid software project across all versions, use its permanent DOI.</p>
+      <p>Siyuan Song. <cite>LeanSolid</cite> [Computer software]. Zenodo.<br>
+      <a href="https://doi.org/10.5281/zenodo.25169110">https://doi.org/10.5281/zenodo.25169110</a></p>
+      <a href="../../#cite-leansolid">Version-specific citation and BibTeX</a>
+    </aside>
+    <a class="back" href="../">← All articles</a>
+  </article>
+</main>
+<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid/tree/website-blog">Blog source</a></div></footer>
+</body>
+</html>
