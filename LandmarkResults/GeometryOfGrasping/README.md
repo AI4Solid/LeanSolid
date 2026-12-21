@@ -4,7 +4,11 @@
 
 **Field:** Rigid-body mechanics
 
-[comment on the geometry of grasping](CommentOnTheGeometryOfGrasping.pdf) (PDF, 19 pages) introduces the original paper and contact model, then gives mathematical proofs of Theorems 1 and 3, including the coplanar case.
+[comment on the geometry of grasping](CommentOnTheGeometryOfGrasping.pdf) (Revision 2, 25 pages) gives mathematical proofs of Theorems 1 and 3, derives the convex polyhedral corollary and exhibits a seven-contact grasp with an exact positive preload.
+
+[Typst source](CommentOnTheGeometryOfGrasping.typ) · [Review 001](Reviews/Review-001.md) · [Response](Reviews/Response-001.md) · [Revision history](Reviews/RevisionHistory.md)
+
+The [explicit box witness](../../LeanSolid/RigidBody/GraspingBoxWitness.lean) verifies the rational data proposed in Review 001, B2. The theorem `box_explicit_seven` checks all seven contacts on open faces and proves form closure by signed synthesis and positive balance. Claude Code (Opus 5.5) reviewed the first PDF and suggested this example. This was an AI cross-check of the exposition, separate from Lean verification and human peer review.
 
 [Case study with a Lean replay](SevenFingers.md) · Four coplanar ball contacts and a seven-finger grasp.
 

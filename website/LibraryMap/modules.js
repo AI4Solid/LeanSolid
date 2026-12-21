@@ -1550,6 +1550,9 @@ globalThis.leanSolidModules = {
     "LeanSolid.RigidBody.GraspingBox": [
       "LeanSolid.RigidBody.GraspingPolySeven"
     ],
+    "LeanSolid.RigidBody.GraspingBoxWitness": [
+      "LeanSolid.RigidBody.GraspingBox"
+    ],
     "LeanSolid.RigidBody.GraspingChoose": [
       "LeanSolid.RigidBody.GraspingTransfer"
     ],
@@ -1751,7 +1754,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.RigidBody.GraspingAnchor",
       "LeanSolid.RigidBody.GraspingAtlasSpan",
       "LeanSolid.RigidBody.GraspingBoundaryCharts",
-      "LeanSolid.RigidBody.GraspingBox",
+      "LeanSolid.RigidBody.GraspingBoxWitness",
       "LeanSolid.RigidBody.GraspingCurveTilt",
       "LeanSolid.RigidBody.GraspingDegenerate",
       "LeanSolid.RigidBody.GraspingLimitFaces",

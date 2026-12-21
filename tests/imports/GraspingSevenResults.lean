@@ -75,3 +75,10 @@ open LeanSolid.RigidBody.Grasping
 #check PiecewiseSmoothBoundary.contacts
 #check seven_of_piecewise_smooth
 #print axioms seven_of_piecewise_smooth
+
+-- Explicit witness supplied in review 001, B2.
+#check boxPoint_flat
+#check boxLoad_balance
+#check boxLoad_spans
+#check box_explicit_seven
+#print axioms LeanSolid.RigidBody.Grasping.box_explicit_seven

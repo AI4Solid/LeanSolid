@@ -3,7 +3,7 @@ module
 public import LeanSolid.RigidBody.GraspingAnchor
 public import LeanSolid.RigidBody.GraspingAtlasSpan
 public import LeanSolid.RigidBody.GraspingBoundaryCharts
-public import LeanSolid.RigidBody.GraspingBox
+public import LeanSolid.RigidBody.GraspingBoxWitness
 public import LeanSolid.RigidBody.GraspingCurveTilt
 public import LeanSolid.RigidBody.GraspingDegenerate
 public import LeanSolid.RigidBody.GraspingLimitFaces

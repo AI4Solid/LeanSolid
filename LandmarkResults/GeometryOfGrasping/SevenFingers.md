@@ -10,6 +10,10 @@ The paper uses open hemispheres. No direction can have strictly negative dot pro
 
 This example falsifies the inference from the open-hemisphere test to positive spanning. The seven-finger conclusion **holds** for this very box. The Lean witness allows fingers to move onto the open faces of the box, including faces missed by the ball.
 
+## The seven actual contacts
+
+[Revision 2, pp. 21–22](CommentOnTheGeometryOfGrasping.pdf#page=21) draws the contacts proposed by Claude Code (Opus 5.5) in [Review 001, B2](Reviews/Review-001.md). The [explicit Lean certificate](../../LeanSolid/RigidBody/GraspingBoxWitness.lean) checks the open faces and inward normals. The preload (5, 20, 5, 3, 2, 5, 20) balances to zero, and the first six columns synthesize any signed wrench. Adding enough preload makes all seven strengths positive.
+
 ## A different proof of Corollary 2
 
 1. Use regular face interiors. A separating linear functional on forces and moments would give a rigid velocity field pointing inward or tangent on each face. Lines avoiding the edges extend the tangency argument to the boundary. Compactness and the absence of a continuous rotation axis rule out that separator.

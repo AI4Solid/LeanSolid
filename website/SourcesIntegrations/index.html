@@ -35,7 +35,7 @@
     <p>Trace a mechanics result from its original proof to the definitions and theorems that use it in LeanSolid.</p>
   </div></section>
   <div class="wrap">
-    <nav class="jump" aria-label="Sources"><a href="#mathlib">Mathlib</a> <a href="#formalpedia">Prove2Me / Formalpedia</a> <a href="#lean-mechanics">Lean Mechanics</a> <a href="#pdeatlas">PDEAtlas</a> <a href="#openai-372">OpenAI Math · #372</a></nav>
+    <nav class="jump" aria-label="Sources"><a href="#mathlib">Mathlib</a> <a href="#formalpedia">Prove2Me / Formalpedia</a> <a href="#lean-mechanics">Lean Mechanics</a> <a href="#pdeatlas">PDEAtlas</a> <a href="#openai-372">OpenAI Math · #372</a> <a href="#grasping-review">Grasping review</a></nav>
     <p class="compact">Mathlib is the only direct package dependency. The examples below also cover adapted proofs, an optional PDEAtlas build and a separate research companion. Links point to specific revisions where available.</p>
   </div>
   <section id="mathlib" aria-labelledby="mathlib-title"><div class="wrap pair">
@@ -132,6 +132,22 @@
         <li class="row"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/MathematicalPhysics/Elasticity/Uniqueness.lean">Original uniqueness proof</a><a href="https://github.com/AI4Solid/LeanSolid-ResearchCompanions/blob/b5f6ba6e23dbbc858641db3dc2140b709d754665/OpenAI-372/LeanSolidUniqueness.lean">Transport of the final theorem</a></li>
       </ul>
       <p>See the <a href="https://github.com/AI4Solid/LeanSolid-ResearchCompanions/blob/b5f6ba6e23dbbc858641db3dc2140b709d754665/OpenAI-372/README.md">companion verification guide</a> for source hashes, toolchains and reproduction instructions.</p>
+    </div>
+  </div></section>
+  <section id="grasping-review" aria-labelledby="grasping-review-title"><div class="wrap pair">
+    <div>
+      <small>AI cross-check of a mathematical note</small>
+      <h2 id="grasping-review-title">Grasping · Review 001</h2>
+      <p>Claude Code (Opus 5.5) proposed seven contact positions, inward normals and positive weights for the box [−1,1]² × [−2,2]. The review covered the original PDF, without inspecting Lean code. It was not peer review.</p>
+      <p>LeanSolid independently checked that every finger lies in a face interior, the weighted wrench vanishes and the first six wrenches span the load space. The new proof uses rational data and adds no external Lean dependency.</p>
+    </div>
+    <div class="card">
+      <h3>From proposal to proof</h3>
+      <ul>
+        <li><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/GeometryOfGrasping/Reviews/Review-001.md">Review 001, B2</a></li>
+        <li><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/GeometryOfGrasping/Reviews/Response-001.md">Response and scope</a></li>
+        <li><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LeanSolid/RigidBody/GraspingBoxWitness.lean"><code>box_explicit_seven</code></a></li>
+      </ul>
     </div>
   </div></section>
   <div class="wrap jump"><a href="#content">Back to top</a><a href="../RelatedProjects/">Related Projects</a><a href="../LandmarkResults/">Landmark Results</a></div>

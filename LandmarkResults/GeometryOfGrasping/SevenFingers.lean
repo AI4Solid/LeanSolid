@@ -24,3 +24,11 @@ open LeanSolid.RigidBody.Grasping
 #print axioms LeanSolid.RigidBody.Grasping.box_seven
 #check seven_of_piecewise_smooth
 #print axioms LeanSolid.RigidBody.Grasping.seven_of_piecewise_smooth
+
+-- Revision 2, explicit coordinates, preload and signed right inverse.
+#check boxPoint_flat
+#check boxLoad_sum
+#check boxLoad_balance
+#check boxLoad_spans
+#check box_explicit_seven
+#print axioms LeanSolid.RigidBody.Grasping.box_explicit_seven
