@@ -35,7 +35,7 @@
     <p>Trace a mechanics result from its original proof to the definitions and theorems that use it in LeanSolid.</p>
   </div></section>
   <div class="wrap">
-    <nav class="jump" aria-label="Sources"><a href="#mathlib">Mathlib</a> <a href="#formalpedia">Prove2Me / Formalpedia</a> <a href="#lean-mechanics">Lean Mechanics</a> <a href="#pdeatlas">PDEAtlas</a> <a href="#openai-372">OpenAI Math · #372</a> <a href="#grasping-review">Grasping review</a></nav>
+    <nav class="jump" aria-label="Sources"><a href="#mathlib">Mathlib</a> <a href="#formalpedia">Prove2Me / Formalpedia</a> <a href="#lean-mechanics">Lean Mechanics</a> <a href="#pdeatlas">PDEAtlas</a> <a href="#openai-372">OpenAI Math · #372</a> <a href="#grasping-review">Grasping review</a> <a href="#ericksen-1955">Ericksen 1955</a></nav>
     <p class="compact">Mathlib is the only direct package dependency. The examples below also cover adapted proofs, an optional PDEAtlas build and a separate research companion. Links point to specific revisions where available.</p>
   </div>
   <section id="mathlib" aria-labelledby="mathlib-title"><div class="wrap pair">
@@ -148,6 +148,24 @@
         <li><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/GeometryOfGrasping/Reviews/Response-001.md">Response and scope</a></li>
         <li><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LeanSolid/RigidBody/GraspingBoxWitness.lean"><code>box_explicit_seven</code></a></li>
       </ul>
+    </div>
+  </div></section>
+  <section id="ericksen-1955" aria-labelledby="ericksen-1955-title"><div class="wrap pair">
+    <div>
+      <small>Formalized paper proof</small>
+      <h2 id="ericksen-1955-title">Ericksen 1955 · Universal deformations</h2>
+      <p>J. L. Ericksen proved that a compressible isotropic elastic body can sustain a deformation without body forces for every stored energy only if the deformation is homogeneous. LeanSolid follows the paper from surface tractions to admissible metrics, uses its inverse square root to make the Christoffel symbols vanish, and concludes that the deformation is affine.</p>
+      <p>The body is open, connected and nonempty, and the deformation preserves orientation. The current-configuration theorem also takes a C³ inverse on the image. The two-energy test, the weak and Sobolev versions, and the regularity bounds for invariant energies are additional LeanSolid results.</p>
+      <p>The Lean proofs were first developed by OpenAI Codex in a separate project that depends on LeanSolid, then moved into the library. They add no external Lean dependency beyond Mathlib.</p>
+    </div>
+    <div class="card">
+      <div class="row headings"><strong>Original source</strong><strong>LeanSolid</strong></div>
+      <ul>
+        <li class="row"><a href="https://doi.org/10.1002/sapm1955341126">Ericksen, J. Math. and Phys. 34 (1955), 126–128</a><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LeanSolid/Constitutive/Hyperelasticity/Ericksen/Reference.lean">universal_iff_affine</a></li>
+        <li class="row"><a href="https://doi.org/10.1002/sapm1955341126">§3, equations (3.1)–(3.6)</a><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LeanSolid/Constitutive/Hyperelasticity/Ericksen/Spatial/Classification/SquareRoot.lean">Curvature and the inverse square root</a></li>
+        <li class="row"><a href="https://doi.org/10.1002/sapm1955341126">§1 and the final conclusion</a><a href="https://github.com/AI4Solid/LeanSolid/blob/main/LeanSolid/Constitutive/Hyperelasticity/Ericksen/Spatial/SurfaceTractionSquareRoot.lean">From surface tractions to an affine map</a></li>
+      </ul>
+      <p>See the <a href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/EricksenUniversalDeformations/README.md">landmark entry</a> for the equation-by-equation map and the scope.</p>
     </div>
   </div></section>
   <div class="wrap jump"><a href="#content">Back to top</a><a href="../RelatedProjects/">Related Projects</a><a href="../LandmarkResults/">Landmark Results</a></div>

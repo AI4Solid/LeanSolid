@@ -3,6 +3,7 @@ module
 public import LeanSolid.Constitutive.Hyperelasticity.Models
 public import LeanSolid.Constitutive.Hyperelasticity.BasedNeoHookean
 public import LeanSolid.Constitutive.Hyperelasticity.Applications
+public import LeanSolid.Constitutive.Hyperelasticity.Ericksen
 public import LeanSolid.Constitutive.Hyperelasticity.RivlinShear
 public import LeanSolid.Constitutive.Hyperelasticity.RivlinGeneral
 public import LeanSolid.Constitutive.Hyperelasticity.RivlinTwist
