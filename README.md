@@ -28,11 +28,11 @@ For a proof starting with local stress balance and prescribed traction, see the 
 
 | Metric | Current | How it is counted |
 | :--- | :--- | :--- |
-| **Lean Declarations** | **<!-- metric:declarations -->5,314<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
-| **Verified Theorems** | **<!-- metric:verified -->3,705 / 3,705<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
-| **[Classical Formalizations](LandmarkResults/)** | **<!-- metric:landmarks -->7<!-- /metric:landmarks -->** | Classical works with results formalized in Lean. <!-- metric:papers -->6 complete · 1 core complete · 0 partial<!-- /metric:papers -->. [Audit scope](AUDIT.md). |
+| **Lean Declarations** | **<!-- metric:declarations -->6,506<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
+| **Verified Theorems** | **<!-- metric:verified -->4,667 / 4,667<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
+| **[Classical Formalizations](LandmarkResults/)** | **<!-- metric:landmarks -->8<!-- /metric:landmarks -->** | Classical works with results formalized in Lean. <!-- metric:papers -->7 complete · 1 core complete · 0 partial<!-- /metric:papers -->. [Audit scope](AUDIT.md). |
 | **[LeanSolid-Assisted Works](https://ai4solid.github.io/LeanSolid/AssistedWorks/)** | **<!-- metric:works -->1<!-- /metric:works -->** | Notes and papers presenting a distinct proof, example or result developed with LeanSolid. Each [registered work](docs/AssistedWorks.csv) counts once. |
-| **Lines of Lean** | **<!-- metric:lines -->71,299<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->84,730<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
@@ -67,6 +67,7 @@ For research questions and their source literature, see [Formalization of Open P
 
 - `import LeanSolid.Constitutive` for uniaxial laws, the linear elasticity operator, hyperelasticity, thermoelasticity, viscoelasticity, and composites.
 - `import LeanSolid.Constitutive.Hyperelasticity` for stored energies, stresses, tangents, and material benchmarks. The `LeanSolid.ContinuumMechanics.Hyperelasticity` entry also includes Biot surface bifurcation.
+- `import LeanSolid.Constitutive.Hyperelasticity.Ericksen` for the classification of deformations that every compressible isotropic hyperelastic body can sustain without body forces.
 - `import LeanSolid.Constitutive.Hyperelasticity.EnergyModels` for Saint Venant–Kirchhoff and compressible logarithmic neo-Hookean energies and stresses. The original `Hyperelasticity.Models` path preserves its legacy exports.
 - `import LeanSolid.Constitutive.LinearElasticity` for stress, compliance, stiffness, and Voigt material symmetry results.
   For isotropic Lamé stress, stiffness, compliance and energy results, use `LeanSolid.Constitutive.LinearElasticity.Lame`.

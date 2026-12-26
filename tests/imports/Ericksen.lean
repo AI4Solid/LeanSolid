@@ -1,0 +1,24 @@
+module
+
+import LeanSolid.Constitutive.Hyperelasticity.Ericksen
+
+open LeanSolid.ContinuumMechanics.Hyperelasticity.Ericksen
+
+#check universal_iff_affine
+#check universal_c2_iff_affine_of_contDiff2
+#check weak_universal_c2_iff_affine
+#check sobolev_weak_universal_c2_iff_ae_affine
+#check surface_traction_universal_c2_iff_affine
+#check FiniteTests.affine_of_two_tests
+#check Spatial.universal_iff_locally_admissible
+#check Spatial.Classification.paper_coefficients_iff
+#check Spatial.Classification.admissible_iff_constant
+#check Spatial.Classification.firstKind_zero_via_inverseMetricSqrt
+#check Spatial.Reconstruction.flat_iff_locally_realizable
+#check Spatial.Representation.isotropic_iff_representation
+#check Spatial.Representation.Finite.six_to_two
+#check Spatial.Representation.Finite.five_not_two
+#check Spatial.Homogeneity.affine_of_spatial_surface_tractions_via_inverseMetricSqrt
+
+#print axioms universal_iff_affine
+#print axioms Spatial.Homogeneity.affine_of_spatial_surface_tractions_via_inverseMetricSqrt

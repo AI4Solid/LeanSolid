@@ -99,6 +99,7 @@ globalThis.leanSolidModules = {
     "LeanSolid.Constitutive.Hyperelasticity": [
       "LeanSolid.Constitutive.Hyperelasticity.Applications",
       "LeanSolid.Constitutive.Hyperelasticity.BasedNeoHookean",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen",
       "LeanSolid.Constitutive.Hyperelasticity.Models",
       "LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches",
       "LeanSolid.Constitutive.Hyperelasticity.RivlinAxes",
@@ -137,6 +138,482 @@ globalThis.leanSolidModules = {
     "LeanSolid.Constitutive.Hyperelasticity.EnergyModels": [
       "LeanSolid.Constitutive.Hyperelasticity.Theorems",
       "LeanSolid.Constitutive.LinearElasticity.Lame"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Counterexamples",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Reference",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Mass",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.NeighborDistance",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Examples",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Optimal",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.SurfaceTractionSquareRoot",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.SurfaceTraction"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Affine": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Definitions",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Classification"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Admissibility": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Balance",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.FiniteTests",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Constant",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Balance": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Laws",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Balance",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Universal",
+      "LeanSolid.ContinuumMechanics.PiolaFlux"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Charts": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Admissibility"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Classification": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Charts",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Homogeneity"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Definitions": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Law"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Laws": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2.Definitions",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Optimal",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Admissibility",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.MetricExample"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Admissibility": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Configuration"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Configuration": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Inverse",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.MetricBalance",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Universal",
+      "LeanSolid.ContinuumMechanics.PiolaFlux"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Definitions": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Differences": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Extrema",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Extrema": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Definitions",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.HarmonicStretch": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Differences",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Inverse": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Reference",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.MetricBalance": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Definitions",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Expansion",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.MetricExample": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Inverse",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Homogeneous",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Reference": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.HarmonicStretch",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Calculus": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Definitions",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Counterexamples": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Constant",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Homogeneity",
+      "LeanSolid.ContinuumMechanics.Tetrahedron"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Definitions": [
+      "LeanSolid.Constitutive.Hyperelasticity.Definitions"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.FiniteTests": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Homogeneity",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Reference": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Affine",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Definitions",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Rigidity",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sanity"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Rigidity": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Calculus",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.TestEnergies",
+      "LeanSolid.ContinuumMechanics.Theorems",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sanity": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Definitions",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Constitutive"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Charts": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Lipschitz"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Constitutive": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Charts"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Definitions": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Gradient": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Definitions"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Harmonic": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Gradient",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Lipschitz": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Reference"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Reference": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev.Harmonic",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Universal"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Balance": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Expansion",
+      "LeanSolid.ContinuumMechanics.PiolaFlux"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Charts": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Energy",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Contraction",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Coefficients": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Frame",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Constant": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Development",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Contraction": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.FirstOrder",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.FirstOrder": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Coefficients",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.SquareRoot": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.Contraction"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Components": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Expansion",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Definitions": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Reference",
+      "LeanSolid.ContinuumMechanics.Polar"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Energy": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Definitions",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Expansion": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Stress",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Homogeneity": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Mass": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Charts",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Universal",
+      "LeanSolid.ContinuumMechanics.Momentum",
+      "LeanSolid.ContinuumMechanics.Transport"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Metric": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Charts",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.NeighborDistance": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Metric",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Examples"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Connection": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Definitions"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Definitions": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial",
+      "LeanSolid.RigidBody.Rotation"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Development": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Frame",
+      "LeanSolid.ContinuumMechanics.Theorems",
+      "LeanSolid.Math.Calculus.PoincareStar"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Examples": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Grid",
+      "LeanSolid.ContinuumMechanics.Polar",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Frame": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Radial"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Global": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Jets",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Grid": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Lifts",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Jets": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Rigidity",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Lifts": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Global",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Paths": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Connection"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Radial": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Paths"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Rigidity": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Reconstruction.Development",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Cauchy": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Cubic"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Cubic": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Newton"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Cutoff": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Cauchy"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Examples": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Gluing"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Exhaustion": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Integral",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Simple"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Balance": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Law",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Branches": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Moments",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Chain": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Profile",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Chart": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Extension",
+      "LeanSolid.ContinuumMechanics.Theorems",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Contact": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Calculus",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Triple",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Cubic": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Double"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Defect": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Chain",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Descent": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Defect",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Division": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Calculus",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Flat",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Double": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Gram",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Local"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Even": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Obstruction",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Extension": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Square",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Flat": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Cubic",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Gram": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Obstruction",
+      "LeanSolid.Math.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Homogeneous": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Balance"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Law": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Components",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Gluing",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Local": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Chart",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Moments": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Calculus",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Ratios",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Obstruction": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Homogeneous",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Optimal": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Sharpness",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Profile": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Seam",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Ratios": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Calculus",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Division",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Representation": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Descent",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Seam": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Branches",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Sharpness": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Contact",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Square": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Even",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Triple": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Finite.Representation",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Math.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Fourier": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Orbit"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Gluing": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Exhaustion",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Integral": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Cutoff"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Newton": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Fourier"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Orbit": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Energy",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinAxes",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Math.Theorems",
+      "LeanSolid.RigidBody.Rotation"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Simple": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Orbit",
+      "LeanSolid.ContinuumMechanics.Theorems",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Stress": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Metric",
+      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.SurfaceTractionSquareRoot": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification.SquareRoot",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Homogeneity",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.SurfaceTraction"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Universal": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Balance",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.SurfaceTraction": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak",
+      "LeanSolid.ContinuumMechanics.Statics",
+      "LeanSolid.Math.GaussBoundary"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.TestEnergies": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sanity",
+      "LeanSolid.Constitutive.Hyperelasticity.Theorems",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Localization"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Balance": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Definitions",
+      "LeanSolid.Math.Calculus.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Charts": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Universal",
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Reference",
+      "LeanSolid.ContinuumMechanics.Theorems"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Definitions": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Harmonic": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Balance"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Localization": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Charts"
+    ],
+    "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Reference": [
+      "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Harmonic",
+      "LeanSolid.Math.Calculus.Theorems"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Incompressible": [
       "LeanSolid.Constitutive.Hyperelasticity.Theorems",
