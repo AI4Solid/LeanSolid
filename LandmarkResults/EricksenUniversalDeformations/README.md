@@ -6,6 +6,8 @@
 
 **Brief description:** Proves that a deformation of a compressible isotropic elastic body can be sustained without body forces for every stored energy only if it is homogeneous.
 
+Lean formalization contributed by [@WhittakerWave](https://github.com/WhittakerWave) ([PR #1](https://github.com/AI4Solid/LeanSolid/pull/1)).
+
 **Primary reference.** J. L. Ericksen, *Deformations Possible in Every Compressible, Isotropic, Perfectly Elastic Material*, *Journal of Mathematics and Physics* 34 (1955), 126–128. [Original paper](https://doi.org/10.1002/sapm1955341126)
 
 **Formalization status.** Complete for the paper's argument under the assumptions below. This covers equations (2.1)–(2.8) and (3.1)–(3.6), the square-root step after (3.6) and the final conclusion. The paper's remarks on experiments and on incompressible or transversely isotropic bodies are background and are not formalized. A copy of the paper was consulted. The PDF is kept outside the repository.
