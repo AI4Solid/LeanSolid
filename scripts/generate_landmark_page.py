@@ -36,7 +36,9 @@ def read_landmarks():
             raise ValueError(f"Expected one valid coverage marker in {path}")
         field = read_metadata(document, "Field", path)
         description = read_metadata(document, "Brief description", path)
-        entries.append((title, path, reference.replace("*", ""), coverage[0], field, description))
+        contributor = re.search(r"^Lean formalization contributed by \[@([A-Za-z0-9-]+)\]", document, re.MULTILINE)
+        entries.append((title, path, reference.replace("*", ""), coverage[0], field, description,
+                        contributor.group(1) if contributor else None))
     return entries
 
 
@@ -88,11 +90,13 @@ def render_works(works):
 
 def render_rows(entries):
     rows = []
-    for title, path, reference, coverage, field, description in entries:
+    for title, path, reference, coverage, field, description, contributor in entries:
+        credit = (f'<br>Lean formalization by <a href="https://github.com/{contributor}">@{contributor}</a>'
+                  if contributor else "")
         entry_path = PurePosixPath("LandmarkResults") / path
         rows.append(
             f'            <tr>\n'
-            f'              <th scope="row"><a href="{escape(REPOSITORY + str(entry_path))}">{escape(title)}</a></th>\n'
+            f'              <th scope="row"><a href="{escape(REPOSITORY + str(entry_path))}">{escape(title)}</a>{credit}</th>\n'
             f'              <td>{escape(reference)}</td>\n'
             f'              <td>{COVERAGE_LABELS[coverage]}</td>\n'
             f'              <td>{escape(field)}</td>\n'
