@@ -1,9 +1,8 @@
 """Run with lake env python scripts/architecture/check.py after building all entries."""
-from pathlib import Path
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[2]
-HERE = Path(__file__).resolve().parent
+from libraries import ROOT, membership, owners as read_owners
+
 CORE = 'LeanSolid.Core'
 VIEWS = {
     'BettiReciprocity': 'Core', 'LiouvillePhaseVolume': 'Core',
@@ -73,9 +72,8 @@ def check(graph, public, owners):
 
 
 def main():
-    rows = [row.split() for row in (HERE / 'owners.tsv').read_text(encoding='utf8').splitlines()]
-    owners = dict(rows)
-    require(len(owners) == len(rows), 'Duplicate module ownership')
+    owners = read_owners()
+    targets = membership(owners)
     source = (ROOT / 'tests/Selective.lean').read_text(encoding='utf8').replace('module\n', 'import Lean\nimport LeanSolid\n', 1)
     source += """
 open Lean Elab Command
@@ -100,8 +98,8 @@ run_cmd do
             graph[src].add(dst)
             if exported == 'true':
                 public[src].add(dst)
-    files = {'.'.join(f.relative_to(ROOT).with_suffix('').parts)
-             for f in (ROOT / 'LeanSolid').rglob('*.lean')} | {'LeanSolid'}
+    files = set.union(*targets.values())
+    require(closure(graph, CORE) == targets['SharedMechanics'], 'Core and SharedMechanics disagree')
     require(files == set(graph), f'Unregistered modules: {files ^ set(graph)}')
     check(graph, public, owners)
 

@@ -22,7 +22,7 @@ import LeanSolid.Elastostatics.Corollaries
 #print axioms LeanSolid.Elastostatics.betti
 ```
 
-For a proof starting with local stress balance and prescribed traction, see the [Betti landmark](LandmarkResults/BettiReciprocity/README.md). The [optional boundary adapter](docs/BoundaryIntegration.md) constructs the geometry and trace on bounded open C¹ and Lipschitz graph domains. It also proves density of smooth tests for a closed displacement part under an explicit quadratic bound on the volume near the interface. Run `python scripts/check_boundary_adapter.py` to build and check these modules separately. The default library metrics below count only the core imports.
+For a proof starting with local stress balance and prescribed traction, see the [Betti landmark](LandmarkResults/BettiReciprocity/README.md). The [optional boundary adapter](docs/BoundaryIntegration.md) constructs the geometry and trace on bounded open C¹ and Lipschitz graph domains. It also proves density of smooth tests for a closed displacement part under an explicit quadratic bound on the volume near the interface. Run `python scripts/check_boundary_adapter.py` to build and check these modules separately. The metrics below cover the complete LeanSolid library and exclude the optional adapter.
 
 ## Project metrics
 
@@ -116,6 +116,8 @@ Install [Elan](https://github.com/leanprover/elan), then run these commands from
 lake exe cache get
 lake build
 ```
+
+For shared mathematics and mechanics only, use `lake build SharedMechanics` and `import LeanSolid.Core`. Build the other target with `lake build Papers`, or choose an individual module such as `lake build LeanSolid.Classical.Ericksen1955`. The original `lake build LeanSolid` and `import LeanSolid` remain available. See [build targets and selective imports](docs/SelectiveImports.md).
 
 The Lean toolchain and Mathlib revision are pinned. The build treats project warnings as errors, including warnings for unfinished proofs.
 
