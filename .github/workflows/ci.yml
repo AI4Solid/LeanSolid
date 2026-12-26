@@ -18,6 +18,10 @@ jobs:
         with:
           auto-config: 'false'
           build: 'true'
+      - name: Build selective imports and check compiled dependencies
+        run: |
+          lake build $(awk '$1 == "import" {print $2}' tests/Selective.lean)
+          lake env python scripts/architecture/check.py
       - name: Check public import compatibility
         shell: bash
         run: |
