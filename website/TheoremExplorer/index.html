@@ -7,6 +7,7 @@
 <meta name="description" content="Search formal solid mechanics results by problem, Lean name and type. Inspect assumptions, proof dependencies and imports.">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="explorer.css">
+<script defer src="libraries.js"></script>
 <script defer src="explorer.js"></script>
 </head>
 <body>
@@ -22,7 +23,7 @@
 <div class="wrap filters">
 <select id="area" aria-label="Module group"><option value="">All areas</option></select>
 <select id="kind" aria-label="Declaration kind"><option value="">All declarations</option><option value="theorem">Theorems</option><option value="definition">Definitions</option><option value="inductive">Inductive types</option><option value="opaque">Opaque</option></select>
-<select id="pkg" aria-label="Package"><option value="">Core + adapter</option><option value="core">Core only</option><option value="adapter">PDEAtlas adapter</option></select>
+<select id="pkg" aria-label="Library"><option value="">All libraries + adapter</option><option value="main">LeanSolid · both libraries</option><option value="core">SharedMechanics</option><option value="papers">Papers</option><option value="adapter">PDEAtlas adapter</option></select>
 <label><input type="checkbox" id="private"> Include private</label>
 <button id="clear">Reset</button>
 </div>

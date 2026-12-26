@@ -16,6 +16,8 @@ jobs:
         run: python3 scripts/architecture/libraries.py --check
       - name: Check Theorem Explorer source fingerprint and references
         run: python3 scripts/generate_explorer.py --check
+      - name: Check library statistics and Explorer filters
+        run: python3 scripts/generate_library_guide.py --check
       - uses: leanprover/lean-action@v1
         with:
           auto-config: 'false'

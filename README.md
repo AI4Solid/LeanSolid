@@ -35,7 +35,7 @@ For a proof starting with local stress balance and prescribed traction, see the 
 | **Lines of Lean** | **<!-- metric:lines -->84,869<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
-To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
+After updating the Explorer catalog, run `lake build`, `python scripts/update_metrics.py` and `python scripts/generate_library_guide.py` from the repository root to refresh the totals and library breakdown.
 
 See the [mathematical audit](AUDIT.md) for scope, assumptions, and the distinction between axiom checks and generality. Completion refers to the registered statement under its listed hypotheses. For example, the Liouville result takes a smooth local flow and injectivity on the measured region as inputs.
 

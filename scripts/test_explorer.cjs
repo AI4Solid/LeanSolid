@@ -19,6 +19,26 @@ const path = require("node:path");
       return route.fulfill({path:file});
     });
     const base="https://example.test/TheoremExplorer/";
+    const home="https://example.test/";
+    await page.goto(home);
+    const choices=await page.locator("#build-choice option").evaluateAll(items=>items.map(x=>x.value));
+    assert.ok(choices.includes("LeanSolid.Classical.Ericksen1955"));
+    for (const name of choices) {
+      await page.selectOption("#build-choice",name);
+      const target=name==="LeanSolid.Core"?"SharedMechanics":name;
+      assert.equal(await page.textContent("#build-code"),name==="LeanSolid"?"lake build":"lake build "+target);
+      await page.click("[data-copy=import-code]");
+      assert.equal(await page.evaluate(()=>window.copied),"import "+name);
+    }
+    for (const library of ["core","papers","main"]) {
+      const link=page.locator('.library-counts a[href*="library='+library+'"]');
+      const count=await link.evaluate(a=>a.closest("tr").cells[2].textContent);
+      await link.click();
+      await page.waitForSelector(".row");
+      assert.equal(await page.inputValue("#pkg"),library);
+      assert.equal(await page.textContent("#count"),count+" results");
+      await page.goto(home);
+    }
     await page.goto(base);
     await page.waitForSelector(".row",{timeout:15000});
     const q=page.locator("#q");
@@ -47,6 +67,9 @@ const path = require("node:path");
     await q.fill("_private.");
     assert.equal(await page.getByText("Copy Lean",{exact:true}).count(),0);
     await page.setViewportSize({width:375,height:812});
+    await page.goto(home);
+    await page.selectOption("#build-choice","LeanSolid.Classical.Ericksen1955");
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.goto(base+"#LeanSolid.PDEAtlas.Lipschitz.betti_mixed_by_density");
     await page.waitForSelector("a[href*='lipschitz_mixed_density']");
     assert.match(await title(),/Betti reciprocity with mixed/);
@@ -57,6 +80,11 @@ const path = require("node:path");
     await page.waitForSelector(".row");
     await q.fill("诺特定理");
     assert.match(await title(),/Noether/);
+    await page.click("#clear");
+    await page.selectOption("#pkg","papers");
+    await page.reload();
+    await page.waitForSelector(".row");
+    assert.equal(await page.inputValue("#pkg"),"papers");
     assert.deepEqual(errors,[]);
     console.log("Explorer browser checks passed");
   } finally {await browser.close()}
