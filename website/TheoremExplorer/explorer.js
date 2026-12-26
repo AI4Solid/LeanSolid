@@ -59,7 +59,7 @@ function display(x) {
     return;
   }
   document.title = (x.title || short(x)) + " | Theorem Explorer";
-  add(p,"div",[x.package==="core"?"LeanSolid":"PDEAtlas adapter",x.kind,x.private?"private":"public"].join(" · "),"label");
+  add(p,"div",[x.library,x.kind,x.private?"private":"public"].join(" · "),"label");
   add(p,"h2",x.title || short(x));
   add(p,"code",x.name);
   if (x.doc) add(p,"p",x.doc);
@@ -97,7 +97,7 @@ function renderList() {
   for (const x of hits.slice(0,limit)) {
     const a = link($("results"), x.title || short(x), hash(x.name), "row"+(current===x?" active":""));
     if (current===x) a.setAttribute("aria-current","true");
-    add(a,"small",x.module.replace(/^LeanSolid\./,"")+" · "+(x.private?"private ": "")+x.kind);
+    add(a,"small",x.module.replace(/^LeanSolid\./,"")+" · "+x.library+" · "+(x.private?"private ": "")+x.kind);
   }
   $("more").hidden = hits.length<=limit;
 }
@@ -108,7 +108,9 @@ function search(target) {
   const scores=[];
   for (const x of byName.values()) {
     if (x.private && !$("private").checked) continue;
-    if (["area","kind","pkg"].some(k=>$(k).value && $(k).value!==x[k])) continue;
+    const group=$("pkg").value;
+    if (group==="main" ? x.pkg==="adapter" : group && x.pkg!==group) continue;
+    if (["area","kind"].some(k=>$(k).value && $(k).value!==x[k])) continue;
     const exact=lower(x.name)===query || lower(short(x))===query;
     if (match) {
       if (match[1]==="proof" && x.kind!=="theorem") continue;
@@ -133,20 +135,30 @@ function reset() {
 function filter() {
   const url = new URL(location.href);
   url.hash="";
-  if ($("q").value) url.searchParams.set("q",$("q").value);
-  else url.searchParams.delete("q");
+  for (const [key, value] of Object.entries({q:$("q").value, library:$("pkg").value,
+      kind:$("kind").value, area:$("area").value, private:$("private").checked?"1":""})) {
+    if (value) url.searchParams.set(key,value);
+    else url.searchParams.delete(key);
+  }
   history.replaceState(null,"",url);
   search();
 }
 function route() {
-  $("q").value=new URLSearchParams(location.search).get("q") || "";
+  const params=new URLSearchParams(location.search);
+  $("q").value=params.get("q") || "";
+  for (const id of ["pkg","kind","area"]) {
+    $(id).value=params.get(id==="pkg" ? "library" : id) || "";
+    if ($(id).selectedIndex<0) $(id).value="";
+  }
+  $("private").checked=params.get("private")==="1";
   let id;
   try { id=decodeURIComponent(location.hash.slice(1)); } catch { id=""; }
   const x=byName.get(id);
+  search(x);
   if (x && !hits.includes(x)) {
     reset(); $("private").checked=x.private;
+    search(x);
   }
-  search(x);
   if (x && !hits.slice(0,limit).includes(x)) {
     hits=[x,...hits.filter(y=>y!==x)];
     renderList();
@@ -160,7 +172,10 @@ async function init() {
   const data=await response.json();
   const groups=new Set();
   for (const x of data.entries) {
-    x.area=x.module.split(".")[1]; groups.add(x.area); x.pkg=x.package;
+    x.area=x.module.split(".")[1]; groups.add(x.area);
+    x.library=x.package==="adapter" ? "PDEAtlas adapter" : window.leanSolidLibraries[x.module];
+    if (!x.library) throw Error("Unknown library for "+x.module);
+    x.pkg=x.package==="adapter" ? "adapter" : x.library==="SharedMechanics" ? "core" : "papers";
     x.head=lower([x.name,x.title,x.keywords,x.module].join(" "));
     x.text=x.head+" "+lower([x.doc,x.type,x.scope,...x.signature].join(" "));
     byName.set(x.name,x);

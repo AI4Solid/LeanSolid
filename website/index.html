@@ -12,6 +12,7 @@
   <meta property="og:description" content="LeanSolid is an open-source Lean 4 and Mathlib project for machine-checked mechanics, including linear elasticity, continuum mechanics, analytical mechanics, rigid-body mechanics, and elastostatics.">
   <meta property="og:url" content="https://ai4solid.github.io/LeanSolid/">
   <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/build.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -60,22 +61,26 @@
 <section id="metrics" aria-labelledby="metrics-title">
   <div class="wrap">
     <h2 id="metrics-title">Project metrics</h2>
+    <p>Choose a library to explore its declarations, including private lemmas.</p>
+    <div class="metrics-table-scroll" role="region" aria-label="Library comparison" tabindex="0">
+      <table class="library-counts">
+        <thead><tr><th scope="col">Library</th><th scope="col">Modules</th><th scope="col">Declarations</th><th scope="col">Verified theorems</th><th scope="col">Lines of Lean</th></tr></thead>
+        <tbody>
+          <!-- targets -->
+          <tr><th scope="row"><a href="TheoremExplorer/?library=core&amp;private=1">SharedMechanics</a></th><td>229</td><td>2,353</td><td>1,673</td><td>25,769</td></tr>
+          <tr><th scope="row"><a href="TheoremExplorer/?library=papers&amp;private=1">Papers</a></th><td>376</td><td>4,153</td><td>2,994</td><td>59,100</td></tr>
+          <tr><th scope="row"><a href="TheoremExplorer/?library=main&amp;private=1">Total</a></th><td>605</td><td><!-- metric:declarations -->6,506<!-- /metric:declarations --></td><td><!-- metric:verified -->4,667 / 4,667<!-- /metric:verified --></td><td><!-- metric:lines -->84,869<!-- /metric:lines --></td></tr>
+          <!-- /targets -->
+        </tbody>
+      </table>
+    </div>
+    <p class="count-note">SharedMechanics contains shared theory. Papers contains specialized proofs, examples and compatibility entries. Each module counts once, even when several papers use it. Counts include import files and exclude the optional PDEAtlas adapter. Lean checks named theorems against <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. <a href="#quickstart">Choose a build</a>.</p>
     <div class="metrics-table-scroll" role="region" aria-labelledby="metrics-title" tabindex="0">
       <table class="metrics-table">
         <thead>
           <tr><th scope="col">Metric</th><th scope="col">Current</th><th scope="col">How it is counted</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">Lean Declarations</th>
-            <td><!-- metric:declarations -->6,506<!-- /metric:declarations --></td>
-            <td>Named declarations with source ranges from library modules loaded by <code>import LeanSolid</code>, including definitions, theorems, structures and classes.</td>
-          </tr>
-          <tr>
-            <th scope="row">Verified Theorems</th>
-            <td><!-- metric:verified -->4,667 / 4,667<!-- /metric:verified --></td>
-            <td>Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</td>
-          </tr>
           <tr>
             <th scope="row"><a href="LandmarkResults/">Classical Formalizations</a></th>
             <td><a href="LandmarkResults/"><!-- metric:landmarks -->8<!-- /metric:landmarks --></a></td>
@@ -85,11 +90,6 @@
             <th scope="row"><a href="AssistedWorks/">LeanSolid-Assisted Works</a></th>
             <td><a href="AssistedWorks/"><!-- metric:works -->1<!-- /metric:works --></a></td>
             <td>Notes and papers presenting a distinct proof, example or result developed with LeanSolid. Each work counts once.</td>
-          </tr>
-          <tr>
-            <th scope="row">Lines of Lean</th>
-            <td><!-- metric:lines -->84,869<!-- /metric:lines --></td>
-            <td>Lines containing code in <code>LeanSolid.lean</code> and <code>LeanSolid/**/*.lean</code>.</td>
           </tr>
           <tr>
             <th scope="row">Build Status</th>
@@ -111,10 +111,47 @@
   <p class="compact">Follow proofs from their original sources into LeanSolid, from Noether’s local invariance argument to the boundary analysis behind Betti reciprocity.</p>
 </div></section>
 <section id="library-map"><div class="wrap grid"><div><h2><a href="TheoremExplorer/">Theorem Explorer</a></h2><p class="compact">Search mathematical statements, inspect proof dependencies and copy Lean imports.</p></div><div><h2><a href="LibraryMap/">Library Map</a></h2><p class="compact">Explore LeanSolid’s mechanics areas and trace the imports that connect them.</p></div></div></section>
-<section id="quickstart"><div class="wrap"><h2>Build the library</h2><p>Install <a href="https://github.com/leanprover/elan">Elan</a>, then run these commands. The repository pins its Lean and Mathlib versions.</p><pre><code>git clone https://github.com/AI4Solid/LeanSolid.git
+<section id="quickstart"><div class="wrap">
+  <h2>Build the library</h2>
+  <p>Install <a href="https://github.com/leanprover/elan">Elan</a> and clone the repository once. Your selection controls compilation. All options download the same source.</p>
+  <div class="build-grid">
+    <div>
+      <h3>1. Set up the project</h3>
+      <pre><code id="setup-code">git clone https://github.com/AI4Solid/LeanSolid.git
 cd LeanSolid
-lake exe cache get
-lake build</code></pre></div></section>
+lake exe cache get</code></pre>
+      <button hidden data-copy="setup-code">Copy setup</button>
+    </div>
+    <div>
+      <h3>2. Choose what to build</h3>
+      <label for="build-choice">Library or study</label>
+      <select id="build-choice">
+        <option value="LeanSolid">Complete library</option>
+        <option value="LeanSolid.Core">SharedMechanics · Core</option>
+        <optgroup label="Landmarks">
+          <option value="LeanSolid.Classical.BettiReciprocity">Betti · Reciprocity</option>
+          <option value="LeanSolid.Classical.Biot1963">Biot · Surface instability</option>
+          <option value="LeanSolid.Classical.Ericksen1955">Ericksen · Universal deformations</option>
+          <option value="LeanSolid.Classical.EshelbyInclusion">Eshelby · Inclusions</option>
+          <option value="LeanSolid.Classical.Grasping1990">Geometry of grasping</option>
+          <option value="LeanSolid.Classical.LiouvillePhaseVolume">Liouville · Phase volume</option>
+          <option value="LeanSolid.Classical.Noether1918">Noether · Invariant variation</option>
+          <option value="LeanSolid.Classical.Rivlin1948">Rivlin · Shear and torsion</option>
+        </optgroup>
+        <option value="LeanSolid.Research.Grasping.SevenFingers">Research · Seven fingers</option>
+      </select>
+      <div aria-live="polite">
+        <p>In your terminal</p>
+        <pre><code id="build-code">lake build</code></pre>
+        <button hidden data-copy="build-code">Copy command</button>
+        <p>In your Lean file</p>
+        <pre><code id="import-code">import LeanSolid</code></pre>
+        <button hidden data-copy="import-code">Copy import</button>
+      </div>
+    </div>
+  </div>
+  <p>For the entire Papers target and its dependencies, run <code>lake build Papers</code>. For narrower subject imports, see the <a href="https://github.com/AI4Solid/LeanSolid/blob/main/docs/SelectiveImports.md">selective import guide</a>.</p>
+</div></section>
 <section id="cite-leansolid" aria-labelledby="cite-title">
   <div class="wrap">
     <h2 id="cite-title">Cite LeanSolid</h2>

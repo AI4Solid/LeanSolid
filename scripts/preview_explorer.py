@@ -8,6 +8,8 @@ page = (site / "index.html").read_text(encoding="utf8")
 for href in ("../assets/site.css", "explorer.css"):
     page = page.replace(f'<link rel="stylesheet" href="{href}">',
                         "<style>" + (site / href).read_text(encoding="utf8") + "</style>")
+page = page.replace('<script defer src="libraries.js"></script>',
+                    "<script>" + (site / "libraries.js").read_text(encoding="utf8") + "</script>")
 page = page.replace('<script defer src="explorer.js"></script>', "")
 data = base64.b64encode((site / "theorems.json").read_bytes()).decode()
 js = (site / "explorer.js").read_text(encoding="utf8")
