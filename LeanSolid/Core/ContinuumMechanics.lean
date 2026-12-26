@@ -1,0 +1,39 @@
+module
+
+public import LeanSolid.ContinuumMechanics.Area
+public import LeanSolid.ContinuumMechanics.Balance
+public import LeanSolid.ContinuumMechanics.BasedKinematics
+public import LeanSolid.ContinuumMechanics.BasedStatics
+public import LeanSolid.ContinuumMechanics.BoundaryFlux
+public import LeanSolid.ContinuumMechanics.Composites
+public import LeanSolid.ContinuumMechanics.Corollaries
+public import LeanSolid.ContinuumMechanics.Cylindrical
+public import LeanSolid.ContinuumMechanics.CylindricalAxis
+public import LeanSolid.ContinuumMechanics.Ellipticity
+public import LeanSolid.ContinuumMechanics.EnergyBalance
+public import LeanSolid.ContinuumMechanics.Fluids
+public import LeanSolid.ContinuumMechanics.GeometryRates
+public import LeanSolid.ContinuumMechanics.Geotechnics
+public import LeanSolid.Core.ContinuumMechanics.Hyperelasticity
+public import LeanSolid.ContinuumMechanics.Mohr
+public import LeanSolid.ContinuumMechanics.Momentum
+public import LeanSolid.ContinuumMechanics.Noether
+public import LeanSolid.ContinuumMechanics.Objectivity
+public import LeanSolid.ContinuumMechanics.PatchTransport
+public import LeanSolid.ContinuumMechanics.Pillbox
+public import LeanSolid.ContinuumMechanics.Piola
+public import LeanSolid.ContinuumMechanics.PiolaFlux
+public import LeanSolid.ContinuumMechanics.Polar
+public import LeanSolid.ContinuumMechanics.PrincipalBases
+public import LeanSolid.ContinuumMechanics.Rates
+public import LeanSolid.ContinuumMechanics.Spherical
+public import LeanSolid.ContinuumMechanics.SphericalCenter
+public import LeanSolid.ContinuumMechanics.StressCriteria
+public import LeanSolid.ContinuumMechanics.Surface
+public import LeanSolid.ContinuumMechanics.Tetrahedron
+public import LeanSolid.ContinuumMechanics.Thermoelastic
+public import LeanSolid.ContinuumMechanics.Transport
+public import LeanSolid.ContinuumMechanics.Variational
+public import LeanSolid.ContinuumMechanics.Viscoelastic
+
+/-! Foundational ContinuumMechanics imports. The legacy LeanSolid.ContinuumMechanics entry also includes specialized proofs. -/

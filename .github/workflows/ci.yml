@@ -12,15 +12,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check generated library membership
+        run: python3 scripts/architecture/libraries.py --check
       - name: Check Theorem Explorer source fingerprint and references
         run: python3 scripts/generate_explorer.py --check
       - uses: leanprover/lean-action@v1
         with:
           auto-config: 'false'
           build: 'true'
+          build-args: SharedMechanics
+          use-mathlib-cache: 'true'
+          use-github-cache: ${{ github.event_name != 'pull_request' }}
+      - name: Verify isolated Core on a fresh PR build
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/architecture/libraries.py --check --artifacts core
+      - name: Build legacy and full targets and check compiled imports
+        run: |
+          lake build LeanSolid
+          lake build
+          lake env python scripts/architecture/check.py
+      - name: Verify both libraries on a fresh PR build
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/architecture/libraries.py --check --artifacts all
       - name: Check public import compatibility
         shell: bash
         run: |
           for check in tests/imports/*.lean; do
             lake lean "$check"
+          done
+      - name: Check standalone paper clients
+        run: |
+          for check in LandmarkResults/*/*.lean; do
+            lake env lean "$check"
           done

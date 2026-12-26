@@ -22,7 +22,7 @@ import LeanSolid.Elastostatics.Corollaries
 #print axioms LeanSolid.Elastostatics.betti
 ```
 
-For a proof starting with local stress balance and prescribed traction, see the [Betti landmark](LandmarkResults/BettiReciprocity/README.md). The [optional boundary adapter](docs/BoundaryIntegration.md) constructs the geometry and trace on bounded open C¹ and Lipschitz graph domains. It also proves density of smooth tests for a closed displacement part under an explicit quadratic bound on the volume near the interface. Run `python scripts/check_boundary_adapter.py` to build and check these modules separately. The default library metrics below count only the core imports.
+For a proof starting with local stress balance and prescribed traction, see the [Betti landmark](LandmarkResults/BettiReciprocity/README.md). The [optional boundary adapter](docs/BoundaryIntegration.md) constructs the geometry and trace on bounded open C¹ and Lipschitz graph domains. It also proves density of smooth tests for a closed displacement part under an explicit quadratic bound on the volume near the interface. Run `python scripts/check_boundary_adapter.py` to build and check these modules separately. The metrics below cover the complete LeanSolid library and exclude the optional adapter.
 
 ## Project metrics
 
@@ -32,7 +32,7 @@ For a proof starting with local stress balance and prescribed traction, see the 
 | **Verified Theorems** | **<!-- metric:verified -->4,667 / 4,667<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
 | **[Classical Formalizations](LandmarkResults/)** | **<!-- metric:landmarks -->8<!-- /metric:landmarks -->** | Classical works with results formalized in Lean. <!-- metric:papers -->7 complete · 1 core complete · 0 partial<!-- /metric:papers -->. [Audit scope](AUDIT.md). |
 | **[LeanSolid-Assisted Works](https://ai4solid.github.io/LeanSolid/AssistedWorks/)** | **<!-- metric:works -->1<!-- /metric:works -->** | Notes and papers presenting a distinct proof, example or result developed with LeanSolid. Each [registered work](docs/AssistedWorks.csv) counts once. |
-| **Lines of Lean** | **<!-- metric:lines -->84,730<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->84,869<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
 To refresh both tables, run `lake build` and then `python scripts/update_metrics.py` from the repository root.
@@ -86,7 +86,8 @@ For research questions and their source literature, see [Formalization of Open P
 - `import LeanSolid.Plane` for Airy stress functions and plane Eshelby results.
 - `import LeanSolid.AntiPlane` for antiplane elasticity, including wedge, crack, inclusion, and strip solutions.
 - `import LeanSolid.Anisotropic` for the Stroh formulation.
-- `import LeanSolid` for all project modules and the examples.
+- `import LeanSolid` for the full collection of results and examples.
+- `import LeanSolid.Core` for shared mathematics and mechanics. See [selective imports](docs/SelectiveImports.md) for the individual domains, eight landmarks and the seven-finger study.
 
 ### Find a definition or theorem by concept
 
@@ -115,6 +116,8 @@ Install [Elan](https://github.com/leanprover/elan), then run these commands from
 lake exe cache get
 lake build
 ```
+
+For shared mathematics and mechanics only, use `lake build SharedMechanics` and `import LeanSolid.Core`. Build the other target with `lake build Papers`, or choose an individual module such as `lake build LeanSolid.Classical.Ericksen1955`. The original `lake build LeanSolid` and `import LeanSolid` remain available. See [build targets and selective imports](docs/SelectiveImports.md).
 
 The Lean toolchain and Mathlib revision are pinned. The build treats project warnings as errors, including warnings for unfinished proofs.
 

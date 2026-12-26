@@ -27,6 +27,10 @@ For an isotropic pressure term such as `-pI`, take the identity on the space on 
 
 For curvilinear coordinates, reuse the Cartesian balance definition. `tensorDivergence_eq_frame_curves` rewrites the divergence along coordinate curves once their tangents and scale factors are known. Use `movingFrame_divergence_components` to express the result in a moving orthonormal basis. It includes derivatives of the tensor components and of both basis factors in the tensor reconstruction. [Frame divergence](LeanSolid/Math/Calculus/FrameDivergence.lean) · [Moving-frame divergence](LeanSolid/Math/Calculus/MovingFrameDivergence.lean) · [Cylindrical specialization](LeanSolid/ContinuumMechanics/Cylindrical/Divergence.lean) · [Spherical specialization](LeanSolid/ContinuumMechanics/Spherical.lean)
 
+## Register new modules
+
+Record the implementation module and its group in [owners.tsv](scripts/architecture/owners.tsv). Keep import-only Core, Classical and Research views outside that table. Update [the selective inputs](tests/Selective.lean) and the [dependency checks](scripts/architecture/check.py) for new entry families. Regenerate the two library targets with `python scripts/architecture/libraries.py` and include the updated lakefile.toml. See [selective imports](docs/SelectiveImports.md) for the build and compatibility checks.
+
 ## Review the change
 
 Keep each change centered on one physical concept or result family. Explain the scope and the principal results in the module documentation. Add a source when the module formalizes a named law, result, or benchmark. State model assumptions explicitly, including regularity, symmetry, invertibility, coercivity, and boundary conditions where they enter. If two quantities share a Lean type, use precise names and docstrings. Consider distinct types when they would prevent a concrete class of errors at a public interface.
