@@ -11,21 +11,13 @@
 | 有限应变本构及失稳 | 两边有 Saint Venant–Kirchhoff、neo-Hookean、Mooney–Rivlin 和线性化。LeanSolid 另有等容／体积分裂的显式导数、不可压缩约束应力、部分 Ogden 主伸长公式，以及 Biot 深度剖面、实轴 Fourier 分解和重构。[Hyperelasticity](../LeanSolid/ContinuumMechanics/Hyperelasticity) |
 | 弱式和具体边值问题 | 两边有 Korn、Galerkin、全固定 Sobolev 弱式、Airy 和径向圆筒。LeanSolid 进一步构造底部固定矩形的顶部迹和部分牵引弱解，并有本征应变能量分解和球形夹杂界面匹配。[Sobolev](../LeanSolid/Elastostatics/Sobolev) · [Eigenstrain](../LeanSolid/Elastostatics/Eigenstrain.lean) · [SphericalInclusion](../LeanSolid/Elastostatics/SphericalInclusion.lean) |
 
-## 本轮从上游接入
+## 现有实现及来源
 
-| 上游目录或文件 | LeanSolid 落点 | 接入内容 |
-| --- | --- | --- |
-| Stress/Mohr、Stress/Criteria | [Mohr](../LeanSolid/ContinuumMechanics/Mohr.lean)、[StressCriteria](../LeanSolid/ContinuumMechanics/StressCriteria.lean) | 平面应力旋转、Mohr 圆、主值和最大剪应力取到；采用现有偏量和双收缩定义三维 (J_2) 与 von Mises，验证有序主应力下与 Tresca 的双边界。 |
-| Constitutive/Ellipticity | [Ellipticity](../LeanSolid/ContinuumMechanics/Ellipticity.lean) | 用 Mathlib 秩一算子表达声学张量。维数至少为二时，强椭圆性等价于 $\mu>0$ 且 $\lambda+2\mu>0$。包括声学特征值的纵横波分类。 |
-| Constitutive/Viscoelastic、Constitutive/Composites | [Viscoelastic](../LeanSolid/Constitutive/Viscoelastic.lean)、[Composites](../LeanSolid/Constitutive/Composites.lean) | 线性黏弹性模型和标准线性固体；复合材料单层和层合刚度。 |
-| Thermal/Thermoelastic | [Thermoelastic](../LeanSolid/Constitutive/Thermoelastic.lean) | 热应变、热应力和柔度相互恢复，自由膨胀和完全约束两个基准情形。复用本库 Lamé 应力及柔度。 |
-| Fluids/Hydrostatics、Fluids/OpenChannel、Fluids/BoundaryLayer | [Hydrostatics](../LeanSolid/ContinuumMechanics/Hydrostatics.lean)、[OpenChannel](../LeanSolid/ContinuumMechanics/OpenChannel.lean)、[BoundaryLayer](../LeanSolid/ContinuumMechanics/BoundaryLayer.lean) | 静水压接入本库 Newtonian 动量式，并验证盒体浮力；开渠比能等关系和边界层积分模型。 |
-| Geotechnics/Strength、Geotechnics/Seepage | [GeotechnicalStrength](../LeanSolid/ContinuumMechanics/GeotechnicalStrength.lean)、[Seepage](../LeanSolid/ContinuumMechanics/Seepage.lean) | Mohr–Coulomb 等强度结果；Darcy 流量、各向异性坐标伸缩化为 Laplace 方程、分层等效渗透率和 Dupuit 流。渗流用本库的 Cartesian 梯度、偏导和散度。 |
+以下四项保留历史改编说明。实现采用本库的材料律、张量运算和场导数。
 
-## 上游还有的内容
-
-| 方向 | 可继续对照的内容 |
+| 上游对照 | LeanSolid 的范围与证明 |
 | --- | --- |
-| 本构与应力 | 一般各向同性张量函数的 Rivlin–Ericksen 表示定理；塑性和硬化；直接由任意三维对称应力的有序谱定义 Tresca。 |
-| 热、流体及地基 | 一维热传导及应用、热弹性圆筒和双层梁、闸板压力中心与浮体稳性、非稳态 Stokes 流、可压缩流、管网、润滑、渗流耗散最小原理和固结。 |
-| 结构与专门模型 | 上游将梁、板壳、影响线、缆索、接触、断裂、疲劳、杆件弱式及若干专门弹性解也放在 ContinuumMechanics 下。进一步接入时适合独立模块，并逐项与已有线弹性、反平面和弱式库对齐。 |
+| [Stress/Criteria](https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ContinuumMechanics/Stress/Criteria.lean) | [应力准则](../LeanSolid/ContinuumMechanics/StressCriteria.lean) 从偏应力双收缩定义 J₂，利用本库的迹恒等式证明对称应力下的坐标不变性，在有序主应力下比较 von Mises 与 Tresca 等效应力。 |
+| [Constitutive/Ellipticity](https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ContinuumMechanics/Constitutive/Ellipticity.lean) | [各向同性强椭圆性](../LeanSolid/ContinuumMechanics/Ellipticity.lean) 将声学二次型按纵波、横波刚度估计下界。单位法向时与本库 [Cartesian 波动模型](../LeanSolid/LinearElasticity/Waves.lean) 逐分量一致。维数至少为二时，两种刚度均正等价于强椭圆性。 |
+| [Thermal/Thermoelastic](https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ContinuumMechanics/Thermal/Thermoelastic.lean) | [热弹性](../LeanSolid/Constitutive/Thermoelastic.lean) 使用本库 Lamé 应力的可加性与齐次性，给出均匀温变下的应力偏移、自由膨胀与完全约束结果。 |
+| [Fluids/Hydrostatics](https://github.com/raphos-com/lean-mechanics/blob/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2/ContinuumMechanics/Fluids/Hydrostatics.lean) | [静水压](../LeanSolid/ContinuumMechanics/Hydrostatics.lean) 用本库 Newtonian 动量平衡验证静止流体，按竖直坐标差推导盒体上下表面的压力合力。 |

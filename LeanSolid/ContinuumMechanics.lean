@@ -29,10 +29,6 @@ public import LeanSolid.ContinuumMechanics.Noether
 public import LeanSolid.ContinuumMechanics.Fluids
 public import LeanSolid.ContinuumMechanics.Variational
 
-public import LeanSolid.ContinuumMechanics.Mohr
-public import LeanSolid.ContinuumMechanics.Viscoelastic
-public import LeanSolid.ContinuumMechanics.Composites
-public import LeanSolid.ContinuumMechanics.Geotechnics
 public import LeanSolid.ContinuumMechanics.StressCriteria
 public import LeanSolid.ContinuumMechanics.Thermoelastic
 public import LeanSolid.ContinuumMechanics.Ellipticity

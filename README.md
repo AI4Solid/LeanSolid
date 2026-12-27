@@ -28,11 +28,11 @@ For a proof starting with local stress balance and prescribed traction, see the 
 
 | Metric | Current | How it is counted |
 | :--- | :--- | :--- |
-| **Lean Declarations** | **<!-- metric:declarations -->6,506<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
-| **Verified Theorems** | **<!-- metric:verified -->4,667 / 4,667<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
+| **Lean Declarations** | **<!-- metric:declarations -->6,077<!-- /metric:declarations -->** | Named declarations with source ranges from library modules loaded by `import LeanSolid`, including definitions, theorems, structures and classes. |
+| **Verified Theorems** | **<!-- metric:verified -->4,360 / 4,360<!-- /metric:verified -->** | Verified / total named theorem declarations, including private lemmas, proof fields and proof instances. Lean checks transitive axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. |
 | **[Classical Formalizations](LandmarkResults/)** | **<!-- metric:landmarks -->8<!-- /metric:landmarks -->** | Classical works with results formalized in Lean. <!-- metric:papers -->7 complete · 1 core complete · 0 partial<!-- /metric:papers -->. [Audit scope](AUDIT.md). |
 | **[LeanSolid-Assisted Works](https://ai4solid.github.io/LeanSolid/AssistedWorks/)** | **<!-- metric:works -->1<!-- /metric:works -->** | Notes and papers presenting a distinct proof, example or result developed with LeanSolid. Each [registered work](docs/AssistedWorks.csv) counts once. |
-| **Lines of Lean** | **<!-- metric:lines -->84,887<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
+| **Lines of Lean** | **<!-- metric:lines -->82,355<!-- /metric:lines -->** | Lines containing code in `LeanSolid.lean` and `LeanSolid/**/*.lean`. |
 | **Build Status** | [![Lean CI status](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml) | GitHub Actions runs `lake build` on the default branch. |
 
 After updating the Explorer catalog, run `lake build`, `python scripts/update_metrics.py` and `python scripts/generate_library_guide.py` from the repository root to refresh the totals and library breakdown.
@@ -65,7 +65,7 @@ For classical results and the Lean declarations that prove them, see [LandmarkRe
 
 For research questions and their source literature, see [Formalization of Open Problems in Solid Mechanics](OpenProblem/).
 
-- `import LeanSolid.Constitutive` for uniaxial laws, the linear elasticity operator, hyperelasticity, thermoelasticity, viscoelasticity, and composites.
+- `import LeanSolid.Constitutive` for uniaxial laws, the linear elasticity operator, hyperelasticity, and thermoelasticity.
 - `import LeanSolid.Constitutive.Hyperelasticity` for stored energies, stresses, tangents, and material benchmarks. The `LeanSolid.ContinuumMechanics.Hyperelasticity` entry also includes Biot surface bifurcation.
 - `import LeanSolid.Constitutive.Hyperelasticity.Ericksen` for the classification of deformations that every compressible isotropic hyperelastic body can sustain without body forces.
 - `import LeanSolid.Constitutive.Hyperelasticity.EnergyModels` for Saint Venant–Kirchhoff and compressible logarithmic neo-Hookean energies and stresses. The original `Hyperelasticity.Models` path preserves its legacy exports.
@@ -84,7 +84,7 @@ For research questions and their source literature, see [Formalization of Open P
 - `import LeanSolid.RigidBody.Rotation` for proper rotation matrices, unit quaternions, ZYX Euler angles, and verified conversions to rotation matrices.
 - `import LeanSolid.Elastostatics` for weak equilibrium, energy principles, Galerkin estimates, and supported boundary-value models.
 - `import LeanSolid.Plane` for Airy stress functions and plane Eshelby results.
-- `import LeanSolid.AntiPlane` for antiplane elasticity, including wedge, crack, inclusion, and strip solutions.
+- `import LeanSolid.AntiPlane` for antiplane elasticity, including wedge, crack, and inclusion solutions.
 - `import LeanSolid.Anisotropic` for the Stroh formulation.
 - `import LeanSolid` for the full collection of results and examples.
 - `import LeanSolid.Core` for shared mathematics and mechanics. See [selective imports](docs/SelectiveImports.md) for the individual domains, eight landmarks and the seven-finger study.
@@ -142,9 +142,7 @@ Future work will extend the range of boundary conditions and material models cov
 
 ## Related work
 
-Thanks to the [lean-mechanics contributors](https://github.com/raphos-com/lean-mechanics). Their Lean 4 and Mathlib library spans classical, continuum, and discrete mechanics, including constitutive theory, fracture, contact, and stability. LeanSolid starts with small constitutive examples and focuses on expressing assumptions and checking individual derivations, including those developed with AI assistance.
-
-The continuum comparison records the shared results, differences, and source revisions for the imported modules. [Continuum mechanics comparison](docs/CONTINUUM_MECHANICS_UPSTREAM.md)
+LeanSolid builds directly against Mathlib. Selected results and proofs were adapted from [Lean Mechanics](https://github.com/raphos-com/lean-mechanics/tree/7e41dfe34f43b0095be77a8ab85a2ae9def7adf2) under Apache-2.0. We thank its contributors. The [linear elasticity notes](docs/LINEAR_ELASTICITY_UPSTREAM.md) and [continuum mechanics notes](docs/CONTINUUM_MECHANICS_UPSTREAM.md) identify the source files and explain how the results connect to LeanSolid's definitions and assumptions.
 
 ## Contributing
 

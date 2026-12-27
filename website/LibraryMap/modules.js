@@ -49,7 +49,6 @@ globalThis.leanSolidModules = {
       "LeanSolid.AntiPlane.Corollaries",
       "LeanSolid.AntiPlane.Crack.Theorems",
       "LeanSolid.AntiPlane.Inclusion.Theorems",
-      "LeanSolid.AntiPlane.Strip.Theorems",
       "LeanSolid.AntiPlane.Wedge.Corollaries"
     ],
     "LeanSolid.AntiPlane.ComplexPotential": [],
@@ -68,14 +67,6 @@ globalThis.leanSolidModules = {
     "LeanSolid.AntiPlane.Inclusion.Theorems": [
       "LeanSolid.AntiPlane.Inclusion.Definitions"
     ],
-    "LeanSolid.AntiPlane.Strip.Definitions": [
-      "LeanSolid.AntiPlane.Strip.Partials"
-    ],
-    "LeanSolid.AntiPlane.Strip.Partials": [],
-    "LeanSolid.AntiPlane.Strip.Theorems": [
-      "LeanSolid.AntiPlane.Strip.Definitions",
-      "LeanSolid.Math.Calculus.Wirtinger"
-    ],
     "LeanSolid.AntiPlane.Theorems": [
       "LeanSolid.AntiPlane.Definitions",
       "LeanSolid.Math.Calculus.Theorems"
@@ -88,14 +79,11 @@ globalThis.leanSolidModules = {
       "LeanSolid.AntiPlane.Wedge.Definitions"
     ],
     "LeanSolid.Constitutive": [
-      "LeanSolid.Constitutive.Composites",
       "LeanSolid.Constitutive.LinearElasticity",
       "LeanSolid.Constitutive.Thermoelastic",
       "LeanSolid.Constitutive.Uniaxial",
-      "LeanSolid.Constitutive.Viscoelastic",
       "LeanSolid.ContinuumMechanics.Hyperelasticity"
     ],
-    "LeanSolid.Constitutive.Composites": [],
     "LeanSolid.Constitutive.Hyperelasticity": [
       "LeanSolid.Constitutive.Hyperelasticity.Applications",
       "LeanSolid.Constitutive.Hyperelasticity.BasedNeoHookean",
@@ -738,14 +726,12 @@ globalThis.leanSolidModules = {
     "LeanSolid.Constitutive.Uniaxial.Theorems": [
       "LeanSolid.Constitutive.Uniaxial.Definitions"
     ],
-    "LeanSolid.Constitutive.Viscoelastic": [],
     "LeanSolid.ContinuumMechanics": [
       "LeanSolid.ContinuumMechanics.Area",
       "LeanSolid.ContinuumMechanics.Balance",
       "LeanSolid.ContinuumMechanics.BasedKinematics",
       "LeanSolid.ContinuumMechanics.BasedStatics",
       "LeanSolid.ContinuumMechanics.BoundaryFlux",
-      "LeanSolid.ContinuumMechanics.Composites",
       "LeanSolid.ContinuumMechanics.Corollaries",
       "LeanSolid.ContinuumMechanics.Cylindrical",
       "LeanSolid.ContinuumMechanics.CylindricalAxis",
@@ -753,9 +739,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.EnergyBalance",
       "LeanSolid.ContinuumMechanics.Fluids",
       "LeanSolid.ContinuumMechanics.GeometryRates",
-      "LeanSolid.ContinuumMechanics.Geotechnics",
       "LeanSolid.ContinuumMechanics.Hyperelasticity",
-      "LeanSolid.ContinuumMechanics.Mohr",
       "LeanSolid.ContinuumMechanics.Momentum",
       "LeanSolid.ContinuumMechanics.Noether",
       "LeanSolid.ContinuumMechanics.Objectivity",
@@ -773,8 +757,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.Tetrahedron",
       "LeanSolid.ContinuumMechanics.Thermoelastic",
       "LeanSolid.ContinuumMechanics.Transport",
-      "LeanSolid.ContinuumMechanics.Variational",
-      "LeanSolid.ContinuumMechanics.Viscoelastic"
+      "LeanSolid.ContinuumMechanics.Variational"
     ],
     "LeanSolid.ContinuumMechanics.Area": [
       "LeanSolid.ContinuumMechanics.Statics"
@@ -799,12 +782,8 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.Transport",
       "LeanSolid.Math.Calculus.Theorems"
     ],
-    "LeanSolid.ContinuumMechanics.BoundaryLayer": [],
     "LeanSolid.ContinuumMechanics.BoxFlux": [
       "LeanSolid.ContinuumMechanics.Definitions"
-    ],
-    "LeanSolid.ContinuumMechanics.Composites": [
-      "LeanSolid.Constitutive.Composites"
     ],
     "LeanSolid.ContinuumMechanics.Corollaries": [
       "LeanSolid.ContinuumMechanics.Statics",
@@ -834,29 +813,22 @@ globalThis.leanSolidModules = {
     "LeanSolid.ContinuumMechanics.Definitions": [
       "LeanSolid.Math.Calculus.Definitions"
     ],
-    "LeanSolid.ContinuumMechanics.Ellipticity": [],
+    "LeanSolid.ContinuumMechanics.Ellipticity": [
+      "LeanSolid.LinearElasticity.Waves"
+    ],
     "LeanSolid.ContinuumMechanics.EnergyBalance": [
       "LeanSolid.ContinuumMechanics.Momentum",
       "LeanSolid.Math.Calculus.Theorems",
       "LeanSolid.Math.Theorems"
     ],
     "LeanSolid.ContinuumMechanics.Fluids": [
-      "LeanSolid.ContinuumMechanics.BoundaryLayer",
       "LeanSolid.ContinuumMechanics.Hydrostatics",
       "LeanSolid.ContinuumMechanics.InviscidFlow",
-      "LeanSolid.ContinuumMechanics.NewtonianFluid",
-      "LeanSolid.ContinuumMechanics.OpenChannel"
+      "LeanSolid.ContinuumMechanics.NewtonianFluid"
     ],
     "LeanSolid.ContinuumMechanics.GeometryRates": [
       "LeanSolid.ContinuumMechanics.Area",
       "LeanSolid.ContinuumMechanics.Rates"
-    ],
-    "LeanSolid.ContinuumMechanics.GeotechnicalStrength": [
-      "LeanSolid.ContinuumMechanics.Mohr"
-    ],
-    "LeanSolid.ContinuumMechanics.Geotechnics": [
-      "LeanSolid.ContinuumMechanics.GeotechnicalStrength",
-      "LeanSolid.ContinuumMechanics.Seepage"
     ],
     "LeanSolid.ContinuumMechanics.Hydrostatics": [
       "LeanSolid.ContinuumMechanics.NewtonianFluid"
@@ -960,7 +932,6 @@ globalThis.leanSolidModules = {
     "LeanSolid.ContinuumMechanics.InviscidFlow": [
       "LeanSolid.Math.Calculus.Theorems"
     ],
-    "LeanSolid.ContinuumMechanics.Mohr": [],
     "LeanSolid.ContinuumMechanics.Momentum": [
       "LeanSolid.ContinuumMechanics.Balance",
       "LeanSolid.ContinuumMechanics.PiolaFlux",
@@ -981,7 +952,6 @@ globalThis.leanSolidModules = {
     "LeanSolid.ContinuumMechanics.Objectivity": [
       "LeanSolid.Constitutive.Hyperelasticity.Theorems"
     ],
-    "LeanSolid.ContinuumMechanics.OpenChannel": [],
     "LeanSolid.ContinuumMechanics.PatchTransport": [
       "LeanSolid.ContinuumMechanics.PiolaFlux"
     ],
@@ -1007,10 +977,6 @@ globalThis.leanSolidModules = {
       "LeanSolid.ContinuumMechanics.Invariants",
       "LeanSolid.ContinuumMechanics.Theorems",
       "LeanSolid.Math.Calculus.TensorPath"
-    ],
-    "LeanSolid.ContinuumMechanics.Seepage": [
-      "LeanSolid.ContinuumMechanics.BoundaryFlux",
-      "LeanSolid.Math.Calculus.Theorems"
     ],
     "LeanSolid.ContinuumMechanics.SpatialStatics": [
       "LeanSolid.Math.Calculus.Definitions"
@@ -1056,9 +1022,6 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.ContinuumMechanics.Variational": [
       "LeanSolid.Constitutive.Hyperelasticity.Theorems"
-    ],
-    "LeanSolid.ContinuumMechanics.Viscoelastic": [
-      "LeanSolid.Constitutive.Viscoelastic"
     ],
     "LeanSolid.Elastostatics": [
       "LeanSolid.Elastostatics.Betti",

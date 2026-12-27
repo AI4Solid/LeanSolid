@@ -4,7 +4,6 @@ module
 
 public import LeanSolid.ContinuumMechanics.Invariants
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -14,7 +13,8 @@ namespace LeanSolid.ContinuumMechanics.StressCriteria
 
 open LeanSolid.Math
 
-/-- The second deviatoric stress invariant. -/
+/-- Half the squared Frobenius norm of deviatoric stress in an orthonormal
+spatial frame. The principal-stress interpretation below uses symmetry. -/
 noncomputable def J₂ (σ : Tensor 3) : ℝ := contract (deviator σ) (deviator σ) / 2
 
 /-- The von Mises equivalent stress. -/
@@ -33,23 +33,13 @@ theorem J₂_eq (σ : Tensor 3) :
   norm_num at h
   linarith
 
-private theorem contract_self_eq_trace_sq (σ : Tensor 3) (h : σ.transpose = σ) :
-    contract σ σ = (σ * σ).trace := by
-  unfold contract Matrix.trace
-  congr 1
-  funext i
-  rw [Matrix.diag_apply, Matrix.mul_apply]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [show σ j i = σ i j from congrFun (congrFun h i) j]
-
 theorem J₂_conjugate (Q σ : Tensor 3) (hQ : Q.transpose * Q = 1)
     (hσ : σ.transpose = σ) : J₂ (conjugate Q σ) = J₂ σ := by
   have hs : (conjugate Q σ).transpose = conjugate Q σ := by
     simp [conjugate, Matrix.transpose_mul, hσ, Matrix.mul_assoc]
   have hi := invariant₂_conjugate Q σ hQ
   rw [invariant₂, invariant₂, trace_conjugate Q σ hQ] at hi
-  rw [J₂_eq, J₂_eq, contract_self_eq_trace_sq _ hs, contract_self_eq_trace_sq _ hσ,
+  rw [J₂_eq, J₂_eq, contract_eq_trace, contract_eq_trace σ σ, hs, hσ,
     trace_conjugate Q σ hQ]
   linarith
 
@@ -93,13 +83,7 @@ theorem compare_of_principal_basis (Q σ : Tensor 3) (hQ : Q.transpose * Q = 1)
     (a b c : ℝ) (hab : b ≤ a) (hbc : c ≤ b)
     (hσ : σ = conjugate Q (Matrix.diagonal ![a,b,c])) :
     Real.sqrt 3 / 2 * tresca a c ≤ vonMises σ ∧ vonMises σ ≤ tresca a c := by
-  have hd : (Matrix.diagonal ![a,b,c]).transpose = Matrix.diagonal ![a,b,c] := by
-    ext i j
-    by_cases h : i = j
-    · subst j
-      simp
-    · simp [h, Ne.symm h]
-  rw [hσ, vonMises_conjugate Q _ hQ hd]
+  rw [hσ, vonMises_conjugate Q _ hQ (Matrix.diagonal_transpose _)]
   exact compare_on_principal_stresses a b c hab hbc
 
 end LeanSolid.ContinuumMechanics.StressCriteria
