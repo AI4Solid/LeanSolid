@@ -41,7 +41,7 @@ The existing Math, LinearElasticity, AnalyticalMechanics, AntiPlane and Anisotro
 
 ## Papers and research
 
-See the [landmark register](../LandmarkResults/README.md) for scope, assumptions and attribution. Counts below include transitive LeanSolid implementation dependencies at the introduction of these entries. They exclude the new import wrappers, Mathlib and the Lean runtime. Overlapping counts cannot be added.
+See the [landmark register](../LandmarkResults/README.md) for scope, assumptions and attribution. Counts below include transitive LeanSolid implementation dependencies after the shared invariant extraction. They exclude the new import wrappers, Mathlib and the Lean runtime. Overlapping counts cannot be added.
 
 | Work | Import | Modules |
 |---|---|---:|
@@ -50,15 +50,15 @@ See the [landmark register](../LandmarkResults/README.md) for scope, assumptions
 | Grasping | `LeanSolid.Classical.Grasping1990` | 94 |
 | Eshelby | `LeanSolid.Classical.EshelbyInclusion` | 134 |
 | Biot | `LeanSolid.Classical.Biot1963` | 30 |
-| Rivlin | `LeanSolid.Classical.Rivlin1948` | 44 |
-| Ericksen | `LeanSolid.Classical.Ericksen1955` | 145 |
+| Rivlin | `LeanSolid.Classical.Rivlin1948` | 45 |
+| Ericksen | `LeanSolid.Classical.Ericksen1955` | 143 |
 | Noether | `LeanSolid.Classical.Noether1918` | 61 |
 | Seven-finger study | `LeanSolid.Research.Grasping.SevenFingers` | 92 |
 
-Betti and Liouville reuse shared theory. The seven-finger study imports an existing grasping proof. Ericksen uses inverse metric, invariant and spectral results through RivlinInverseStrain and RivlinAxes, which also load RivlinStrain. Reassess these six direct imports before extending this dependency.
+Betti and Liouville reuse shared theory. The seven-finger study imports an existing grasping proof. Ericksen and Rivlin share eight results in [PrincipalInvariants](../LeanSolid/Constitutive/Hyperelasticity/PrincipalInvariants.lean). The original declaration names and Rivlin import paths remain available. The Ericksen entry no longer loads Rivlin modules. Clients that also use Rivlin-specific results such as `rivlin_paired_axes` should explicitly import `LeanSolid.Classical.Rivlin1948`.
 
 ## Maintaining the boundary
 
-The [ownership table](../scripts/architecture/owners.tsv) classifies implementation modules independently of authorship. Add one reviewed row per new implementation module. Keep import-only views separate. Core must remain closed under ordinary and public imports. A specialized family may use Core and its own implementation. Any further cross-family use requires a documented justification and a narrow exception in the checker.
+The [ownership table](../scripts/architecture/owners.tsv) classifies implementation modules independently of authorship. Add one reviewed row per new implementation module. Keep import-only views separate. Core must remain closed under ordinary and public imports. A specialized family may use Core and its own implementation. The compiled graph check rejects cross-family imports. Extract shared results into Core before using them in another family.
 
 The [selective test inventory](../tests/Selective.lean) lists the independent roots. Run `python scripts/architecture/libraries.py` after changing membership. The generator preserves the package settings above the marker and assigns exact module names to disjoint libraries. Core wrappers join SharedMechanics. Classical and Research wrappers join Papers. Commit the generated lakefile.toml with your change. Run `python scripts/architecture/libraries.py --check` to detect drift. Run the default build, then check the compiled graph with `lake env python scripts/architecture/check.py`. The graph check reads Lean module metadata, including non-exported imports. Run each file under tests/imports in its own Lean process. The [CI workflow](../.github/workflows/ci.yml) shows the commands. The website library map follows the legacy root. The source line count includes the new entry files, which introduce no declarations.

@@ -10,12 +10,6 @@ VIEWS = {
     'EshelbyInclusion': 'Eshelby', 'Biot1963': 'Biot', 'Noether1918': 'Noether',
 }
 SEVEN = 'LeanSolid.Research.Grasping.SevenFingers'
-HYPER = 'LeanSolid.Constitutive.Hyperelasticity.'
-# Existing invariant and principal-frame proofs, reviewed separately from the public API.
-SHARED = {(HYPER + 'Ericksen.' + source, HYPER + 'RivlinInverseStrain')
-          for source in ['Sanity', 'Spatial.Energy', 'Spatial.Charts',
-                         'Spatial.Stress', 'C2Deformation.Inverse']}
-SHARED.add((HYPER + 'Ericksen.Spatial.Representation.Orbit', HYPER + 'RivlinAxes'))
 
 
 def require(ok, msg):
@@ -51,7 +45,7 @@ def check(graph, public, owners):
         if owners[src] == 'Compatibility':
             continue
         for dst in graph[src]:
-            require(owners[dst] in ('Core', owners[src]) or (src, dst) in SHARED,
+            require(owners[dst] in ('Core', owners[src]),
                     f'Unauthorized dependency: {src} -> {dst}')
     views = {'LeanSolid.Classical.' + k: v for k, v in VIEWS.items()}
     views[SEVEN] = 'Grasping'
@@ -59,8 +53,6 @@ def check(graph, public, owners):
         loaded = closure(graph, entry)
         members = {m for m in base if owners[m] == family}
         allowed = core | members
-        if family == 'Ericksen':
-            allowed |= {HYPER + x for x in ['RivlinAxes', 'RivlinInverseStrain', 'RivlinStrain']}
         unexpected = (loaded - {entry}) - allowed
         require(not unexpected, f'{entry} also imports {unexpected}')
         require(closure(public, entry) - {entry} <= available, f'{entry} widens visibility')

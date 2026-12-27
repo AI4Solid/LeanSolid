@@ -2,7 +2,7 @@ module
 
 public import LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Reference
 import LeanSolid.ContinuumMechanics.Theorems
-import LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain
+import LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Tactic.NormNum
 

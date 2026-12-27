@@ -156,6 +156,7 @@ window.leanSolidLibraries = {
   "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Reference": "Papers",
   "LeanSolid.Constitutive.Hyperelasticity.Incompressible": "SharedMechanics",
   "LeanSolid.Constitutive.Hyperelasticity.Models": "SharedMechanics",
+  "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants": "SharedMechanics",
   "LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches": "SharedMechanics",
   "LeanSolid.Constitutive.Hyperelasticity.RivlinAxes": "Papers",
   "LeanSolid.Constitutive.Hyperelasticity.RivlinBalance": "Papers",

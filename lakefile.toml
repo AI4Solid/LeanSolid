@@ -47,6 +47,7 @@ globs = [
   "LeanSolid.Constitutive.Hyperelasticity.EnergyModels",
   "LeanSolid.Constitutive.Hyperelasticity.Incompressible",
   "LeanSolid.Constitutive.Hyperelasticity.Models",
+  "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants",
   "LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches",
   "LeanSolid.Constitutive.Hyperelasticity.Tangent",
   "LeanSolid.Constitutive.Hyperelasticity.Theorems",
