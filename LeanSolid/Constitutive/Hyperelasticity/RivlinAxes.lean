@@ -15,30 +15,6 @@ namespace LeanSolid.ContinuumMechanics.Hyperelasticity
 open LeanSolid.Math
 open scoped Matrix
 
-theorem rivlin_principal_frame (F : Tensor 3) (hj : jacobian F ≠ 0) :
-    ∃ Q : Tensor 3, Q.transpose * Q = 1 ∧
-      rightCauchyGreen F = conjugate Q (Matrix.diagonal (fun i => principalStretch F i ^ 2)) := by
-  have h := (rightCauchyGreen_posDef F hj).isHermitian
-  refine ⟨h.eigenvectorUnitary, ?_, ?_⟩
-  · simpa only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
-      using h.eigenvectorUnitary.property.1
-  · have hs := h.spectral_theorem
-    have he : (fun i => principalStretch F i ^ 2) = h.eigenvalues := by
-      funext i
-      exact Real.sq_sqrt ((rightCauchyGreen_posDef F hj).eigenvalues_pos i).le
-    rw [he]
-    simpa [conjugate, Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial,
-      Function.comp_def] using hs
-
-theorem rivlin_diagonal_invariants (b : Vector 3) :
-    principalInvariants (Matrix.diagonal b) =
-      ![b 0 + b 1 + b 2, b 1 * b 2 + b 2 * b 0 + b 0 * b 1, b 0 * b 1 * b 2] := by
-  ext i
-  fin_cases i <;> simp [principalInvariants, invariant₁, invariant₂, invariant₃,
-    Matrix.trace, Matrix.diagonal_mul_diagonal, Matrix.det_diagonal, Fin.sum_univ_three,
-    Fin.prod_univ_three]
-  ring
-
 theorem rivlin_stretch_invariants (F : Tensor 3) (hj : jacobian F ≠ 0) :
     let b := fun i => principalStretch F i ^ 2
     principalInvariants (rightCauchyGreen F) =
@@ -160,26 +136,6 @@ theorem rivlin_inverse_roots (F : Tensor 3) (hj : jacobian F ≠ 0) (t : ℝ) :
 
 
 open Polynomial
-
-/-- The unordered squared principal stretches, reconstructed from invariant
-data as real roots with multiplicities. Arbitrary nonphysical inputs need
-not give three roots. -/
-def rivlinSpectrum (v : Vector 3) : Multiset ℝ :=
-  (X^3 - C (v 0) * X^2 + C (v 1) * X - C (v 2)).roots
-
-theorem rivlin_spectrum_diagonal (b : Vector 3) :
-    rivlinSpectrum (principalInvariants (Matrix.diagonal b)) =
-      ({b 0, b 1, b 2} : Multiset ℝ) := by
-  rw [rivlin_diagonal_invariants]
-  let s : Multiset ℝ := {b 0, b 1, b 2}
-  have he : (s.map (fun t => X - C t)).prod =
-      X^3 - C (b 0 + b 1 + b 2) * X^2 + C (b 1 * b 2 + b 2 * b 0 + b 0 * b 1) * X -
-        C (b 0 * b 1 * b 2) := by
-    simp [s, map_add, map_mul]
-    ring
-  have h := roots_multiset_prod_X_sub_C s
-  rw [he] at h
-  exact h
 
 /-- Equation (4.1). An energy law depending on the unordered squared
 stretches factors through the invariants, including repeated roots.

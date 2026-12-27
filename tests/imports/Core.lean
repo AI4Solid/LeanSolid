@@ -6,3 +6,12 @@ import LeanSolid.Core
 #check LeanSolid.AnalyticalMechanics.localHamiltonianFlow_volume_image
 #check LeanSolid.ContinuumMechanics.Hyperelasticity.saintVenantKirchhoffTangent
 #check LeanSolid.RigidBody.torque_shift_origin
+
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlinSpectrum
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_diagonal_invariants
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_inverse_metric
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_left_right_invariants
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_principal_frame
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_reciprocal_invariants
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_spectrum_diagonal
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_trace_adjugate

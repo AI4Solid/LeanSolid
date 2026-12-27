@@ -3,7 +3,7 @@ module
 public import LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Definitions
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.FinCases
-import LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain
+import LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 

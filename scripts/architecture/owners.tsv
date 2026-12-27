@@ -146,6 +146,7 @@ LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Localization	Ericksen
 LeanSolid.Constitutive.Hyperelasticity.Ericksen.Weak.Reference	Ericksen
 LeanSolid.Constitutive.Hyperelasticity.Incompressible	Core
 LeanSolid.Constitutive.Hyperelasticity.Models	Core
+LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants	Core
 LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches	Core
 LeanSolid.Constitutive.Hyperelasticity.RivlinAxes	Rivlin
 LeanSolid.Constitutive.Hyperelasticity.RivlinBalance	Rivlin

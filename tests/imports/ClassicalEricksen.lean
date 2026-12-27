@@ -3,3 +3,12 @@ module
 import LeanSolid.Classical.Ericksen1955
 
 #check LeanSolid.ContinuumMechanics.Hyperelasticity.Ericksen.universal_iff_affine
+
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlinSpectrum
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_diagonal_invariants
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_inverse_metric
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_left_right_invariants
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_principal_frame
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_reciprocal_invariants
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_spectrum_diagonal
+#check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_trace_adjugate

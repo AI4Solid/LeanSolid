@@ -214,7 +214,7 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Inverse": [
       "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.Reference",
-      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants",
       "LeanSolid.ContinuumMechanics.Theorems"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.C2Deformation.MetricBalance": [
@@ -261,7 +261,7 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sanity": [
       "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Definitions",
-      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants",
       "LeanSolid.ContinuumMechanics.Theorems"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Sobolev": [
@@ -299,7 +299,7 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Charts": [
       "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Energy",
-      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants",
       "LeanSolid.ContinuumMechanics.Theorems"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Classification": [
@@ -337,7 +337,7 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Energy": [
       "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Definitions",
-      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain"
+      "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Expansion": [
       "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Stress",
@@ -556,7 +556,7 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Representation.Orbit": [
       "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Energy",
-      "LeanSolid.Constitutive.Hyperelasticity.RivlinAxes",
+      "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants",
       "LeanSolid.Constitutive.Hyperelasticity.Theorems",
       "LeanSolid.Math.Theorems",
       "LeanSolid.RigidBody.Rotation"
@@ -568,7 +568,7 @@ globalThis.leanSolidModules = {
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Stress": [
       "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Metric",
-      "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain",
+      "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants",
       "LeanSolid.Constitutive.Hyperelasticity.Theorems"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.SurfaceTractionSquareRoot": [
@@ -623,6 +623,11 @@ globalThis.leanSolidModules = {
       "LeanSolid.Constitutive.Hyperelasticity.EnergyModels",
       "LeanSolid.LinearElasticity.Theorems"
     ],
+    "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants": [
+      "LeanSolid.ContinuumMechanics.Area",
+      "LeanSolid.ContinuumMechanics.Invariants",
+      "LeanSolid.ContinuumMechanics.Polar"
+    ],
     "LeanSolid.Constitutive.Hyperelasticity.PrincipalStretches": [
       "LeanSolid.Constitutive.Hyperelasticity.Incompressible"
     ],
@@ -649,6 +654,7 @@ globalThis.leanSolidModules = {
       "LeanSolid.Constitutive.Hyperelasticity.RivlinStress"
     ],
     "LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain": [
+      "LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants",
       "LeanSolid.Constitutive.Hyperelasticity.RivlinStrain",
       "LeanSolid.ContinuumMechanics.Area",
       "LeanSolid.ContinuumMechanics.Polar"

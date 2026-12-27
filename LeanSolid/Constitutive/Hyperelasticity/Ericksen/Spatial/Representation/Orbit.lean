@@ -2,7 +2,7 @@ module
 
 public import LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Energy
 public import LeanSolid.RigidBody.Rotation
-public import LeanSolid.Constitutive.Hyperelasticity.RivlinAxes
+public import LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants
 public import LeanSolid.Constitutive.Hyperelasticity.Theorems
 public import Mathlib.Analysis.Matrix.Normed
 import LeanSolid.Math.Theorems

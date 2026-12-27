@@ -2,7 +2,7 @@ module
 
 public import LeanSolid.Constitutive.Hyperelasticity.Ericksen.Spatial.Metric
 import LeanSolid.Constitutive.Hyperelasticity.Theorems
-import LeanSolid.Constitutive.Hyperelasticity.RivlinInverseStrain
+import LeanSolid.Constitutive.Hyperelasticity.PrincipalInvariants
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.FunProp
