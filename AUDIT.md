@@ -1,5 +1,7 @@
 # LeanSolid 数学范围与证明依赖审计
 
+下列清单记录当时的代码及人工审查结论，含后来撤下的模块。当前在库声明请查阅[定理索引](https://ai4solid.github.io/LeanSolid/TheoremExplorer/)。
+
 ## 2026-12-13 边界分析增补
 
 主库 `lake build`、`tests/imports/Betti.lean`、`tests/imports/Stiffness.lean` 均通过。当前主库统计为 3,851 个声明、2,856 个定理，逐名打印检查了 2,522 个公开定理的传递公理。`scripts/AuditPremises.lean` 扫描了 2,856 项，未报告直接重复前提或等式两边语法相同的情形。这项检查无法排除所有语义循环。

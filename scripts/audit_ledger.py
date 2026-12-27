@@ -100,7 +100,7 @@ def grade(m,n,t):
     if k in ['coercive_of_strain_lower','existsUnique_weakSolution_of_strain_lower']:return 'B','要求双线性型的应变下界'
     if 'DomainElasticity' in m or 'EuclideanEnergy' in m or 'VariableLamé' in m:return 'C','Lamé 模型或坐标实现。商迹不保证经典边界迹'
     if re.search(r'BoundaryResponse|TraceTransport|Galerkin|ComplementaryEnergy|ElasticForm|Elastostatics\.(Theorems|Corollaries|Eigenstrain)$',m):return 'D','抽象变分或商空间，单项未指定域与材料实现'
-    if re.search(r'RigidBody|AntiPlane|\.Plane\.|Examples|Anisotropic|Spherical|Polar|Cylindrical|Radial\.|BoxFlux|FixedFace|Tetrahedron|Pillbox|Seepage|OpenChannel|Mohr|Geotechnical|InviscidFlow|NewtonianFluid|Hydrostatics|BoundaryLayer|Biot|RodImpact|Rivlin|NeoHookean|EnergyModels|Uniaxial|Lame|Cubic|Viscoelastic|Thermoelastic|Composites|Waves',m):
+    if re.search(r'RigidBody|AntiPlane|\.Plane\.|Examples|Anisotropic|Spherical|Polar|Cylindrical|Radial\.|BoxFlux|FixedFace|Tetrahedron|Pillbox|InviscidFlow|NewtonianFluid|Hydrostatics|BoundaryLayer|Biot|RodImpact|Rivlin|NeoHookean|EnergyModels|Uniaxial|Lame|Cubic|Thermoelastic|Waves',m):
         return 'C','指定构型、材料、运动或载荷模型，具体限制见声明'
     if re.search(r'\b(?:Fin|Vector|Tensor|Matrix|EuclideanSpace ℝ \(Fin) [123]\b|[Ll]ame|[Ii]sotropic|[Hh]ooke|[Nn]eoHookean',t+' '+k):
         return 'C','固定维数、分量或材料特化，须按签名区分'

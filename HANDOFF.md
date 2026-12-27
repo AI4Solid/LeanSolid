@@ -16,13 +16,13 @@ The initial milestone covers small-strain isotropic elasticity. A lecture-driven
 
 ## Constitutive models
 
-Use `LeanSolid.Constitutive` for uniaxial laws, the linear elastic laws, operators, and material symmetry (`LeanSolid.Constitutive.LinearElasticity`), hyperelasticity, thermoelasticity, viscoelasticity, and composites. It is also available through `LeanSolid`. The individual topic imports remain available. The viscoelasticity, composites, and thermoelasticity implementations live in `LeanSolid.Constitutive.Viscoelastic`, `LeanSolid.Constitutive.Composites`, and `LeanSolid.Constitutive.Thermoelastic`, with public re-exports at their original `LeanSolid.ContinuumMechanics` paths.
+Use `LeanSolid.Constitutive` for uniaxial laws, the linear elastic laws, operators, and material symmetry (`LeanSolid.Constitutive.LinearElasticity`), hyperelasticity, and thermoelasticity. It is also available through `LeanSolid`. The thermoelasticity implementation is re-exported by `LeanSolid.ContinuumMechanics.Thermoelastic`.
 
 For hyperelastic stored energies, stress laws, tangents, and material benchmarks, import `LeanSolid.Constitutive.Hyperelasticity`. The existing `LeanSolid.ContinuumMechanics.Hyperelasticity` and `LeanSolid.Constitutive` imports also expose the Biot results.
 
 ## Continuum mechanics
 
-Public topic imports are `LeanSolid.ContinuumMechanics.Fluids` for fluid mechanics and `LeanSolid.ContinuumMechanics.Geotechnics` for soil strength and seepage. `LeanSolid.ContinuumMechanics.Hyperelasticity` collects the stored-energy models, tangents, and benchmarks. All three are available through `LeanSolid.ContinuumMechanics`.
+Use `LeanSolid.ContinuumMechanics.Fluids` for Newtonian and inviscid models and hydrostatic balance. `LeanSolid.ContinuumMechanics.Hyperelasticity` collects the stored-energy models, tangents, and benchmarks. Both are available through `LeanSolid.ContinuumMechanics`.
 
 - [Definitions](LeanSolid/ContinuumMechanics/Definitions.lean) use Cartesian reference and spatial coordinates with `F i j = ∂χᵢ/∂Xⱼ`. The signed Jacobian is `det F`. Physical orientation preservation requires `0 < det F`; pointwise stress inversion requires `det F ≠ 0`.
 - [Kinematic theorems](LeanSolid/ContinuumMechanics/Theorems.lean) prove the affine and composition rules for `F`, the identity `F = I + Grad u`, and invariance of the right Cauchy–Green tensor and Green–Lagrange strain under a superposed orthogonal spatial transformation.

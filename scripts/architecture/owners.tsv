@@ -15,15 +15,11 @@ LeanSolid.AntiPlane.Crack.Theorems	Core
 LeanSolid.AntiPlane.Definitions	Core
 LeanSolid.AntiPlane.Inclusion.Definitions	Core
 LeanSolid.AntiPlane.Inclusion.Theorems	Core
-LeanSolid.AntiPlane.Strip.Definitions	Core
-LeanSolid.AntiPlane.Strip.Partials	Core
-LeanSolid.AntiPlane.Strip.Theorems	Core
 LeanSolid.AntiPlane.Theorems	Core
 LeanSolid.AntiPlane.Wedge.Corollaries	Core
 LeanSolid.AntiPlane.Wedge.Definitions	Core
 LeanSolid.AntiPlane.Wedge.Theorems	Core
 LeanSolid.Constitutive	Compatibility
-LeanSolid.Constitutive.Composites	Core
 LeanSolid.Constitutive.Hyperelasticity	Compatibility
 LeanSolid.Constitutive.Hyperelasticity.Applications	Core
 LeanSolid.Constitutive.Hyperelasticity.BasedNeoHookean	Core
@@ -178,7 +174,6 @@ LeanSolid.Constitutive.Thermoelastic	Core
 LeanSolid.Constitutive.Uniaxial	Core
 LeanSolid.Constitutive.Uniaxial.Definitions	Core
 LeanSolid.Constitutive.Uniaxial.Theorems	Core
-LeanSolid.Constitutive.Viscoelastic	Core
 LeanSolid.ContinuumMechanics	Compatibility
 LeanSolid.ContinuumMechanics.Area	Core
 LeanSolid.ContinuumMechanics.Balance	Core
@@ -186,9 +181,7 @@ LeanSolid.ContinuumMechanics.BasedKinematics	Core
 LeanSolid.ContinuumMechanics.BasedSpatialStatics	Core
 LeanSolid.ContinuumMechanics.BasedStatics	Core
 LeanSolid.ContinuumMechanics.BoundaryFlux	Core
-LeanSolid.ContinuumMechanics.BoundaryLayer	Core
 LeanSolid.ContinuumMechanics.BoxFlux	Core
-LeanSolid.ContinuumMechanics.Composites	Core
 LeanSolid.ContinuumMechanics.Corollaries	Core
 LeanSolid.ContinuumMechanics.Cylindrical	Core
 LeanSolid.ContinuumMechanics.Cylindrical.Axisymmetric	Core
@@ -200,8 +193,6 @@ LeanSolid.ContinuumMechanics.Ellipticity	Core
 LeanSolid.ContinuumMechanics.EnergyBalance	Core
 LeanSolid.ContinuumMechanics.Fluids	Core
 LeanSolid.ContinuumMechanics.GeometryRates	Core
-LeanSolid.ContinuumMechanics.GeotechnicalStrength	Core
-LeanSolid.ContinuumMechanics.Geotechnics	Core
 LeanSolid.ContinuumMechanics.Hydrostatics	Core
 LeanSolid.ContinuumMechanics.Hyperelasticity	Compatibility
 LeanSolid.ContinuumMechanics.Hyperelasticity.Applications	Core
@@ -228,12 +219,10 @@ LeanSolid.ContinuumMechanics.Hyperelasticity.Theorems	Core
 LeanSolid.ContinuumMechanics.Hyperelasticity.VolumetricIsochoric	Core
 LeanSolid.ContinuumMechanics.Invariants	Core
 LeanSolid.ContinuumMechanics.InviscidFlow	Core
-LeanSolid.ContinuumMechanics.Mohr	Core
 LeanSolid.ContinuumMechanics.Momentum	Core
 LeanSolid.ContinuumMechanics.NewtonianFluid	Core
 LeanSolid.ContinuumMechanics.Noether	Core
 LeanSolid.ContinuumMechanics.Objectivity	Core
-LeanSolid.ContinuumMechanics.OpenChannel	Core
 LeanSolid.ContinuumMechanics.PatchTransport	Core
 LeanSolid.ContinuumMechanics.Pillbox	Core
 LeanSolid.ContinuumMechanics.Piola	Core
@@ -241,7 +230,6 @@ LeanSolid.ContinuumMechanics.PiolaFlux	Core
 LeanSolid.ContinuumMechanics.Polar	Core
 LeanSolid.ContinuumMechanics.PrincipalBases	Core
 LeanSolid.ContinuumMechanics.Rates	Core
-LeanSolid.ContinuumMechanics.Seepage	Core
 LeanSolid.ContinuumMechanics.SpatialStatics	Core
 LeanSolid.ContinuumMechanics.Spherical	Core
 LeanSolid.ContinuumMechanics.Spherical.Divergence	Core
@@ -255,7 +243,6 @@ LeanSolid.ContinuumMechanics.Theorems	Core
 LeanSolid.ContinuumMechanics.Thermoelastic	Core
 LeanSolid.ContinuumMechanics.Transport	Core
 LeanSolid.ContinuumMechanics.Variational	Core
-LeanSolid.ContinuumMechanics.Viscoelastic	Core
 LeanSolid.Elastostatics	Compatibility
 LeanSolid.Elastostatics.Betti	Core
 LeanSolid.Elastostatics.BettiRectangle	Core

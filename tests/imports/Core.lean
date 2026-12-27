@@ -15,3 +15,14 @@ import LeanSolid.Core
 #check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_reciprocal_invariants
 #check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_spectrum_diagonal
 #check LeanSolid.ContinuumMechanics.Hyperelasticity.rivlin_trace_adjugate
+
+#check LeanSolid.ContinuumMechanics.Ellipticity.acoustic_cartesian
+#check LeanSolid.ContinuumMechanics.Ellipticity.acoustic_split
+#check LeanSolid.ContinuumMechanics.Ellipticity.acoustic_lower_bound
+#check LeanSolid.ContinuumMechanics.Ellipticity.stronglyElliptic_iff
+#check LeanSolid.ContinuumMechanics.Ellipticity.acoustic_eigen_iff
+#check LeanSolid.ContinuumMechanics.StressCriteria.compare_of_principal_basis
+#check LeanSolid.ContinuumMechanics.Thermoelastic.stress_offset
+#check LeanSolid.ContinuumMechanics.Thermoelastic.restrained_stress
+#check LeanSolid.ContinuumMechanics.Hydrostatics.pressure_difference
+#check LeanSolid.ContinuumMechanics.Hydrostatics.box_buoyancy

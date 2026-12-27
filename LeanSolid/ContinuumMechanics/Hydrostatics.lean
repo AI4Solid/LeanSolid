@@ -12,6 +12,7 @@ namespace LeanSolid.ContinuumMechanics.Hydrostatics
 
 open LeanSolid.Math
 
+/-- The third Cartesian axis points upward. The scalar g is the downward acceleration. -/
 def gravity (g : ℝ) : Vector 3 := ![0, 0, -g]
 
 def pressure (p₀ ρ g : ℝ) (x : Vector 3) : ℝ := p₀ - ρ * g * x 2
@@ -43,18 +44,21 @@ theorem equilibrium (p₀ ρ g μ : ℝ) (x : Vector 3) (i : Fin 3) :
   change μ * laplacian (fun _ : Vector 3 => (0 : ℝ)) x - _ + _ = 0
   simp [laplacian, hconst]
 
+/-- The pressure difference depends only on signed vertical separation.
+The reference pressure and both horizontal coordinates cancel. -/
+theorem pressure_difference (p₀ ρ g : ℝ) (x y : Vector 3) :
+    pressure p₀ ρ g x - pressure p₀ ρ g y = ρ * g * (y 2 - x 2) := by
+  unfold pressure
+  ring
+
 /-- Integration over the rectangular horizontal faces gives the upward pressure force. -/
 theorem box_buoyancy (p₀ ρ g x₁ x₂ y₁ y₂ z₁ z₂ : ℝ) :
     (∫ a in x₁..x₂, ∫ b in y₁..y₂,
       (pressure p₀ ρ g ![a, b, z₁] - pressure p₀ ρ g ![a, b, z₂])) =
       ρ * g * ((x₂ - x₁) * (y₂ - y₁) * (z₂ - z₁)) := by
-  have h (a b : ℝ) :
-      pressure p₀ ρ g ![a, b, z₁] - pressure p₀ ρ g ![a, b, z₂] =
-        ρ*g*(z₂-z₁) := by
-    change (p₀-ρ*g*z₁)-(p₀-ρ*g*z₂) = _
-    ring
-  simp only [h]
-  simp only [intervalIntegral.integral_const, smul_eq_mul]
+  have drop (a b : ℝ) : pressure p₀ ρ g ![a,b,z₁] - pressure p₀ ρ g ![a,b,z₂] =
+      ρ * g * (z₂ - z₁) := pressure_difference p₀ ρ g _ _
+  simp only [drop, intervalIntegral.integral_const, smul_eq_mul]
   ring
 
 end LeanSolid.ContinuumMechanics.Hydrostatics

@@ -36,11 +36,19 @@ theorem stress_free_expansion (n : ℕ) (lam μ α ΔT : ℝ) :
     stress lam μ α ΔT (thermalStrain n α ΔT) = 0 := by
   simp [stress, LeanSolid.LinearElasticity.stress]
 
+/-- The total small strain and stress are expressed in the same Cartesian
+frame. A uniform temperature change adds a purely spherical stress offset. -/
+theorem stress_offset {n : ℕ} (lam μ α ΔT : ℝ) (ε : Tensor n) :
+    stress lam μ α ΔT ε = LeanSolid.LinearElasticity.stress lam μ ε +
+      stress lam μ α ΔT (0 : Tensor n) := by
+  rw [stress, stress, zero_sub, sub_eq_add_neg, LeanSolid.LinearElasticity.stress_add]
+
 theorem restrained_stress (n : ℕ) (lam μ α ΔT : ℝ) :
     stress lam μ α ΔT (0 : Tensor n) =
       (-((n : ℝ) * lam + 2 * μ) * (α * ΔT)) • (1 : Tensor n) := by
-  simp only [stress, thermalStrain, zero_sub, ← neg_smul, LeanSolid.LinearElasticity.stress,
-    Matrix.trace_smul, smul_eq_mul, Matrix.trace_one, Fintype.card_fin, smul_smul, ← add_smul]
+  rw [stress, zero_sub, thermalStrain, ← neg_smul, LeanSolid.LinearElasticity.stress_smul]
+  simp only [LeanSolid.LinearElasticity.stress, Matrix.trace_one, Fintype.card_fin,
+    ← add_smul, smul_smul]
   congr 1
   ring
 
