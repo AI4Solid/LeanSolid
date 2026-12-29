@@ -36,7 +36,7 @@ theorem spinLoad_apply (c a p n : V) :
   change crossProduct a (crossProduct p n - crossProduct c n) +
     crossProduct c (crossProduct a n) = _
   rw [cross_cross,map_sub,map_sub,LinearMap.sub_apply,LinearMap.sub_apply,map_sub]
-  abel
+  abel_nf
 
 variable {S : Set W} {x : W} {P : Submodule ℝ W}
 
