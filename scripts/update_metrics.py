@@ -10,7 +10,7 @@ from generate_landmark_page import read_landmarks, read_works, research_metrics
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKDOWN = ROOT / "README.md"
-WEBSITE = ROOT / "website/index.html"
+WEBSITE = ROOT / "website/guide.html"
 LEAN_OUTPUT = re.compile(r"^.*LEANSOLID_METRICS (\d+) (\d+) (\d+)\s*$", re.MULTILINE)
 SOURCE_TOKEN = re.compile(r'/-|-/|--|r#*"|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\\n])\'|\n')
 

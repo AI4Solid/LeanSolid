@@ -1,201 +1,40 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LeanSolid | Formalized Solid Mechanics in Lean 4</title>
-  <meta name="description" content="LeanSolid is an open-source Lean 4 and Mathlib project for machine-checked mechanics, including linear elasticity, continuum mechanics, analytical mechanics, rigid-body mechanics, and elastostatics.">
-  <meta name="keywords" content="solid mechanics, AI4Solid, LeanSolid, Lean 4, Mathlib, formal verification, linear elasticity, continuum mechanics, analytical mechanics, rigid-body mechanics">
-  <link rel="canonical" href="https://ai4solid.github.io/LeanSolid/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="LeanSolid | Formalized Solid Mechanics in Lean 4">
-  <meta property="og:description" content="LeanSolid is an open-source Lean 4 and Mathlib project for machine-checked mechanics, including linear elasticity, continuum mechanics, analytical mechanics, rigid-body mechanics, and elastostatics.">
-  <meta property="og:url" content="https://ai4solid.github.io/LeanSolid/">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/build.js"></script>
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="/" aria-label="AI4Solid home">AI<span>4</span>Solid</a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/LeanSolid/" aria-current="page">LeanSolid</a><a href="/HarnessSolid/">HarnessSolid</a><a href="/LeanSolid/OpenProblems/">OpenProblems</a><a href="/LeanSolid/Blog/">Blog</a><a href="/contact/">Contact &amp; Collaboration</a><a href="https://github.com/AI4Solid">GitHub</a></nav></div></header>
-<main id="content">
-<section class="hero"><div class="wrap hero-grid"><div><p class="kicker">AI4Solid project · Version 1.0.1</p><h1>LeanSolid</h1><p>An open-source library for solid mechanics in Lean 4 and Mathlib. Explore constitutive laws, balance equations, and machine-checked proofs with explicit assumptions.</p><div class="actions"><a class="button" href="https://github.com/AI4Solid/LeanSolid">View on GitHub</a><a class="secondary" href="#quickstart">Build the library</a><a class="secondary" href="#cite-leansolid">Cite LeanSolid</a></div>
-<a href="https://doi.org/10.5281/zenodo.25169110"><img style="display:block;margin-top:1.25rem;max-width:100%;height:auto" src="assets/leansolid-doi.svg" width="232" height="24" alt="LeanSolid project DOI 10.5281/zenodo.25169110"></a></div><img class="logo" src="assets/leansolid.png" alt="LeanSolid Gömböc logo"></div></section>
-<section id="scope">
-  <div class="wrap">
-    <h2>Implemented scope</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Constitutive laws</h3>
-        <p>Scalar Hooke's law, elastic energy, and strain recovery under a positive Young's modulus.</p>
-      </article>
-      <article class="card">
-        <h3>Linear elasticity</h3>
-        <p>Small-strain kinematics, isotropic constitutive laws, compatibility, and Voigt notation.</p>
-        <p class="course-reference">Teaching reference · Brown ENGN 2240, Linear Elasticity</p>
-      </article>
-      <article class="card">
-        <h3>Continuum mechanics</h3>
-        <p>Finite-deformation kinematics, stress measures, balance laws, and hyperelasticity.</p>
-        <p class="course-reference">Teaching reference · Brown ENGN 2210, Continuum Mechanics</p>
-      </article>
-      <article class="card">
-        <h3>Analytical mechanics</h3>
-        <p>Euler–Lagrange and Hamiltonian equations, Noether conservation laws, and Liouville’s theorem.</p>
-      </article>
-      <article class="card">
-        <h3>Rigid-body mechanics</h3>
-        <p>Rigid-body rotation, rotating frames, and grasping with frictional contacts.</p>
-      </article>
-      <article class="card">
-        <h3>Elastostatics</h3>
-        <p>Weak equilibrium, energy principles, Galerkin estimates, and solvability under explicit assumptions.</p>
-      </article>
-      <a class="card source-card demo-card" href="Demos/">
-        <h3>Demo</h3>
-        <p>Follow a mechanics result from the question to a Lean proof and read what Lean reports.</p>
-      </a>
-    </div>
-    <p class="compact teaching-note">The two Brown solid mechanics courses taught by Huajian Gao provide teaching references for these modules. Contributors can compare new lecture notes and other teaching materials with existing Lean proofs, verify derivations where the assumptions match, and register gaps for future formalization.</p>
-  </div>
-</section>
-<section id="metrics" aria-labelledby="metrics-title">
-  <div class="wrap">
-    <h2 id="metrics-title">Project metrics</h2>
-    <p>Choose a library to explore its declarations, including private lemmas.</p>
-    <div class="metrics-table-scroll" role="region" aria-label="Library comparison" tabindex="0">
-      <table class="library-counts">
-        <thead><tr><th scope="col">Library</th><th scope="col">Modules</th><th scope="col">Declarations</th><th scope="col">Verified theorems</th><th scope="col">Lines of Lean</th></tr></thead>
-        <tbody>
-          <!-- targets -->
-          <tr><th scope="row"><a href="TheoremExplorer/?library=core&amp;private=1">SharedMechanics</a></th><td>217</td><td>1,932</td><td>1,373</td><td>23,334</td></tr>
-          <tr><th scope="row"><a href="TheoremExplorer/?library=papers&amp;private=1">Papers</a></th><td>376</td><td>4,145</td><td>2,987</td><td>59,021</td></tr>
-          <tr><th scope="row"><a href="TheoremExplorer/?library=main&amp;private=1">Total</a></th><td>593</td><td><!-- metric:declarations -->6,077<!-- /metric:declarations --></td><td><!-- metric:verified -->4,360 / 4,360<!-- /metric:verified --></td><td><!-- metric:lines -->82,355<!-- /metric:lines --></td></tr>
-          <!-- /targets -->
-        </tbody>
-      </table>
-    </div>
-    <p class="count-note">SharedMechanics contains shared theory. Papers contains specialized proofs, examples and compatibility entries. Each module counts once, even when several papers use it. Counts include import files and exclude the optional PDEAtlas adapter. Lean checks named theorems against <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. <a href="#quickstart">Choose a build</a>.</p>
-    <div class="metrics-table-scroll" role="region" aria-labelledby="metrics-title" tabindex="0">
-      <table class="metrics-table">
-        <thead>
-          <tr><th scope="col">Metric</th><th scope="col">Current</th><th scope="col">How it is counted</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row"><a href="LandmarkResults/">Classical Formalizations</a></th>
-            <td><a href="LandmarkResults/"><!-- metric:landmarks -->8<!-- /metric:landmarks --></a></td>
-            <td>Classical works with results formalized in Lean. <!-- metric:papers -->7 complete · 1 core complete · 0 partial<!-- /metric:papers -->. <a href="https://github.com/AI4Solid/LeanSolid/blob/main/AUDIT.md">Audit scope and assumptions</a>.</td>
-          </tr>
-          <tr>
-            <th scope="row"><a href="AssistedWorks/">LeanSolid-Assisted Works</a></th>
-            <td><a href="AssistedWorks/"><!-- metric:works -->1<!-- /metric:works --></a></td>
-            <td>Notes and papers presenting a distinct proof, example or result developed with LeanSolid. Each work counts once.</td>
-          </tr>
-          <tr>
-            <th scope="row">Build Status</th>
-            <td>
-              <a class="metrics-build" href="https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml" aria-label="View Lean CI workflow runs">
-                <img src="https://github.com/AI4Solid/LeanSolid/actions/workflows/ci.yml/badge.svg?branch=main" alt="Lean CI status">
-              </a>
-            </td>
-            <td>GitHub Actions runs <code>lake build</code> on the default branch.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-<section id="documentation"><div class="wrap"><h2>Documentation and results</h2><div class="grid"><article class="card"><h3><a href="https://github.com/AI4Solid/LeanSolid#importing-the-library">Lean import guide</a></h3><p>Find focused imports for coordinate frames, traction, small strain, and material models.</p></article><article class="card"><h3><a href="LandmarkResults/">Classical Formalizations</a></h3><p>Follow classical results from their sources to their Lean proofs.</p></article><article class="card"><h3><a href="AssistedWorks/">LeanSolid-Assisted Works</a></h3><p>Read notes and papers on proof methods and findings developed with LeanSolid.</p></article><article class="card"><h3><a href="https://github.com/AI4Solid/LeanSolid-ResearchCompanions">Research Companions</a></h3><p>Explore standalone integrations with published research in a separate repository.</p></article><article class="card"><h3><a href="RelatedProjects/">Related Projects</a></h3><p>Explore other Lean projects in mechanics, physics and mathematical problem formulation.</p></article></div></div></section>
-<section id="sources"><div class="wrap">
-  <h2><a href="SourcesIntegrations/">Sources &amp; Integrations</a></h2>
-  <p class="compact">Follow proofs from their original sources into LeanSolid, from Noether’s local invariance argument to the boundary analysis behind Betti reciprocity.</p>
-</div></section>
-<section id="library-map"><div class="wrap grid"><div><h2><a href="TheoremExplorer/">Theorem Explorer</a></h2><p class="compact">Search mathematical statements, inspect proof dependencies and copy Lean imports.</p></div><div><h2><a href="LibraryMap/">Library Map</a></h2><p class="compact">Explore LeanSolid’s mechanics areas and trace the imports that connect them.</p></div></div></section>
-<section id="quickstart"><div class="wrap">
-  <h2>Build the library</h2>
-  <p>Install <a href="https://github.com/leanprover/elan">Elan</a> and clone the repository once. Your selection controls compilation. All options download the same source.</p>
-  <div class="build-grid">
-    <div>
-      <h3>1. Set up the project</h3>
-      <pre><code id="setup-code">git clone https://github.com/AI4Solid/LeanSolid.git
-cd LeanSolid
-lake exe cache get</code></pre>
-      <button hidden data-copy="setup-code">Copy setup</button>
-    </div>
-    <div>
-      <h3>2. Choose what to build</h3>
-      <label for="build-choice">Library or study</label>
-      <select id="build-choice">
-        <option value="LeanSolid">Complete library</option>
-        <option value="LeanSolid.Core">SharedMechanics · Core</option>
-        <optgroup label="Landmarks">
-          <option value="LeanSolid.Classical.BettiReciprocity">Betti · Reciprocity</option>
-          <option value="LeanSolid.Classical.Biot1963">Biot · Surface instability</option>
-          <option value="LeanSolid.Classical.Ericksen1955">Ericksen · Universal deformations</option>
-          <option value="LeanSolid.Classical.EshelbyInclusion">Eshelby · Inclusions</option>
-          <option value="LeanSolid.Classical.Grasping1990">Geometry of grasping</option>
-          <option value="LeanSolid.Classical.LiouvillePhaseVolume">Liouville · Phase volume</option>
-          <option value="LeanSolid.Classical.Noether1918">Noether · Invariant variation</option>
-          <option value="LeanSolid.Classical.Rivlin1948">Rivlin · Shear and torsion</option>
-        </optgroup>
-        <option value="LeanSolid.Research.Grasping.SevenFingers">Research · Seven fingers</option>
-      </select>
-      <div aria-live="polite">
-        <p>In your terminal</p>
-        <pre><code id="build-code">lake build</code></pre>
-        <button hidden data-copy="build-code">Copy command</button>
-        <p>In your Lean file</p>
-        <pre><code id="import-code">import LeanSolid</code></pre>
-        <button hidden data-copy="import-code">Copy import</button>
-      </div>
-    </div>
-  </div>
-  <p>For the entire Papers target and its dependencies, run <code>lake build Papers</code>. For narrower subject imports, see the <a href="https://github.com/AI4Solid/LeanSolid/blob/main/docs/SelectiveImports.md">selective import guide</a>.</p>
-</div></section>
-<section id="cite-leansolid" aria-labelledby="cite-title">
-  <div class="wrap">
-    <h2 id="cite-title">Cite LeanSolid</h2>
-    <p>For the project as a whole, use the permanent DOI for all versions, <a href="https://doi.org/10.5281/zenodo.25169110">10.5281/zenodo.25169110</a>.</p>
-    <article class="card">
-      <h3>Archived version 1.0.0</h3>
-      <p>For reproducible research, cite the exact version you used.</p>
-      <p>Song, S. (2026). <cite>LeanSolid</cite> (Version 1.0.0) [Computer software]. Zenodo. <a style="overflow-wrap:anywhere" href="https://doi.org/10.5281/zenodo.25169111">https://doi.org/10.5281/zenodo.25169111</a></p>
-      <div class="actions">
-        <a class="button" href="assets/leansolid-1.0.0.bib" download>Download BibTeX</a>
-        <a href="https://github.com/AI4Solid/LeanSolid/blob/main/CITATION.cff">Citation metadata</a>
-        <a href="https://zenodo.org/records/25169111">Archived source</a>
-      </div>
-    </article>
-  </div>
-</section>
-<section id="blog"><div class="wrap">
-  <h2><a href="Blog/">Blog</a></h2>
-  <article>
-    <h3><a href="Blog/development-log-2026-12-20/"><span class="log-label">Development Log</span> LeanSolid / LeanSolidLab / LeanSolidAudit</a></h3>
-    <p><span>Siyuan Song</span> · <time datetime="2026-12-20">December 20, 2026</time></p>
-    <p class="compact">How much physical knowledge should we formalize? Siyuan Song traces the first month of LeanSolid and explains the experimental roles of LeanSolidLab and LeanSolidAudit.</p>
-  </article>
-  <article>
-    <h3><a href="Blog/from-will-smith-eating-spaghetti-to-the-meerkats-vigil/"><span class="log-label">Reflection Log</span> From Will Smith Eating Spaghetti to the Meerkat's Vigil</a></h3>
-    <p><span>Siyuan Song</span> · <time datetime="2026-12-19">December 19, 2026</time></p>
-    <p class="compact">If AI becomes better than we are at checking scientific claims, why keep an independent watch? Siyuan Song considers what people learn through auditing and what LeanSolid can help them question.</p>
-  </article>
-  <article>
-    <h3><a href="Blog/comment-on-geometry-of-grasp/"><span class="log-label">Reflection Log</span> Comment on Geometry of Grasp</a></h3>
-    <p><span>Siyuan Song</span> · <time datetime="2026-12-19">December 19, 2026</time></p>
-    <p class="compact">Siyuan Song reflects on the supplementary proofs developed during the audit of Geometry of Grasp and outlines plans for LeanSolid v1.1.0 and v1.2.0.</p>
-  </article>
-  <article>
-    <h3><a href="Blog/initiative-leansolid/"><span class="log-label">Reflection Log</span> Initiative – LeanSolid</a></h3>
-    <p><span>Siyuan Song</span> · <time datetime="2026-12-14">December 14, 2026</time></p>
-    <p class="compact">What does it mean to formalize solid mechanics? A conversation about Duchamp’s <em>Fountain</em> and the origins of LeanSolid.</p>
-  </article>
-</div></section>
-<section id="roadmap"><div class="wrap"><h2>Roadmap</h2><p class="compact">Further work includes linear elasticity and boundary-value problems, fracture and energy release, traction–separation laws at interfaces, and energy-based stability and bifurcation.</p><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CHANGELOG.md">Release notes</a></div></section>
-<section id="contribute"><div class="wrap"><h2>Contribute</h2><p>LeanSolid was created and is maintained by Siyuan Song. To propose a formalization, discuss a proof, or collaborate, open a GitHub issue.</p><a href="https://github.com/AI4Solid/LeanSolid/issues">Open a GitHub issue</a></div></section>
-<div class="wrap">
-<details id="updates"><summary>📦 Package changelog</summary>
-<ol><!-- package-changelog -->
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LeanSolid · AI4Solid</title>
+<link rel="canonical" href="https://ai4solid.github.io/LeanSolid/">
+<meta name="description" content="Explore LeanSolid, a Lean 4 library for solid mechanics, formal auditing, classical results and new research.">
+<style>
+.version{margin-left:10px;font:600 15px "Segoe UI",sans-serif;color:#145ac5;letter-spacing:0;vertical-align:top;display:inline-block;margin-top:.85em}
+@media(max-width:420px){h1{font-size:15vw}.version{font-size:13px}}
+
+*{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#132b42;font:16px/1.6 "Segoe UI",sans-serif}header{background:white;border-bottom:1px solid #d8deda}nav,main,footer{width:min(1140px,91%);margin:auto}nav,.links,footer{display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-weight:600;font-size:15px}nav{min-height:72px}.logo{font:bold 25px Arial;letter-spacing:-1px;margin-right:auto}b,.links,a:hover,small,i{color:#145ac5}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.hero,article,section{display:grid;grid-template-columns:1.14fr 1fr;gap:6%;align-items:center;padding:54px 0}h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(60px,7vw,96px)}h2{font-size:clamp(34px,4vw,49px);margin:65px 0 32px}h3{font-size:30px}p{color:#465e70;margin:16px 0 23px}.sub{text-wrap:balance;font:italic clamp(23px,1.8vw,26px) Georgia;margin-top:12px;color:#145ac5}.hero p{font-size:18px}.button{color:white;background:#145ac5;padding:11px 20px;border-radius:5px}.button:hover{background:#123d85;color:white}.mesh{height:auto;width:100%;display:block}.scope{margin:0 0 25px}.scope b{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #bbc9d1;padding:24px 0;color:#486176}.stats strong{display:block;font:500 36px Georgia;color:#132b42}
+article,section,footer{border-top:1px solid #cbd5db;align-items:start;padding:40px 0}article>div:first-child{display:grid;grid-template-columns:65px minmax(0,1fr);align-content:start}article>div:first-child>p{grid-column:2}article i{grid-column:1;grid-row:1;font:italic 32px Georgia}article p{margin-bottom:0}.list>a{display:block;border-bottom:1px solid #dae1e4;padding:10px 30px 12px 0;font-weight:600;position:relative}.list>a:first-child{padding-top:0}.list>a:after{content:"↗";position:absolute;top:10px;right:2px;color:#145ac5}.list>a:first-child:after{top:0}.list>a:last-child{border:0}.list>a span{display:block;font-size:14px;color:#546978;font-weight:400}.list>a{font:22px/1.28 Georgia}.list>a span{margin:7px 0;font:14px "Segoe UI"}.list .links{margin:10px 0 24px;gap:16px}small{font-weight:600;letter-spacing:.1em}footer{padding-bottom:60px}footer a:first-child{margin-right:auto}
+@media(max-width:800px){nav,footer,.links{gap:14px;font-size:14px}nav{padding:13px 0}.logo{width:100%}.hero,article,section{grid-template-columns:1fr;gap:23px;padding:32px 0}.mesh{height:auto;max-width:390px;margin:auto}.stats{grid-template-columns:1fr 1fr;gap:20px;font-size:14px}.stats strong{font-size:30px}article>div:first-child{display:block}article i{display:block;margin-bottom:8px}h3{font-size:26px}h2{margin-top:44px}.hero p{font-size:16px}}
+h2,h3{display:flex;align-items:baseline;gap:.32em}.emoji{font:normal .8em/1 "Segoe UI Emoji",sans-serif;flex:none}#updates{border-top:1px solid #cbd5db;padding:20px 0}summary{cursor:pointer;font-size:15px;font-weight:600;color:#145ac5;width:fit-content}summary:hover{text-decoration:underline}ol{padding:0}li{display:grid;grid-template-columns:130px 1fr;gap:12px;border-top:1px solid #dae1e4;padding:14px 0}time{color:#465e70}li small{font:13px monospace;letter-spacing:0}li a{white-space:nowrap}@media(max-width:600px){li{grid-template-columns:1fr;gap:2px}}.journal h3{margin-bottom:6px}
+
+
+</style>
+<header><nav><a class=logo href="https://ai4solid.github.io/">AI<b>4</b>Solid</a><a href="#research">Research</a><a href="#library">Library</a><a href="#audit">Audit</a><a href="#docs">Docs</a><a href="Blog/">Blog</a><a href="https://github.com/AI4Solid/LeanSolid">GitHub ↗</a></nav></header>
+<main id=content><div class=hero><div><h1>LeanSolid<span class="version"> v1.0.1</span></h1><div class=sub>Towards Machine-Verifiable Solid Mechanics</div>
+<p>LeanSolid translates physical concepts into Lean 4 and uses formal proofs to check derivations, revisit classical results and support new research.</p>
+<div class=links><a class=button href="#research">Explore research ↓</a><a href="TheoremExplorer/">Theorem Explorer ↗</a></div></div>
+<img class="mesh" src="assets/inclusion.svg" width="500" height="350" alt="Ellipsoidal inclusion in a solid"></div>
+<p class=scope id=scope>LeanSolid covers <b>constitutive laws</b>, <b>linear elasticity</b>, <b>continuum mechanics</b>, <b>analytical mechanics</b>, <b>rigid-body mechanics</b> and <b>elastostatics</b>.</p>
+<div class=stats id=metrics><div><strong><!-- metric:theorems -->4,360<!-- /metric:theorems --></strong>Verified theorems</div><div><strong><!-- metric:declarations -->6,077<!-- /metric:declarations --></strong>Declarations</div><div><strong><!-- metric:modules -->593<!-- /metric:modules --></strong>Lean modules</div><a href="#classics"><strong><!-- metric:landmarks -->8<!-- /metric:landmarks --></strong>Classical works</a></div>
+<h2 id=research><span class=emoji aria-hidden=true>🧭</span>Research directions</h2>
+<article id=library><div><i>01</i><h3><span class=emoji aria-hidden=true>📐</span>Formalizing physical language</h3><p>What does a statement about stress mean in a proof? LeanSolid gives concepts such as stress, traction and balance precise definitions. These shared definitions let different theories use the same language and make their assumptions explicit.</p></div><div class=list>
+<a href="TheoremExplorer/">Theorem Explorer<span>Find statements, proof dependencies and Lean imports.</span></a><a href="LibraryMap/">Library Map<span>Trace connections between mechanics modules.</span></a><a href="https://github.com/AI4Solid/LeanSolid/tree/main/LeanSolid">Browse the Lean source<span>Explore definitions and proofs by module.</span></a></div></article>
+<article id=audit><div><i>02</i><h3><span class=emoji aria-hidden=true>🔍</span>Automated formal auditing</h3><p>AI can generate derivations faster than people can review them. We are developing standards for checking them in batches, with the long-term goal of certifying routine steps without manual review.</p></div>
+<div><small>RESEARCH IN PROGRESS</small><p>Does the formal statement capture the physical claim? Which assumptions enter the derivation? Does the proof establish the stated result? LeanSolidAudit aims to distinguish these checks and record the evidence for each.</p><div class=links><a href="Blog/development-log-2026-12-20/">Read the audit proposal ↗</a></div></div></article>
+<article id=classics><div><i>03</i><h3><span class=emoji aria-hidden=true>📚</span>Formalizing classical literature</h3><p>We connect original papers to formal statements and proofs. Researchers can compare assumptions across papers, reuse lemmas and analyze proof dependencies to find methods that transfer between problems.</p><p class=links><a href="LandmarkResults/">Browse all works →</a></p></div>
+<div class=list><a class=paper href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/BettiReciprocity/README.md">Betti’s reciprocal theorem<span>Enrico Betti · Elastostatics</span></a><a class=paper href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/EshelbyInclusion/README.md">Eshelby’s ellipsoidal inclusion<span>J. D. Eshelby · Linear elasticity</span></a><a class=paper href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/RivlinSimpleShear/README.md">Invariant stress law, shear and torsion<span>R. S. Rivlin · Nonlinear elasticity</span></a></div></article>
+<article id=research-work><div><i>04</i><h3><span class=emoji aria-hidden=true>🔬</span>LeanSolid-assisted research</h3><p>We use LeanSolid to audit new arguments as they develop. Translating a derivation into Lean can expose a missing hypothesis or a gap between an intermediate result and the claim a researcher wants to prove.</p></div>
+<div class=list><a class=paper href="https://doi.org/10.5281/zenodo.25554554">A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values<span>Siyuan Song · 2026 · Preprint</span></a>
+<div class=links><a href="https://doi.org/10.5281/zenodo.25554554">Paper ↗</a><a href="https://github.com/ssong26/Eshelby_Conjecture/releases/tag/v1.0.2">Theorem 1 in Lean ↗</a><a href="https://ai4solid.github.io/OpenProblems/0004/">Open problem ↗</a></div>
+<a class=paper href="https://github.com/AI4Solid/LeanSolid/blob/main/LandmarkResults/GeometryOfGrasping/CommentOnTheGeometryOfGrasping.pdf">Comment on the geometry of grasping<span>Siyuan Song · 2026 · A Lean-verified seven-finger example</span></a><div class=links><a href="https://github.com/AI4Solid/LeanSolid/tree/main/LandmarkResults/GeometryOfGrasping">Research files ↗</a></div></div></article>
+<section id=docs><div id=quickstart><h3><span class=emoji aria-hidden=true>📥</span>Getting started</h3><p>Build the library or import just the modules you need.</p><div class=links><a href="guide.html#quickstart">Installation →</a><a href="https://github.com/AI4Solid/LeanSolid#importing-the-library">Import guide ↗</a></div></div>
+<div class="list journal" id=blog><h3><span class=emoji aria-hidden=true>📝</span>Developer Log</h3><a href="Blog/development-log-2026-12-20/">LeanSolid, LeanSolidLab and LeanSolidAudit<span>Siyuan Song · <time datetime='2026-12-20'>December 20, 2026</time></span></a><a href="Blog/from-will-smith-eating-spaghetti-to-the-meerkats-vigil/">From Will Smith Eating Spaghetti to the Meerkat’s Vigil<span>Siyuan Song · <time datetime='2026-12-19'>December 19, 2026</time></span></a><a href="Blog/comment-on-geometry-of-grasp/">Comment on Geometry of Grasp<span>Siyuan Song · <time datetime='2026-12-19'>December 19, 2026</time></span></a></div></section>
+<section><div id="cite-leansolid"><h3><span class=emoji aria-hidden=true>🔖</span>Cite LeanSolid</h3><p>Siyuan Song (2026). LeanSolid. Zenodo.<br><a style='color:#145ac5;overflow-wrap:anywhere' href='https://doi.org/10.5281/zenodo.25169110'>https://doi.org/10.5281/zenodo.25169110</a></p><div class=links><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CITATION.cff">Citation metadata ↗</a></div></div><div><h3><span class=emoji aria-hidden=true>🤝</span>Contribute</h3><p>Propose a classical result or discuss a proof.</p><div class=links><a href="https://github.com/AI4Solid/LeanSolid/blob/main/CONTRIBUTING.md">Guide ↗</a><a href="https://github.com/AI4Solid/LeanSolid/issues">GitHub issues ↗</a></div></div></section><details id="updates"><summary>📦 Package changelog</summary><ol><!-- package-changelog -->
 <li><time datetime="2026-12-27">Dec 27, 2026</time><div><div>Connected acoustic modes to the Cartesian wave model. <small><a href="https://github.com/AI4Solid/LeanSolid/commit/a28ec5bdb6b826584a56e273ff8a3db7e1b08fca">a28ec5b</a></small></div></div></li>
 <li><time datetime="2026-12-26">Dec 26, 2026</time><div><div>Split the build into SharedMechanics and Papers. Ericksen and Rivlin now share principal invariants without importing each other. <small><a href="https://github.com/AI4Solid/LeanSolid/commit/a67604bb105fd3a0f3d6f8c04ca06dfd39ac57ff">a67604b</a> · <a href="https://github.com/AI4Solid/LeanSolid/commit/8ce1628f4478cb090f50aa0f8f61680eceb8b889">8ce1628</a></small></div></div></li>
 <li><time datetime="2026-12-25">Dec 25, 2026</time><div><div>Added selective imports for mechanics modules, classical results and research proofs. <small><a href="https://github.com/AI4Solid/LeanSolid/commit/a6480c2b3599c926291587fe05f1bf7951202f64">a6480c2</a></small></div></div></li>
@@ -214,9 +53,5 @@ lake exe cache get</code></pre>
 <li><time datetime="2026-11-27">Nov 27, 2026</time><div><div>Expanded the continuum mechanics library. <small><a href="https://github.com/AI4Solid/LeanSolid/commit/cd306e68df875d5fcec15d1b9b27751d801e5b2d">cd306e6</a></small></div></div></li>
 <li><time datetime="2026-11-26">Nov 26, 2026</time><div><div>Extended the verified linear elasticity results. <small><a href="https://github.com/AI4Solid/LeanSolid/commit/b80bd133bb527826cf0a5af0a5f06725291219f2">b80bd13</a></small></div></div></li>
 <li><time datetime="2026-11-25">Nov 25, 2026</time><div><div>Introduced LeanSolid with a checked model of uniaxial elasticity. <small><a href="https://github.com/AI4Solid/LeanSolid/commit/4aa9cb8796cd4e40048e444d459a040356e028ac">4aa9cb8</a></small></div></div></li>
-<!-- /package-changelog --></ol>
-</details></div>
-</main>
-<footer><div class="wrap footer"><span>AI4Solid · Artificial Intelligence for Solid Mechanics</span><a href="https://github.com/AI4Solid/LeanSolid">Website source</a></div></footer>
-</body>
-</html>
+<!-- /package-changelog --></ol></details></main>
+<footer><a href="https://ai4solid.github.io/">AI4Solid</a><a href="https://ai4solid.github.io/OpenProblems/">Open Problems</a><a href="guide.html#metrics">Metrics</a><a href="SourcesIntegrations/">Sources &amp; integrations</a><a href="RelatedProjects/">Related projects</a><a href="https://github.com/AI4Solid/LeanSolid/releases">Releases</a></footer></html>

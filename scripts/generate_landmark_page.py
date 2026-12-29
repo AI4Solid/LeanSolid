@@ -127,7 +127,7 @@ def main():
     works = read_works()
     update_blocks(ROOT / "website/AssistedWorks/index.html",
                   {"work-rows": f"\n{render_works(works)}\n          "})
-    update_blocks(ROOT / "website/index.html", research_metrics(entries, works))
+    update_blocks(ROOT / "website/guide.html", research_metrics(entries, works))
 
 
 if __name__ == "__main__":
