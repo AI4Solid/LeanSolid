@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check handoff links and generation contracts
+        run: python3 scripts/check_handoff.py
       - name: Check generated library membership
         run: python3 scripts/architecture/libraries.py --check
       - name: Check Theorem Explorer source fingerprint and references

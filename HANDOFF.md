@@ -1,5 +1,12 @@
 # LeanSolid handoff
 
+## Maintainer entry
+
+Start with [AGENTS.md](AGENTS.md). For a new result, follow the [developer guide](docs/DeveloperGuide.md). For a site or generated file change, use the [automation map](docs/Automation.md) and [publication guide](docs/Release.md). Check [research directions](docs/ResearchDirections.md) before changing public claims.
+
+The sections below are historical research notes. Verify names, current scope, pins and CI against the target revision before relying on them. Use git log and current workflow runs for recent changes. Do not infer current build health from an earlier verification date.
+
+
 For boundary analysis and Betti reciprocity, see the [scope and build instructions](docs/BoundaryIntegration.md). The default import exports the mechanical reduction and the core mathematical tools. The optional PDEAtlas adapter constructs the geometry, trace and supported test density with explicit interface conditions. Its separate import audit checks the modules together.
 
 The initial milestone covers small-strain isotropic elasticity. A lecture-driven extension adds tensor algebra and derivatives, constitutive energy and compliance, weak equilibrium and Galerkin estimates, planar reductions and selected analytic results.
@@ -103,7 +110,7 @@ For bounded linear maps on strain fields, see `Rectangle.existsUnique_rectangle_
 
 The Brown ENGN 2210 continuation adds parameterized surface flux and the Piola divergence transform, including the divergence theorem on positively oriented smooth images of boxes. It also adds constrained hyperelasticity examples, finite-strain first variation, eigenstrain energy and a spherical inclusion, linear complementary energy, reduced Newtonian flows, and elastic waves. The local course review records the verified hypotheses and outstanding lecture material.
 
-With Lean 4.36.0, run `lake exe cache get` and `lake build` from the repository. This Windows checkout reuses the same Mathlib revision from the surrounding Lean workspace via a local junction at the ignored `.lake/packages` path. A fresh checkout uses normal Lake dependency setup.
+For current setup and build commands see the [developer guide](docs/DeveloperGuide.md).
 
 Local verification on 2026-11-25: `lake build` passed with warnings treated as errors.
 
