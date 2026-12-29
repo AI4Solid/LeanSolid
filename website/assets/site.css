@@ -60,3 +60,12 @@ main section:not(.hero){padding-block:2.65rem;border-bottom:1px solid var(--line
 .build-grid button{color:var(--accent);background:white;font:inherit;font-size:.9rem;font-weight:600;border:1px solid #90bbae;border-radius:.4rem;padding:.35rem .65rem;cursor:pointer}
 .build-grid button:hover{background:#eff8f4}
 @media(max-width:45rem){.library-counts th,.library-counts td{padding:.65rem .75rem}.library-counts{font-size:.9rem}.library-counts th:first-child{position:sticky;left:0;background:inherit}.library-counts tr,.library-counts tbody{background:inherit}}
+
+#updates { padding: 1.25rem 0; border-top: 1px solid #cbd5db; }
+#updates summary { cursor: pointer; color: #145ac5; font-weight: 600; width: fit-content; }
+#updates summary:hover { text-decoration: underline; }
+#updates ol { padding: 0; }
+#updates li { display: grid; grid-template-columns: 8rem 1fr; gap: .75rem; padding: .9rem 0; border-top: 1px solid #dae1e4; overflow-wrap: anywhere; }
+#updates time { color: #465e70; }
+#updates small { font-family: monospace; }
+@media (max-width: 600px) { #updates li { grid-template-columns: 1fr; gap: .25rem; } }

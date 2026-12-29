@@ -1,0 +1,74 @@
+[
+  [
+    "a28ec5b",
+    "Connected acoustic modes to the Cartesian wave model."
+  ],
+  [
+    "a67604b 8ce1628",
+    "Split the build into SharedMechanics and Papers. Ericksen and Rivlin now share principal invariants without importing each other."
+  ],
+  [
+    "a6480c2",
+    "Added selective imports for mechanics modules, classical results and research proofs."
+  ],
+  [
+    "125c5c0",
+    "Formalized Ericksen’s 1955 theorem on universal deformations of compressible materials."
+  ],
+  [
+    "004f152",
+    "Verified a concrete seven-finger grasp of a box in Lean."
+  ],
+  [
+    "1485a38",
+    "Completed the seven-finger grasp proofs, including coplanar contacts."
+  ],
+  [
+    "9fdf223 6d6c88b bf8159e",
+    "Proved grasping bounds, Noether converses, local reconstruction, relative invariance and the Hilbert criterion."
+  ],
+  [
+    "e7d772d c285545",
+    "Completed Biot’s surface instability proofs and proved the forward direction of Noether’s second theorem."
+  ],
+  [
+    "84b9ef3",
+    "Completed the proofs for Part IV of Rivlin’s 1948 work."
+  ],
+  [
+    "cf6eb51 4f3e0bd",
+    "Set the package version to 1.0.0 and completed Betti reciprocity on Lipschitz domains."
+  ],
+  [
+    "ae7ba30",
+    "Verified core results from sections 2–4 of Eshelby’s 1957 paper."
+  ],
+  [
+    "c26e6ba 3dc94e3",
+    "Formalized ellipsoidal inclusions, the Kelvin far field and interaction energy in nonuniform backgrounds."
+  ],
+  [
+    "1d5bf22 b3bc9a8 fc1aa78 c154b50",
+    "Proved the forward finite-parameter Noether theorem and added focused imports for Cartesian box flux."
+  ],
+  [
+    "e402319",
+    "Completed moving-frame mechanics and the cylinder benchmark."
+  ],
+  [
+    "5711d95",
+    "Reorganized the mechanics modules."
+  ],
+  [
+    "cd306e6",
+    "Expanded the continuum mechanics library."
+  ],
+  [
+    "b80bd13",
+    "Extended the verified linear elasticity results."
+  ],
+  [
+    "4aa9cb8",
+    "Introduced LeanSolid with a checked model of uniaxial elasticity."
+  ]
+]

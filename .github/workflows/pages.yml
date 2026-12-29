@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - 'website/**'
+      - 'lakefile.toml'
+      - 'lakefile.lean'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'scripts/generate_package_changelog.py'
+      - 'scripts/package_summaries.json'
       - 'LeanSolid.lean'
       - 'LeanSolid/**'
       - 'LandmarkResults/**'
@@ -28,6 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       # Keep personal essays out of the Lean package and release archives.
       # Re-run this workflow on main after publishing to website-blog.
       - uses: actions/checkout@v4
@@ -37,6 +45,7 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/generate_library_map.py
       - run: python3 scripts/generate_landmark_page.py
+      - run: python3 scripts/generate_package_changelog.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
